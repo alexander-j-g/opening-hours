@@ -1,0 +1,202 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage, seedDatabase } from "./storage";
+import { insertSpaceSchema, insertBookingSchema, insertUserSchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Seed database on startup
+  await seedDatabase();
+
+  // Spaces endpoints
+  app.get("/api/spaces", async (req, res) => {
+    try {
+      const spaces = await storage.getSpaces();
+      res.json(spaces);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch spaces" });
+    }
+  });
+
+  app.get("/api/spaces/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const space = await storage.getSpace(id);
+      if (!space) {
+        return res.status(404).json({ error: "Space not found" });
+      }
+
+      res.json(space);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch space" });
+    }
+  });
+
+  app.post("/api/spaces", async (req, res) => {
+    try {
+      const validatedData = insertSpaceSchema.parse(req.body);
+      const space = await storage.createSpace(validatedData);
+      res.status(201).json(space);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid space data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create space" });
+    }
+  });
+
+  app.put("/api/spaces/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const validatedData = insertSpaceSchema.partial().parse(req.body);
+      const space = await storage.updateSpace(id, validatedData);
+      
+      if (!space) {
+        return res.status(404).json({ error: "Space not found" });
+      }
+
+      res.json(space);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid space data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update space" });
+    }
+  });
+
+  app.delete("/api/spaces/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const deleted = await storage.deleteSpace(id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Space not found" });
+      }
+
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete space" });
+    }
+  });
+
+  // Bookings endpoints
+  app.get("/api/bookings", async (req, res) => {
+    try {
+      const bookings = await storage.getBookings();
+      res.json(bookings);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch bookings" });
+    }
+  });
+
+  app.get("/api/bookings/space/:spaceId", async (req, res) => {
+    try {
+      const spaceId = parseInt(req.params.spaceId);
+      if (isNaN(spaceId)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const bookings = await storage.getBookingsBySpace(spaceId);
+      res.json(bookings);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch bookings" });
+    }
+  });
+
+  app.post("/api/bookings", async (req, res) => {
+    try {
+      const validatedData = insertBookingSchema.parse(req.body);
+      
+      // Create a default user if none exists
+      let user = await storage.getUserByEmail("guest@citybee.com");
+      if (!user) {
+        user = await storage.createUser({
+          name: "Guest User",
+          email: "guest@citybee.com"
+        });
+      }
+
+      const booking = await storage.createBooking({
+        ...validatedData,
+        userId: user.id
+      });
+      
+      res.status(201).json(booking);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid booking data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create booking" });
+    }
+  });
+
+  app.put("/api/bookings/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid booking ID" });
+      }
+
+      const validatedData = insertBookingSchema.partial().parse(req.body);
+      const booking = await storage.updateBooking(id, validatedData);
+      
+      if (!booking) {
+        return res.status(404).json({ error: "Booking not found" });
+      }
+
+      res.json(booking);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid booking data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update booking" });
+    }
+  });
+
+  app.delete("/api/bookings/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid booking ID" });
+      }
+
+      const deleted = await storage.deleteBooking(id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Booking not found" });
+      }
+
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete booking" });
+    }
+  });
+
+  // Users endpoints
+  app.post("/api/users", async (req, res) => {
+    try {
+      const validatedData = insertUserSchema.parse(req.body);
+      const user = await storage.createUser(validatedData);
+      res.status(201).json(user);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid user data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to create user" });
+    }
+  });
+
+  const httpServer = createServer(app);
+
+  return httpServer;
+}

@@ -1,0 +1,112 @@
+import { useParams } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
+import BottomNavigation from "../components/bottom-navigation";
+import { spacesApi } from "../lib/api";
+
+export default function SpaceDetail() {
+  const { id } = useParams();
+  const spaceId = parseInt(id || "0");
+
+  const { data: space, isLoading, error } = useQuery({
+    queryKey: ["/api/spaces", spaceId],
+    queryFn: () => spacesApi.getById(spaceId),
+    enabled: !!spaceId,
+  });
+
+  if (isLoading) {
+    return (
+      <div className="page-container justify-center items-center">
+        <div className="text-xl">Loading space details...</div>
+      </div>
+    );
+  }
+
+  if (error || !space) {
+    return (
+      <div className="page-container justify-center items-center">
+        <div className="text-center">
+          <h2 className="text-xl font-bold mb-4">Space Not Found</h2>
+          <Link href="/">
+            <button className="citybee-button px-4 py-2">Return Home</button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page-container">
+      {/* Header */}
+      <div className="citybee-element p-4 flex justify-between items-center">
+        <Link href="/time">
+          <button className="citybee-button px-4 py-2">← Back</button>
+        </Link>
+        <h1 className="text-xl font-bold">Space Details</h1>
+        <div></div>
+      </div>
+
+      {/* Space Content */}
+      <div className="content-scroll px-4">
+        <div className="space-y-6 pb-20">
+          <div className="citybee-element p-4">
+            <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
+            <p className="text-lg">{space.address}</p>
+          </div>
+          
+          <div className="citybee-element p-4">
+            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element">
+              <span className="text-gray-500">Image placeholder</span>
+            </div>
+          </div>
+          
+          <Link href={`/book/${space.id}`}>
+            <button className="citybee-button w-full py-4 text-2xl font-bold">
+              BOOK
+            </button>
+          </Link>
+          
+          <div className="citybee-element p-4">
+            <h3 className="font-bold text-lg mb-2">Available Time</h3>
+            <p>{space.availability?.hours || "Available by arrangement"}</p>
+            <div className="mt-2">
+              {space.availability?.dates?.map((date: string) => (
+                <span key={date} className="citybee-element px-2 py-1 text-xs mr-2 mb-2 inline-block">
+                  {date}
+                </span>
+              ))}
+            </div>
+          </div>
+          
+          <div className="citybee-element p-4">
+            <h3 className="font-bold text-lg mb-2">Description and Regulations</h3>
+            <p className="mb-4">{space.description}</p>
+            
+            <div className="space-y-2">
+              <h4 className="font-bold">Categories:</h4>
+              <div className="grid grid-cols-2 gap-2">
+                {Object.entries(space.categories).map(([key, value]) => (
+                  <div key={key} className="citybee-element px-3 py-2 text-sm">
+                    <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
+                    <br />
+                    <span>{value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div className="mt-4 space-y-1 text-sm citybee-element p-3">
+              <h4 className="font-bold mb-2">General Regulations:</h4>
+              <p>• No smoking allowed</p>
+              <p>• Clean up after use</p>
+              <p>• Respect noise limitations</p>
+              <p>• Equipment must be returned in original condition</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <BottomNavigation />
+    </div>
+  );
+}
