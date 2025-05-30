@@ -4,7 +4,9 @@ export default function Landing() {
   return (
     <div className="page-container justify-center items-center p-4">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-8 citybee-element p-4">citybee</h1>
+        <div className="citybee-element p-4 mb-8 flex justify-center">
+          <img src="/bee-logo.svg" alt="citybee" className="h-24 w-auto" />
+        </div>
         <h2 className="text-2xl mb-12">I am looking for</h2>
         
         <div className="space-y-6">
