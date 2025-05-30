@@ -148,9 +148,15 @@
       cursor: pointer;
     }
     
-    /* Force calendar to display above input on desktop */
+    /* Ensure calendar has enough space on desktop */
     input[type="date"] {
       position: relative;
+      z-index: 1000;
+    }
+    
+    /* Add extra bottom spacing for desktop time picker to prevent calendar cutoff */
+    .time-picker-desktop {
+      margin-bottom: 300px;
     }
   }
 
