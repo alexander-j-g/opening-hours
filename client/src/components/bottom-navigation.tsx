@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
@@ -30,18 +29,16 @@ export default function BottomNavigation() {
           </Link>
         </div>
       </div>
-      
+
       {/* Menu trigger */}
       <div 
         className="flex justify-center py-4 cursor-pointer"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <span 
-          className="text-2xl text-black select-none"
-          style={{ fontFamily: 'cursive' }}
-        >
-          Menu
-        </span>
+        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2a5 5 0 0 0-5 5v3H4a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h3v3a5 5 0 0 0 5 5v0a5 5 0 0 0 5-5v-3h3a3 3 0 0 0 3-3v0a3 3 0 0 0-3-3h-3V7a5 5 0 0 0-5-5z"/>
+                <circle cx="12" cy="12" r="1" fill="currentColor"/>
+              </svg>
       </div>
     </div>
   );
