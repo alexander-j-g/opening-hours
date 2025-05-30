@@ -98,7 +98,7 @@ export default function Booking() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="citybee-element p-4 flex justify-between items-center">
+      <div className="citybee-element p-4 flex justify-between items-center mx-4">
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">← Back</button>
         </Link>
