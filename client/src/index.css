@@ -148,15 +148,19 @@
       cursor: pointer;
     }
     
-    /* Ensure calendar has enough space on desktop */
-    input[type="date"] {
+    /* Force calendar to display above input on desktop */
+    .calendar-upward {
       position: relative;
       z-index: 1000;
     }
     
-    /* Add extra bottom spacing for desktop time picker to prevent calendar cutoff */
-    .time-picker-desktop {
-      margin-bottom: 300px;
+    .calendar-upward::-webkit-calendar-picker-indicator {
+      position: relative;
+    }
+    
+    /* Transform calendar position to appear above */
+    .calendar-upward:focus {
+      transform: translateY(-10px);
     }
   }
 
