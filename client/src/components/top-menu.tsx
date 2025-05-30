@@ -19,12 +19,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-3 py-2 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  className="px-2 py-1 text-sm bg-white text-black font-bold border-b border-black"
                 >
                   TIME
                 </button>
                 <button 
-                  className="px-3 py-2 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                  className="px-2 py-1 text-sm bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
                 >
                   SPACE
@@ -33,12 +33,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-3 py-2 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  className="px-2 py-1 text-sm bg-white text-black font-bold border-b border-black"
                 >
                   SPACE
                 </button>
                 <button 
-                  className="px-3 py-2 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                  className="px-2 py-1 text-sm bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
                 >
                   TIME
