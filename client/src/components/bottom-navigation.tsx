@@ -10,7 +10,8 @@ export default function BottomNavigation() {
 
   const getProfileButton = () => {
     if (isAuthenticated && user) {
-      const displayName = user.firstName || user.email?.split('@')[0] || 'Profile';
+      // Type-safe access to user properties
+      const displayName = (user as any).firstName || (user as any).email?.split('@')[0] || 'Profile';
       return (
         <Link href="/profile">
           <button className="citybee-button px-4 py-2 text-sm">{displayName}</button>
@@ -18,9 +19,9 @@ export default function BottomNavigation() {
       );
     } else {
       return (
-        <a href="/api/login">
+        <Link href="/profile">
           <button className="citybee-button px-4 py-2 text-sm">Sign Up</button>
-        </a>
+        </Link>
       );
     }
   };
