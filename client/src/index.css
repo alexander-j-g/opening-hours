@@ -71,6 +71,7 @@
 
   .citybee-button:hover {
     @apply bg-gray-100;
+    text-decoration: underline;
   }
 
   .citybee-button:focus {
@@ -126,6 +127,21 @@
 
   .leaflet-popup-tip {
     @apply bg-white border-black;
+  }
+
+  /* Menu item hover effects */
+  .menu-item:hover,
+  .nav-item:hover,
+  button:hover,
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Specific menu button hover effects */
+  .top-menu button:hover,
+  .bottom-navigation button:hover,
+  .bottom-navigation a:hover {
+    text-decoration: underline;
   }
 
   /* Custom scrollbar for feeds */
