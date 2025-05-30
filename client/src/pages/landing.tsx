@@ -9,6 +9,15 @@ export default function Landing() {
             src="/bee-logo.png" 
             alt="Bee Logo" 
             className="mx-auto w-32 h-32 object-contain"
+            onError={(e) => {
+              console.log('Image failed to load:', e);
+              e.currentTarget.style.display = 'none';
+              const fallback = document.createElement('div');
+              fallback.innerHTML = '🐝';
+              fallback.className = 'text-6xl mx-auto';
+              e.currentTarget.parentNode?.appendChild(fallback);
+            }}
+            onLoad={() => console.log('Image loaded successfully')}
           />
         </div>
         <h2 className="text-2xl mb-12">Welcome! Are you looking for a specific</h2>
