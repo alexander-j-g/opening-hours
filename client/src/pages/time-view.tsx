@@ -117,7 +117,7 @@ export default function TimeView() {
       {/* Bottom Time Picker */}
       <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4 pt-[4px] pb-[4px]">
         <div className="flex flex-col md:flex-row md:justify-center md:items-center gap-3">
-          <label className="text-sm md:text-base font-bold md:flex-shrink-0">Choose Time:</label>
+          <label className="md:text-base font-bold md:flex-shrink-0 text-[16px]">Choose Time:</label>
           <div className="flex space-x-2 md:space-x-4">
             <input 
               type="date" 
