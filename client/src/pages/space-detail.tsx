@@ -38,7 +38,7 @@ export default function SpaceDetail() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="citybee-element p-4 flex justify-between items-center">
+      <div className="fixed top-0 left-0 right-0 citybee-element p-4 flex justify-between items-center bg-white z-50 mx-4">
         <Link href="/time">
           <button className="citybee-button px-4 py-2">← Back</button>
         </Link>
@@ -47,7 +47,7 @@ export default function SpaceDetail() {
       </div>
 
       {/* Space Content */}
-      <div className="content-scroll px-4">
+      <div className="content-scroll px-4 pt-20">
         <div className="space-y-6 pb-20">
           <div className="citybee-element p-4">
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
