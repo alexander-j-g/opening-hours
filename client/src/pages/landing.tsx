@@ -5,32 +5,34 @@ export default function Landing() {
     <div className="page-container justify-center items-center p-4">
       <div className="text-center mb-12">
         <div className="mb-8">
-          <img 
-            src="/bee-logo.png" 
-            alt="Bee Logo" 
+          <img
+            src="/bee-logo.png"
+            alt="Bee Logo"
             className="mx-auto w-32 h-32 object-contain"
             onError={(e) => {
-              console.log('Image failed to load:', e);
-              e.currentTarget.style.display = 'none';
-              const fallback = document.createElement('div');
-              fallback.innerHTML = '🐝';
-              fallback.className = 'text-6xl mx-auto';
+              console.log("Image failed to load:", e);
+              e.currentTarget.style.display = "none";
+              const fallback = document.createElement("div");
+              fallback.innerHTML = "🐝";
+              fallback.className = "text-6xl mx-auto";
               e.currentTarget.parentNode?.appendChild(fallback);
             }}
-            onLoad={() => console.log('Image loaded successfully')}
+            onLoad={() => console.log("Image loaded successfully")}
           />
         </div>
-        <h2 className="text-2xl mb-12">Welcome! Are you looking for a specific</h2>
-        
+        <h2 className="text-2xl mb-12">
+          Welcome! Are you looking for a specific
+        </h2>
+
         <div className="space-y-6">
           <Link href="/time">
             <button className="citybee-button w-64 h-20 text-2xl font-bold">
-              A TIME
+              TIME
             </button>
           </Link>
           <Link href="/map">
             <button className="citybee-button w-64 h-20 text-2xl font-bold">
-              A LOCATION
+              LOCATION
             </button>
           </Link>
         </div>
