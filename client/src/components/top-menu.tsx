@@ -14,17 +14,17 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
   return (
     <div className="citybee-element p-4">
       <div className="flex items-center space-x-4">
-        <div className="citybee-element w-32 overflow-hidden flex-shrink-0">
+        <div className="citybee-element overflow-hidden flex-shrink-0">
           <div className="flex flex-col">
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-4 py-3 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  className="px-3 py-2 text-lg bg-white text-black font-bold border-b-2 border-black"
                 >
                   TIME
                 </button>
                 <button 
-                  className="px-4 py-3 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                  className="px-3 py-2 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
                 >
                   SPACE
@@ -33,12 +33,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-4 py-3 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  className="px-3 py-2 text-lg bg-white text-black font-bold border-b-2 border-black"
                 >
                   SPACE
                 </button>
                 <button 
-                  className="px-4 py-3 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                  className="px-3 py-2 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
                 >
                   TIME
