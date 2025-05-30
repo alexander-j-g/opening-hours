@@ -141,6 +141,12 @@
     @apply bg-black;
     border-radius: 0;
   }
+
+  /* Custom map marker styling */
+  .custom-plus-marker {
+    background: none !important;
+    border: none !important;
+  }
 }
 
 @layer components {

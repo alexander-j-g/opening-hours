@@ -165,9 +165,20 @@ export default function MapView() {
       }
     });
 
+    // Create custom plus icon
+    const plusIcon = window.L.divIcon({
+      html: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2a5 5 0 0 0-5 5v3H4a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h3v3a5 5 0 0 0 5 5v0a5 5 0 0 0 5-5v-3h3a3 3 0 0 0 3-3v0a3 3 0 0 0-3-3h-3V7a5 5 0 0 0-5-5z" stroke="black" stroke-width="2" fill="white"/>
+        <circle cx="12" cy="12" r="1" fill="black"/>
+      </svg>`,
+      className: 'custom-plus-marker',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12]
+    });
+
     // Add new markers for filtered spaces
     filteredSpaces.forEach((space: Space) => {
-      const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)])
+      const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], { icon: plusIcon })
         .addTo(mapInstanceRef.current);
 
       const popupContent = `
