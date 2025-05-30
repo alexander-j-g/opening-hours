@@ -98,14 +98,13 @@ export default function Booking() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="citybee-element p-4 flex justify-between items-center mx-4">
+      <div className="citybee-element p-4 flex justify-between items-center mx-4 ml-[-18px] mr-[-18px] pl-[12px] pr-[12px] pt-[6px] pb-[6px]">
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">← Back</button>
         </Link>
         <h1 className="text-xl font-bold">Book {space.name}</h1>
         <div></div>
       </div>
-
       {/* Booking Form */}
       <div className="content-scroll px-4">
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pb-20">
@@ -202,7 +201,6 @@ export default function Booking() {
           </button>
         </form>
       </div>
-
       <BottomNavigation />
     </div>
   );
