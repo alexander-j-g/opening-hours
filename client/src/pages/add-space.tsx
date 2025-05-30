@@ -17,6 +17,7 @@ import { Upload, MapPin, Calendar, Settings } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "date-fns";
 
 // Extend the space schema for the form
@@ -29,6 +30,7 @@ const addSpaceSchema = insertSpaceSchema.extend({
   categories: z.object({
     powerSupply: z.string().default("standard"),
     waterAccess: z.string().default("basic-tap"),
+    bathroom: z.string().default("none"),
     internetConnectivity: z.string().default("basic-wifi"),
     heatingCooling: z.string().default("basic"),
     flooringType: z.string().default("concrete"),
@@ -86,7 +88,6 @@ export default function AddSpace() {
   const [addressQuery, setAddressQuery] = useState("");
   const [addressSuggestions, setAddressSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [restrictions, setRestrictions] = useState("");
   const [selectedDates, setSelectedDates] = useState<Date[]>([]);
 
   const form = useForm<AddSpaceFormData>({
@@ -105,6 +106,7 @@ export default function AddSpace() {
       categories: {
         powerSupply: "standard",
         waterAccess: "basic-tap",
+        bathroom: "none",
         internetConnectivity: "basic-wifi",
         heatingCooling: "basic",
         flooringType: "concrete",
@@ -315,18 +317,435 @@ export default function AddSpace() {
                 </div>
               </div>
 
-              {/* Add Restrictions */}
+              {/* Space Categories */}
               <div className="citybee-element bg-white p-4">
-                <Label className="text-lg font-medium flex items-center mb-4">
+                <Label className="text-lg font-medium flex items-center mb-6">
                   <Settings className="w-5 h-5 mr-2" />
-                  Add Restrictions
+                  Space Categories
                 </Label>
-                <Textarea
-                  placeholder="Specify any rules, restrictions, or requirements for your space (noise levels, equipment usage, etc.)"
-                  className="border-2 border-black bg-transparent text-lg p-4 min-h-24 resize-none"
-                  value={restrictions}
-                  onChange={(e) => setRestrictions(e.target.value)}
-                />
+                
+                <div className="space-y-6">
+                  {/* Physical Infrastructure */}
+                  <div>
+                    <h3 className="font-semibold text-lg mb-4 text-gray-800">Physical Infrastructure</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="categories.powerSupply"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Power Supply</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select power supply" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="standard">Standard outlets</SelectItem>
+                                <SelectItem value="high-voltage">High-voltage</SelectItem>
+                                <SelectItem value="three-phase">Three-phase</SelectItem>
+                                <SelectItem value="generator-backup">Generator backup</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.waterAccess"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Water Access</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select water access" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="basic-tap">Basic tap</SelectItem>
+                                <SelectItem value="full-kitchen">Full kitchen</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.bathroom"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Bathroom</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select bathroom facilities" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="toilet">Toilet</SelectItem>
+                                <SelectItem value="shower">Shower</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.internetConnectivity"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Internet Connectivity</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select internet" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="basic-wifi">Basic WiFi</SelectItem>
+                                <SelectItem value="high-speed-fiber">High-speed fiber</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.heatingCooling"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Heating/Cooling</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select climate control" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="basic">Basic</SelectItem>
+                                <SelectItem value="climate-controlled">Climate controlled</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.flooringType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Flooring Type</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select flooring" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="concrete">Concrete</SelectItem>
+                                <SelectItem value="wood">Wood</SelectItem>
+                                <SelectItem value="carpet">Carpet</SelectItem>
+                                <SelectItem value="industrial">Industrial</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.loadingAccess"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Loading Access</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select loading access" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="street-level">Street level</SelectItem>
+                                <SelectItem value="loading-dock">Loading dock</SelectItem>
+                                <SelectItem value="stairs-only">Stairs only</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Space Configuration */}
+                  <div>
+                    <h3 className="font-semibold text-lg mb-4 text-gray-800">Space Configuration</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="categories.layout"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Layout</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select layout" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="open-plan">Open plan</SelectItem>
+                                <SelectItem value="divided-rooms">Divided rooms</SelectItem>
+                                <SelectItem value="multiple-levels">Multiple levels</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.privacyLevel"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Privacy Level</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select privacy level" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="street-facing">Street-facing windows</SelectItem>
+                                <SelectItem value="private">Private</SelectItem>
+                                <SelectItem value="semi-private">Semi-private</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.acousticProperties"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Acoustic Properties</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select acoustics" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="soundproof">Soundproof</SelectItem>
+                                <SelectItem value="echo-prone">Echo-prone</SelectItem>
+                                <SelectItem value="standard">Standard</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Permitted Activities */}
+                  <div>
+                    <h3 className="font-semibold text-lg mb-4 text-gray-800">Permitted Activities</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="categories.noiseLevel"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Noise Level Allowed</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select noise level" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="quiet-only">Quiet only</SelectItem>
+                                <SelectItem value="moderate">Moderate</SelectItem>
+                                <SelectItem value="loud-music">Loud/music</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.foodPreparation"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Food Preparation</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select food prep" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="basic-prep">Basic prep</SelectItem>
+                                <SelectItem value="commercial-kitchen">Commercial kitchen</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.publicAccess"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Public Access</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select public access" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="private-events-only">Private events only</SelectItem>
+                                <SelectItem value="walk-in-customers">Walk-in customers allowed</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.assemblyWork"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Assembly/Construction Work</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select work type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="light-assembly">Light assembly</SelectItem>
+                                <SelectItem value="heavy-work">Heavy work</SelectItem>
+                                <SelectItem value="none">None</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Practical Considerations */}
+                  <div>
+                    <h3 className="font-semibold text-lg mb-4 text-gray-800">Practical Considerations</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="categories.parking"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Parking Availability</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select parking" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="street">Street</SelectItem>
+                                <SelectItem value="dedicated-spots">Dedicated spots</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.security"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Security Features</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select security" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="basic-locks">Basic locks</SelectItem>
+                                <SelectItem value="alarm-system">Alarm system</SelectItem>
+                                <SelectItem value="security-cameras">Security cameras</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.storage"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Storage Space</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select storage" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="minimal">Minimal</SelectItem>
+                                <SelectItem value="dedicated-areas">Dedicated storage areas</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.wasteDisposal"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Waste Disposal</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select waste disposal" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="standard-bins">Standard bins</SelectItem>
+                                <SelectItem value="recycling">Recycling</SelectItem>
+                                <SelectItem value="commercial-waste">Commercial waste</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Available From */}
