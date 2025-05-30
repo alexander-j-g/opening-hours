@@ -52,7 +52,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           </div>
         </div>
         
-        <div className="citybee-element p-2 flex-1">
+        <div className="citybee-element p-2 flex-1 outline-none">
           <input 
             type="text" 
             placeholder="Search spaces..." 
