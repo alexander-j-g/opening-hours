@@ -132,9 +132,15 @@
   /* Menu item hover effects */
   .menu-item:hover,
   .nav-item:hover,
-  button:hover,
+  button:hover:not(p):not(span),
   a:hover:not(.space-card a) {
     text-decoration: underline;
+  }
+
+  /* Explicitly prevent underline on p and span elements */
+  p:hover,
+  span:hover {
+    text-decoration: none !important;
   }
 
   /* Specific menu button hover effects */
