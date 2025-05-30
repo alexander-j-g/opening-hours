@@ -18,9 +18,9 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           <div className="citybee-element w-32 overflow-hidden">
             <div className="flex flex-col">
               <button 
-                className={`px-4 py-3 text-lg font-bold border-b-2 border-black transition-colors ${
+                className={`px-4 py-3 text-lg border-b-2 border-black transition-colors ${
                   currentView === "map" 
-                    ? "bg-white text-black" 
+                    ? "bg-white text-black font-bold" 
                     : "bg-black text-white cursor-pointer hover:bg-gray-800"
                 }`}
                 onClick={currentView === "time" ? onToggleView : undefined}
@@ -28,9 +28,9 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
                 SPACE
               </button>
               <button 
-                className={`px-4 py-3 text-lg font-bold transition-colors ${
+                className={`px-4 py-3 text-lg transition-colors ${
                   currentView === "time" 
-                    ? "bg-white text-black" 
+                    ? "bg-white text-black font-bold" 
                     : "bg-black text-white cursor-pointer hover:bg-gray-800"
                 }`}
                 onClick={currentView === "map" ? onToggleView : undefined}
