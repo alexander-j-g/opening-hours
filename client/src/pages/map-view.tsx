@@ -17,6 +17,7 @@ declare global {
 export default function MapView() {
   const [, setLocation] = useLocation();
   const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<FilterState>({
     powerSupply: false,
     waterAccess: false,
@@ -61,6 +62,14 @@ export default function MapView() {
   };
 
   const filteredSpaces = spaces.filter((space: Space) => {
+    // First apply search filter
+    const matchesSearch = searchQuery === "" || 
+      space.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      space.address.toLowerCase().includes(searchQuery.toLowerCase());
+
+    if (!matchesSearch) return false;
+
+    // Then apply category filters
     const activeFilters = Object.entries(filters)
       .filter(([_, isActive]) => isActive)
       .map(([key, _]) => key);
@@ -162,6 +171,8 @@ export default function MapView() {
         currentView="map"
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
       />
 
       <FilterPanel 

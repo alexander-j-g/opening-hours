@@ -34,3 +34,6 @@ export interface BookingFormData {
   personalMessage?: string;
   equipment?: string;
 }
+
+// Re-export Space type from schema
+export type { Space } from "@shared/schema";
