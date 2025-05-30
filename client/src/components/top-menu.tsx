@@ -13,7 +13,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
 
   return (
     <div className="fixed top-0 left-0 right-0 citybee-element p-4 bg-white mx-4 z-40">
-      <div className="flex items-stretch h-12">
+      <div className="flex items-stretch space-x-4 h-12">
         <div className="citybee-element overflow-hidden flex-shrink-0 h-full">
           <div className="flex flex-col h-full">
             {currentView === "time" ? (
@@ -52,7 +52,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           </div>
         </div>
         
-        <div className="citybee-element flex-1 h-full flex items-center">
+        <div className="citybee-element p-2 flex-1 outline-none h-full flex items-center ml-[0px] mr-[0px] pl-[0px] pr-[0px] pt-[0px] pb-[0px]">
           <input 
             type="text" 
             placeholder="Search spaces..." 
@@ -62,7 +62,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           />
         </div>
         
-        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full">
+        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] pl-[0px] pr-[0px] ml-[0px] mr-[0px]">
           Filter
         </button>
       </div>
