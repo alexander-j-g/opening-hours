@@ -20,14 +20,14 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
               <>
                 <button 
                   className="px-2 py-1 text-sm bg-white text-black font-bold border-b border-black"
-                  style={{ fontStretch: '125%' }}
+                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
                 >
                   Time
                 </button>
                 <button 
                   className="px-2 py-1 text-sm bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
-                  style={{ fontStretch: '125%' }}
+                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
                 >
                   Space
                 </button>
@@ -36,14 +36,14 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
               <>
                 <button 
                   className="px-2 py-1 text-sm bg-white text-black font-bold border-b border-black"
-                  style={{ fontStretch: '125%' }}
+                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
                 >
                   Space
                 </button>
                 <button 
                   className="px-2 py-1 text-sm bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
-                  style={{ fontStretch: '125%' }}
+                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
                 >
                   Time
                 </button>
