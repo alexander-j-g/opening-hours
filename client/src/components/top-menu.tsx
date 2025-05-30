@@ -19,7 +19,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-2 flex-1 bg-white text-black font-bold border-b border-black text-[20px] pl-[0px] pr-[0px]"
+                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black"
                   style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
                 >
                   Time
@@ -62,7 +62,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           />
         </div>
         
-        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] text-[20px] pl-[0px] pr-[0px]">
+        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full">
           Filter
         </button>
       </div>

@@ -96,13 +96,11 @@ export default function TimeView() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
-
       <FilterPanel 
         isVisible={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
       />
-
       <div className="content-scroll px-4 pt-20">
         <div className="space-y-4 pb-24">
           {filteredSpaces.length === 0 ? (
@@ -116,11 +114,10 @@ export default function TimeView() {
           )}
         </div>
       </div>
-
       {/* Bottom Time Picker */}
-      <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4">
+      <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4 pt-[4px] pb-[4px]">
         <div className="flex flex-col md:flex-row md:justify-center md:items-center gap-3">
-          <label className="text-sm md:text-base font-bold md:flex-shrink-0">Choose Time:</label>
+          <label className="md:text-base font-bold md:flex-shrink-0 text-[16px] pt-[0px] pb-[0px] mt-[-6px] mb-[-6px]">Choose Time:</label>
           <div className="flex space-x-2 md:space-x-4">
             <input 
               type="date" 
@@ -143,7 +140,6 @@ export default function TimeView() {
           </div>
         </div>
       </div>
-
       <BottomNavigation />
     </div>
   );
