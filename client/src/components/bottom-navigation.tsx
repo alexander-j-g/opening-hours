@@ -1,10 +1,29 @@
 
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function BottomNavigation() {
   const [location] = useLocation();
   const [isExpanded, setIsExpanded] = useState(false);
+  const { user, isAuthenticated } = useAuth();
+
+  const getProfileButton = () => {
+    if (isAuthenticated && user) {
+      const displayName = user.firstName || user.email?.split('@')[0] || 'Profile';
+      return (
+        <Link href="/profile">
+          <button className="citybee-button px-4 py-2 text-sm">{displayName}</button>
+        </Link>
+      );
+    } else {
+      return (
+        <a href="/api/login">
+          <button className="citybee-button px-4 py-2 text-sm">Sign Up</button>
+        </a>
+      );
+    }
+  };
 
   return (
     <div 
@@ -19,9 +38,7 @@ export default function BottomNavigation() {
         }`}
       >
         <div className="flex justify-around py-3 border-b-2 border-black">
-          <Link href="/profile">
-            <button className="citybee-button px-4 py-2 text-sm">Profile</button>
-          </Link>
+          {getProfileButton()}
           <Link href="/">
             <button className="citybee-button px-4 py-2 text-sm">Bookings</button>
           </Link>
