@@ -173,7 +173,7 @@ export default function MapView() {
       <div className="flex-1 mx-4 mb-20">
         <div 
           ref={mapRef}
-          className="w-full h-full min-h-96 citybee-element"
+          className="w-full h-full min-h-96 citybee-element z-10"
           style={{ minHeight: '400px' }}
         />
       </div>
