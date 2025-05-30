@@ -40,7 +40,7 @@ export default function BottomNavigation() {
       >
         <div className="flex justify-around py-3 border-b-2 border-black">
           {getProfileButton()}
-          <Link href="/">
+          <Link href="/bookings">
             <button className="citybee-button px-4 py-2 text-sm">Bookings</button>
           </Link>
           <Link href="/add-space">
