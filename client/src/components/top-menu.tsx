@@ -62,7 +62,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           />
         </div>
         
-        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full">
+        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] text-[20px] pl-[0px] pr-[0px]">
           Filter
         </button>
       </div>
