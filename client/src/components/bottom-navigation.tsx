@@ -8,7 +8,7 @@ export default function BottomNavigation() {
 
   return (
     <div 
-      className="fixed bottom-0 left-0 right-0 citybee-element bg-white z-50"
+      className="fixed bottom-0 left-0 right-0 citybee-element bg-white z-50 mx-4"
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
