@@ -15,6 +15,9 @@ import { insertSpaceSchema } from "@shared/schema";
 import { z } from "zod";
 import { Upload, MapPin, Calendar, Settings } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
 
 // Extend the space schema for the form
 const addSpaceSchema = insertSpaceSchema.extend({
@@ -46,26 +49,32 @@ const addSpaceSchema = insertSpaceSchema.extend({
 
 type AddSpaceFormData = z.infer<typeof addSpaceSchema>;
 
-// Mock address suggestions for Vienna - in a real app, you'd use a geocoding API
-const getAddressSuggestions = (query: string) => {
-  const suggestions = [
-    "Mariahilfer Strasse 1, 1060 Wien, Austria",
-    "Stephansplatz 1, 1010 Wien, Austria",
-    "Prater 1, 1020 Wien, Austria",
-    "Naschmarkt 1, 1040 Wien, Austria",
-    "Museumsplatz 1, 1070 Wien, Austria",
-    "Graben 1, 1010 Wien, Austria",
-    "Ringstrasse 1, 1010 Wien, Austria",
-    "Donaukanal 1, 1010 Wien, Austria",
-    "Schönbrunn 1, 1130 Wien, Austria",
-    "Belvedere 1, 1030 Wien, Austria"
-  ];
+// OpenStreetMap Nominatim API for address suggestions
+const getAddressSuggestions = async (query: string) => {
+  if (!query || query.length < 3) return [];
   
-  if (!query || query.length < 2) return [];
-  
-  return suggestions.filter(address => 
-    address.toLowerCase().includes(query.toLowerCase())
-  ).slice(0, 5);
+  try {
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&countrycodes=at&addressdetails=1`,
+      {
+        headers: {
+          'User-Agent': 'CityBee-Space-Booking-App'
+        }
+      }
+    );
+    
+    if (!response.ok) return [];
+    
+    const data = await response.json();
+    return data.map((item: any) => ({
+      display_name: item.display_name,
+      lat: item.lat,
+      lon: item.lon
+    }));
+  } catch (error) {
+    console.error('Error fetching address suggestions:', error);
+    return [];
+  }
 };
 
 export default function AddSpace() {
@@ -75,8 +84,10 @@ export default function AddSpace() {
   const queryClient = useQueryClient();
   
   const [addressQuery, setAddressQuery] = useState("");
-  const [addressSuggestions, setAddressSuggestions] = useState<string[]>([]);
+  const [addressSuggestions, setAddressSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [restrictions, setRestrictions] = useState("");
+  const [selectedDates, setSelectedDates] = useState<Date[]>([]);
 
   const form = useForm<AddSpaceFormData>({
     resolver: zodResolver(addSpaceSchema),
@@ -132,12 +143,12 @@ export default function AddSpace() {
     },
   });
 
-  const handleAddressChange = (value: string) => {
+  const handleAddressChange = async (value: string) => {
     setAddressQuery(value);
     form.setValue("address", value);
     
-    if (value.length >= 2) {
-      const suggestions = getAddressSuggestions(value);
+    if (value.length >= 3) {
+      const suggestions = await getAddressSuggestions(value);
       setAddressSuggestions(suggestions);
       setShowSuggestions(true);
     } else {
@@ -145,15 +156,12 @@ export default function AddSpace() {
     }
   };
 
-  const selectAddress = (address: string) => {
-    setAddressQuery(address);
-    form.setValue("address", address);
+  const selectAddress = (suggestion: any) => {
+    setAddressQuery(suggestion.display_name);
+    form.setValue("address", suggestion.display_name);
+    form.setValue("lat", suggestion.lat);
+    form.setValue("lng", suggestion.lon);
     setShowSuggestions(false);
-    
-    // In a real app, you'd geocode this address to get lat/lng
-    // For now, we'll use default Vienna coordinates
-    form.setValue("lat", "48.2082");
-    form.setValue("lng", "16.3738");
   };
 
   const onSubmit = (data: AddSpaceFormData) => {
@@ -256,7 +264,7 @@ export default function AddSpace() {
                                 >
                                   <div className="flex items-center">
                                     <MapPin className="w-4 h-4 mr-2 text-gray-500" />
-                                    {suggestion}
+                                    <div className="text-sm">{suggestion.display_name}</div>
                                   </div>
                                 </button>
                               ))}
@@ -313,36 +321,73 @@ export default function AddSpace() {
                   <Settings className="w-5 h-5 mr-2" />
                   Add Restrictions
                 </Label>
-                <div className="text-gray-600 p-4 border border-gray-200 rounded">
-                  <p>Specify any rules, restrictions, or requirements for your space (noise levels, equipment usage, etc.)</p>
-                  <Button type="button" variant="outline" className="mt-3">
-                    Add Restrictions
-                  </Button>
-                </div>
+                <Textarea
+                  placeholder="Specify any rules, restrictions, or requirements for your space (noise levels, equipment usage, etc.)"
+                  className="border-2 border-black bg-transparent text-lg p-4 min-h-24 resize-none"
+                  value={restrictions}
+                  onChange={(e) => setRestrictions(e.target.value)}
+                />
               </div>
 
               {/* Available From */}
               <div className="citybee-element bg-white p-4">
-                <FormField
-                  control={form.control}
-                  name="availability.hours"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-lg font-medium flex items-center">
-                        <Calendar className="w-5 h-5 mr-2" />
-                        Available from:
-                      </FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Specify your availability (e.g., Monday-Friday 9:00-18:00, Weekends by appointment)"
-                          className="border-2 border-black bg-transparent text-lg p-4 min-h-24 resize-none"
-                          {...field}
+                <Label className="text-lg font-medium flex items-center mb-4">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Available from:
+                </Label>
+                
+                <div className="space-y-4">
+                  {/* Calendar for date selection */}
+                  <div>
+                    <Label className="text-sm font-medium mb-2 block">Select Available Dates:</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="w-full h-14 border-2 border-black justify-start text-left font-normal"
+                        >
+                          <Calendar className="mr-2 h-4 w-4" />
+                          {selectedDates.length > 0
+                            ? `${selectedDates.length} date(s) selected`
+                            : "Select available dates"
+                          }
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <CalendarComponent
+                          mode="multiple"
+                          selected={selectedDates}
+                          onSelect={(dates) => {
+                            setSelectedDates(dates || []);
+                            const dateStrings = (dates || []).map(date => format(date, 'yyyy-MM-dd'));
+                            form.setValue("availability.dates", dateStrings);
+                          }}
+                          className="rounded-md border"
                         />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+
+                  {/* Hours input */}
+                  <FormField
+                    control={form.control}
+                    name="availability.hours"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-sm font-medium">Available Hours:</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="e.g., 9:00-18:00, Monday-Friday"
+                            className="border-2 border-black bg-transparent text-lg p-4 h-14"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
               </div>
 
               {/* Submit Button */}
