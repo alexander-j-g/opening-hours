@@ -144,23 +144,30 @@
 
   /* Calendar input styling to open upward on desktop */
   @media (min-width: 768px) {
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      cursor: pointer;
-    }
-    
-    /* Force calendar to display above input on desktop */
     .calendar-upward {
       position: relative;
-      z-index: 1000;
+      z-index: 1001;
     }
     
     .calendar-upward::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
+    
+    /* Force calendar popup to appear above input */
+    .calendar-upward::-webkit-datetime-edit {
       position: relative;
     }
     
-    /* Transform calendar position to appear above */
-    .calendar-upward:focus {
-      transform: translateY(-10px);
+    /* Add custom CSS for upward calendar display */
+    .calendar-upward::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      z-index: 1002;
+      pointer-events: none;
     }
   }
 
