@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import type { Space } from "../types";
+import type { Space } from "@shared/schema";
 
 interface SpaceCardProps {
   space: Space;

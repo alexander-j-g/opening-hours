@@ -5,7 +5,8 @@ import TopMenu from "../components/top-menu";
 import FilterPanel from "../components/filter-panel";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
-import type { FilterState, Space } from "../types";
+import type { FilterState } from "../types";
+import type { Space } from "@shared/schema";
 
 // Leaflet imports
 declare global {
@@ -88,11 +89,21 @@ export default function MapView() {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+      link.crossOrigin = '';
       document.head.appendChild(link);
 
       const script = document.createElement('script');
       script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      script.onload = initializeMap;
+      script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+      script.crossOrigin = '';
+      script.onload = () => {
+        // Small delay to ensure CSS is loaded
+        setTimeout(initializeMap, 100);
+      };
+      script.onerror = () => {
+        console.error('Failed to load Leaflet library');
+      };
       document.head.appendChild(script);
     } else {
       initializeMap();
@@ -116,13 +127,29 @@ export default function MapView() {
     if (!window.L || !mapRef.current || mapInstanceRef.current) return;
 
     try {
-      mapInstanceRef.current = window.L.map(mapRef.current).setView([48.2082, 16.3738], 13);
+      // Clear any existing map first
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+      }
+
+      mapInstanceRef.current = window.L.map(mapRef.current, {
+        center: [48.2082, 16.3738],
+        zoom: 13,
+        zoomControl: true,
+        scrollWheelZoom: true
+      });
 
       window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+        tileSize: 256,
+        zoomOffset: 0
       }).addTo(mapInstanceRef.current);
 
-      updateMapMarkers();
+      // Add markers after map is initialized
+      if (filteredSpaces.length > 0) {
+        updateMapMarkers();
+      }
     } catch (error) {
       console.error('Error initializing map:', error);
     }

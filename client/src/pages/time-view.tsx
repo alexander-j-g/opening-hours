@@ -6,7 +6,8 @@ import FilterPanel from "../components/filter-panel";
 import SpaceCard from "../components/space-card";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
-import type { FilterState, TimeSelection, Space } from "../types";
+import type { FilterState, TimeSelection } from "../types";
+import type { Space } from "@shared/schema";
 
 export default function TimeView() {
   const [, setLocation] = useLocation();

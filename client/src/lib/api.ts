@@ -1,5 +1,6 @@
 import { apiRequest } from "./queryClient";
-import type { Space, Booking, BookingFormData } from "../types";
+import type { Space, Booking } from "@shared/schema";
+import type { BookingFormData } from "../types";
 
 export const spacesApi = {
   getAll: () => fetch("/api/spaces").then(res => res.json()) as Promise<Space[]>,
