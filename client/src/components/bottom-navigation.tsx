@@ -23,7 +23,7 @@ export default function BottomNavigation() {
             <button className="citybee-button px-4 py-2 text-sm">Profile</button>
           </Link>
           <Link href="/">
-            <button className="citybee-button px-4 py-2 text-sm">Home</button>
+            <button className="citybee-button px-4 py-2 text-sm">Bookings</button>
           </Link>
           <Link href="/add-space">
             <button className="citybee-button px-4 py-2 text-sm">Add Space</button>
