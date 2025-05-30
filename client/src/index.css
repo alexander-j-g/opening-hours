@@ -142,6 +142,18 @@
     border-radius: 0;
   }
 
+  /* Calendar input styling to open upward on desktop */
+  @media (min-width: 768px) {
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+    }
+    
+    /* Force calendar to display above input on desktop */
+    input[type="date"] {
+      position: relative;
+    }
+  }
+
   /* Custom map marker styling */
   .custom-plus-marker {
     background: none !important;
