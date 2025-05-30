@@ -147,6 +147,23 @@
     background: none !important;
     border: none !important;
   }
+
+  /* Desktop date input calendar positioning */
+  @media (min-width: 768px) {
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      filter: invert(0);
+    }
+    
+    /* Force calendar to open upward on desktop */
+    input[type="date"] {
+      position: relative;
+    }
+    
+    input[type="date"]::-webkit-datetime-edit {
+      text-align: center;
+    }
+  }
 }
 
 @layer components {
