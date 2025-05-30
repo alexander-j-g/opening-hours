@@ -4,7 +4,7 @@ export default function Landing() {
   return (
     <div className="page-container justify-center items-center p-4">
       <div className="text-center mb-12">
-        <h2 className="text-2xl mb-12">I am looking for</h2>
+        <h2 className="text-2xl mb-12">Welcome! Are you looking for a specific</h2>
         
         <div className="space-y-6">
           <Link href="/time">
