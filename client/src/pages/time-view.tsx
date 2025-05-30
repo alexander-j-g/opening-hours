@@ -58,6 +58,10 @@ export default function TimeView() {
     }));
   };
 
+  const handleApplyFilters = () => {
+    setShowFilters(false);
+  };
+
   const filteredSpaces = spaces.filter((space: Space) => {
     // First apply search filter
     const matchesSearch = searchQuery === "" || 
@@ -100,6 +104,7 @@ export default function TimeView() {
         isVisible={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
+        onApplyFilters={handleApplyFilters}
       />
       <div className="content-scroll px-4 pt-20">
         <div className="space-y-4 pb-24">

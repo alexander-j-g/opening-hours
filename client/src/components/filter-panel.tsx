@@ -4,6 +4,7 @@ interface FilterPanelProps {
   isVisible: boolean;
   filters: FilterState;
   onFilterChange: (filter: keyof FilterState) => void;
+  onApplyFilters?: () => void;
 }
 
 const filterOptions: { key: keyof FilterState; label: string }[] = [
@@ -21,13 +22,13 @@ const filterOptions: { key: keyof FilterState; label: string }[] = [
   { key: "wasteDisposal", label: "Waste Disposal" },
 ];
 
-export default function FilterPanel({ isVisible, filters, onFilterChange }: FilterPanelProps) {
+export default function FilterPanel({ isVisible, filters, onFilterChange, onApplyFilters }: FilterPanelProps) {
   if (!isVisible) return null;
 
   return (
     <div className="citybee-element mx-4 mb-2 p-4">
       <h3 className="font-bold mb-3">Filter by Categories</h3>
-      <div className="grid grid-cols-2 gap-2 text-sm">
+      <div className="grid grid-cols-2 gap-2 text-sm mb-4">
         {filterOptions.map(({ key, label }) => (
           <button
             key={key}
@@ -38,6 +39,14 @@ export default function FilterPanel({ isVisible, filters, onFilterChange }: Filt
           </button>
         ))}
       </div>
+      {onApplyFilters && (
+        <button
+          onClick={onApplyFilters}
+          className="citybee-button w-full py-2 px-4 font-bold"
+        >
+          Apply Filters
+        </button>
+      )}
     </div>
   );
 }

@@ -62,6 +62,10 @@ export default function MapView() {
     }));
   };
 
+  const handleApplyFilters = () => {
+    setShowFilters(false);
+  };
+
   const filteredSpaces = spaces.filter((space: Space) => {
     // First apply search filter
     const matchesSearch = searchQuery === "" || 
@@ -217,6 +221,7 @@ export default function MapView() {
         isVisible={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
+        onApplyFilters={handleApplyFilters}
       />
 
       <div className="flex-1 mx-4 mb-20 pt-20">
