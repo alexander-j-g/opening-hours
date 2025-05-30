@@ -51,7 +51,7 @@
   * {
     @apply border-border;
     border-radius: 0 !important;
-    font-family: "Times New Roman", serif !important;
+    font-family: "Helvetica", sans-serif !important;
   }
 
   body {
