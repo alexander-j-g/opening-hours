@@ -9,6 +9,7 @@ import MapView from "@/pages/map-view";
 import SpaceDetail from "@/pages/space-detail";
 import Booking from "@/pages/booking";
 import Bookings from "@/pages/bookings";
+import AddSpace from "@/pages/add-space";
 import Success from "@/pages/success";
 import Profile from "@/pages/profile";
 import NotFound from "@/pages/not-found";
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/space/:id" component={SpaceDetail} />
       <Route path="/book/:id" component={Booking} />
       <Route path="/bookings" component={Bookings} />
+      <Route path="/add-space" component={AddSpace} />
       <Route path="/profile" component={Profile} />
       <Route path="/success" component={Success} />
       <Route component={NotFound} />
