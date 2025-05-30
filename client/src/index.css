@@ -60,12 +60,12 @@
 
   /* Citybee design system classes */
   .citybee-element {
-    @apply border-2 border-black bg-white text-black;
+    @apply border border-black bg-white text-black;
     border-radius: 0 !important;
   }
 
   .citybee-button {
-    @apply border-2 border-black bg-white text-black transition-colors duration-200;
+    @apply border border-black bg-white text-black transition-colors duration-200;
     border-radius: 0 !important;
   }
 
@@ -78,7 +78,7 @@
   }
 
   .citybee-input {
-    @apply border-2 border-black bg-white text-black;
+    @apply border border-black bg-white text-black;
     border-radius: 0 !important;
   }
 
@@ -87,7 +87,7 @@
   }
 
   .filter-toggle {
-    @apply border-2 border-black bg-white text-black transition-colors duration-200;
+    @apply border border-black bg-white text-black transition-colors duration-200;
     border-radius: 0 !important;
   }
 
@@ -96,7 +96,7 @@
   }
 
   .space-card {
-    @apply border-2 border-black bg-white;
+    @apply border border-black bg-white;
     border-radius: 0 !important;
   }
 
@@ -115,12 +115,12 @@
 
   /* Leaflet map styling */
   .leaflet-container {
-    @apply border-2 border-black;
+    @apply border border-black;
     border-radius: 0 !important;
   }
 
   .leaflet-popup-content-wrapper {
-    @apply border-2 border-black bg-white;
+    @apply border border-black bg-white;
     border-radius: 0 !important;
   }
 
@@ -182,7 +182,7 @@
   .page-container {
     @apply min-h-screen flex flex-col bg-white;
     margin: 16px;
-    border: 2px solid black;
+    border: 1px solid black;
     position: relative;
     padding: 16px;
   }
