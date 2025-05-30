@@ -15,28 +15,45 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
     <div className="citybee-element p-4">
       <div className="flex justify-between items-center mb-3">
         <div className="flex items-center space-x-4">
-          <span className="text-lg font-bold">
-            {currentView === "time" ? "TIME" : "SPACE"}
-          </span>
-          <div className="citybee-element p-2">
-            <label className="flex items-center cursor-pointer">
-              <input 
-                type="checkbox" 
-                className="hidden" 
-                onChange={onToggleView}
-                checked={currentView === "map"}
-              />
-              <span className="citybee-button px-3 py-1 text-sm">
-                {currentView === "time" ? "SPACE" : "TIME"}
-              </span>
-            </label>
+          <div className="citybee-element w-32 overflow-hidden">
+            <div className="flex flex-col">
+              {currentView === "time" ? (
+                <>
+                  <button 
+                    className="px-4 py-3 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  >
+                    TIME
+                  </button>
+                  <button 
+                    className="px-4 py-3 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                    onClick={onToggleView}
+                  >
+                    SPACE
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button 
+                    className="px-4 py-3 text-lg bg-white text-black font-bold border-b-2 border-black"
+                  >
+                    SPACE
+                  </button>
+                  <button 
+                    className="px-4 py-3 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
+                    onClick={onToggleView}
+                  >
+                    TIME
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
         <button onClick={onToggleFilters} className="citybee-button px-4 py-2">
           Filter
         </button>
       </div>
-      
+
       <div className="citybee-element p-2">
         <input 
           type="text" 
