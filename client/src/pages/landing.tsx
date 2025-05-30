@@ -24,7 +24,7 @@ export default function Landing() {
           Welcome! Are you looking for a specific
         </h2>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           <Link href="/time">
             <button className="citybee-button w-64 h-20 text-2xl font-bold">
               TIME
