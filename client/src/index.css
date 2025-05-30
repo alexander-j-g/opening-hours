@@ -145,7 +145,19 @@
 
 @layer components {
   .page-container {
-    @apply min-h-screen flex flex-col bg-white;
+    @apply min-h-screen flex flex-col bg-white p-4;
+  }
+
+  .page-container::before {
+    content: '';
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 2px solid black;
+    pointer-events: none;
+    z-index: 1000;
   }
 
   .content-scroll {
