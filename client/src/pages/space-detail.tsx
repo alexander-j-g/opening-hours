@@ -60,11 +60,14 @@ export default function SpaceDetail() {
             </div>
           </div>
           
-          <Link href={`/book/${space.id}`}>
-            <button className="citybee-button w-full py-4 text-2xl font-bold">
-              BOOK
-            </button>
-          </Link>
+          {/* Fixed BOOK button above bottom menu */}
+          <div className="fixed bottom-20 left-4 right-4 z-40">
+            <Link href={`/book/${space.id}`}>
+              <button className="citybee-button w-full py-4 text-2xl font-bold bg-white">
+                BOOK
+              </button>
+            </Link>
+          </div>
           
           <div className="citybee-element p-4">
             <h3 className="font-bold text-lg mb-2">Available Time</h3>
