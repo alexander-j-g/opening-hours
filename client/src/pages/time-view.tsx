@@ -11,7 +11,11 @@ import type { FilterState, TimeSelection, Space } from "../types";
 export default function TimeView() {
   const [, setLocation] = useLocation();
   const [showFilters, setShowFilters] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [timeSelection, setTimeSelection] = useState<TimeSelection>({
+    date: new Date().toISOString().split('T')[0],
+    startTime: "09:00",
+    endTime: "17:00",
+  });
   const [filters, setFilters] = useState<FilterState>({
     powerSupply: false,
     waterAccess: false,
@@ -63,9 +67,7 @@ export default function TimeView() {
       const categoryKey = filter as keyof typeof space.categories;
       return space.categories[categoryKey];
     });
-  }).filter(space =>
-    space.address.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  });
 
   if (isLoading) {
     return (
@@ -81,8 +83,6 @@ export default function TimeView() {
         currentView="time"
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
-        searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
       />
 
       <FilterPanel 
