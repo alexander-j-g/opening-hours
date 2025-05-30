@@ -24,15 +24,15 @@ export default function Landing() {
           Welcome! Are you looking for a specific
         </h2>
 
-        <div className="space-y-6">
+        <div className="flex justify-center space-x-8">
           <Link href="/time">
-            <button className="citybee-button w-64 h-20 text-2xl font-bold">
-              TIME
+            <button className="citybee-button w-32 h-16 text-lg font-bold">
+              Time
             </button>
           </Link>
           <Link href="/map">
-            <button className="citybee-button w-64 h-20 text-2xl font-bold">
-              LOCATION
+            <button className="citybee-button w-32 h-16 text-lg font-bold">
+              Location
             </button>
           </Link>
         </div>
