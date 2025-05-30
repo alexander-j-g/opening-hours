@@ -118,73 +118,28 @@ export default function TimeView() {
       </div>
 
       {/* Bottom Time Picker */}
-      <div className="fixed bottom-16 left-0 right-0 citybee-element bg-white mx-4">
-        {/* Mobile Layout */}
-        <div className="md:hidden p-4">
-          <div className="flex justify-between items-center">
-            <label className="text-sm font-bold">Choose Time:</label>
-            <div className="flex space-x-2">
-              <input 
-                type="date" 
-                className="citybee-input px-2 py-1 text-xs"
-                value={timeSelection.date}
-                onChange={(e) => setTimeSelection(prev => ({ ...prev, date: e.target.value }))}
-              />
-              <input 
-                type="time" 
-                className="citybee-input px-2 py-1 text-xs"
-                value={timeSelection.startTime}
-                onChange={(e) => setTimeSelection(prev => ({ ...prev, startTime: e.target.value }))}
-              />
-              <input 
-                type="time" 
-                className="citybee-input px-2 py-1 text-xs"
-                value={timeSelection.endTime}
-                onChange={(e) => setTimeSelection(prev => ({ ...prev, endTime: e.target.value }))}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Desktop Layout */}
-        <div className="hidden md:block p-8">
-          <div className="flex flex-col items-center space-y-6">
-            <label className="text-2xl font-bold">Choose Time:</label>
-            <div className="flex space-x-6">
-              <div className="flex flex-col items-center space-y-2">
-                <label className="text-lg font-medium">Date</label>
-                <input 
-                  type="date" 
-                  className="citybee-input px-4 py-3 text-lg w-48 text-center"
-                  style={{ 
-                    colorScheme: 'light',
-                    appearance: 'none',
-                    WebkitAppearance: 'none',
-                    MozAppearance: 'none'
-                  }}
-                  value={timeSelection.date}
-                  onChange={(e) => setTimeSelection(prev => ({ ...prev, date: e.target.value }))}
-                />
-              </div>
-              <div className="flex flex-col items-center space-y-2">
-                <label className="text-lg font-medium">Start Time</label>
-                <input 
-                  type="time" 
-                  className="citybee-input px-4 py-3 text-lg w-32 text-center"
-                  value={timeSelection.startTime}
-                  onChange={(e) => setTimeSelection(prev => ({ ...prev, startTime: e.target.value }))}
-                />
-              </div>
-              <div className="flex flex-col items-center space-y-2">
-                <label className="text-lg font-medium">End Time</label>
-                <input 
-                  type="time" 
-                  className="citybee-input px-4 py-3 text-lg w-32 text-center"
-                  value={timeSelection.endTime}
-                  onChange={(e) => setTimeSelection(prev => ({ ...prev, endTime: e.target.value }))}
-                />
-              </div>
-            </div>
+      <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4">
+        <div className="flex justify-between items-center">
+          <label className="text-sm font-bold">Choose Time:</label>
+          <div className="flex space-x-2">
+            <input 
+              type="date" 
+              className="citybee-input px-2 py-1 text-xs"
+              value={timeSelection.date}
+              onChange={(e) => setTimeSelection(prev => ({ ...prev, date: e.target.value }))}
+            />
+            <input 
+              type="time" 
+              className="citybee-input px-2 py-1 text-xs"
+              value={timeSelection.startTime}
+              onChange={(e) => setTimeSelection(prev => ({ ...prev, startTime: e.target.value }))}
+            />
+            <input 
+              type="time" 
+              className="citybee-input px-2 py-1 text-xs"
+              value={timeSelection.endTime}
+              onChange={(e) => setTimeSelection(prev => ({ ...prev, endTime: e.target.value }))}
+            />
           </div>
         </div>
       </div>
