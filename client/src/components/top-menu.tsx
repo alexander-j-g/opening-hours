@@ -12,8 +12,8 @@ interface TopMenuProps {
 export default function TopMenu({ onToggleView, onToggleFilters, currentView, searchQuery, onSearchChange }: TopMenuProps) {
 
   return (
-    <div className="citybee-element p-4">
-      <div className="flex items-center space-x-4">
+    <div className="citybee-element p-4 mx-4">
+      <div className="flex items-center space-x-4"></div>
         <div className="citybee-element overflow-hidden flex-shrink-0">
           <div className="flex flex-col">
             {currentView === "time" ? (
