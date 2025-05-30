@@ -5,10 +5,19 @@ interface TopMenuProps {
   onToggleView: () => void;
   onToggleFilters: () => void;
   currentView: "time" | "map";
+  onSearchChange?: (query: string) => void;
 }
 
-export default function TopMenu({ onToggleView, onToggleFilters, currentView }: TopMenuProps) {
+export default function TopMenu({ onToggleView, onToggleFilters, currentView, onSearchChange }: TopMenuProps) {
   const [searchQuery, setSearchQuery] = useState("");
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+    if (onSearchChange) {
+      onSearchChange(query);
+    }
+  };
 
   return (
     <div className="citybee-element p-4">
@@ -39,10 +48,10 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView }: 
       <div className="citybee-element p-2">
         <input 
           type="text" 
-          placeholder="Search spaces..." 
+          placeholder="Search by address..." 
           className="citybee-input w-full p-2"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={handleSearchChange}
         />
       </div>
     </div>
