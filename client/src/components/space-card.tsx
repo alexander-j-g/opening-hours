@@ -12,7 +12,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
         <div className="citybee-element h-32 mb-3 bg-gray-200 flex items-center justify-center">
           <span className="text-gray-500 text-sm">Image placeholder</span>
         </div>
-        <h3 className="font-bold text-lg mb-2 hover:underline">{space.name}</h3>
+        <h3 className="font-bold text-lg mb-2">{space.name}</h3>
         <p className="text-sm mb-2">{space.address}</p>
         <p className="text-sm mb-3">{space.description}</p>
         <div className="flex flex-wrap gap-1">
