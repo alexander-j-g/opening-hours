@@ -6,24 +6,22 @@ import { insertSpaceSchema, insertBookingSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication
+  await setupAuth(app);
+
   // Seed database on startup
   await seedDatabase();
 
-  // Simple auth check for now - returns null when not authenticated
-  app.get('/api/auth/user', async (req, res) => {
-    // For now, return null to indicate no user is logged in
-    // This allows the frontend to show "Sign Up" button
-    res.json(null);
-  });
-
-  // Placeholder login route
-  app.get('/api/login', (req, res) => {
-    res.json({ message: "Login functionality will be implemented with proper authentication setup" });
-  });
-
-  // Placeholder logout route
-  app.get('/api/logout', (req, res) => {
-    res.json({ message: "Logout functionality will be implemented with proper authentication setup" });
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
   });
 
   // Spaces endpoints
