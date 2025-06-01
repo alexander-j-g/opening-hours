@@ -6,14 +6,14 @@ interface SpaceCardProps {
 }
 
 export default function SpaceCard({ space }: SpaceCardProps) {
-  const hasImages = space.images && space.images.length > 0;
-  
   // Generate a unique color for each space as fallback
   const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
   
   // Try multiple image formats - will fallback through these options
   const imageFormats = ['png', 'jpg', 'jpeg'];
-  const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
+  const baseUrl = window.location.protocol + '//' + window.location.host;
+  // Always try local files first - ignore database image URLs
+  const spaceImageUrl = `${baseUrl}/images/spaces/space-${space.id}.${imageFormats[0]}`;
   
   return (
     <Link href={`/space/${space.id}`}>
@@ -40,7 +40,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
                 // Try next format
                 const nextFormat = imageFormats[currentFormatIndex + 1];
                 console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
-                e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
+                e.currentTarget.src = `${baseUrl}/images/spaces/space-${space.id}.${nextFormat}`;
               } else {
                 // All formats failed, show colored background with initials
                 console.log(`All formats failed for space ${space.id}, showing fallback`);
