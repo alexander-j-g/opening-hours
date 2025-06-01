@@ -57,28 +57,34 @@ export default function SpaceDetail() {
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
             <p className="text-lg">{space.address}</p>
           </div>
-          
-          <div className="citybee-element p-4 mt-[12px] mb-[12px] pl-[0px] pr-[0px] pt-[0px] pb-[0px]">
+
+          <div className="citybee-element p-4">
             <div 
               className="h-48 flex items-center justify-center citybee-element overflow-hidden"
               style={{ backgroundColor }}
             >
               <img 
-                src={space.images && space.images.length > 0 ? space.images[0] : spaceImageUrl} 
+                src={spaceImageUrl} 
                 alt={space.name}
                 className="w-full h-full object-cover"
+                onLoad={() => {
+                  console.log(`Image loaded for space ${space.id}: ${spaceImageUrl}`);
+                }}
                 onError={(e) => {
+                  console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
                   // Try next image format
                   const currentSrc = e.currentTarget.src;
                   const currentFormat = currentSrc.split('.').pop();
                   const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
-                  
+
                   if (currentFormatIndex < imageFormats.length - 1) {
                     // Try next format
                     const nextFormat = imageFormats[currentFormatIndex + 1];
+                    console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
                     e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
                   } else {
                     // All formats failed, show colored background with initials
+                    console.log(`All formats failed for space ${space.id}, showing fallback`);
                     e.currentTarget.style.display = 'none';
                     const parent = e.currentTarget.parentElement;
                     if (parent) {
@@ -89,7 +95,7 @@ export default function SpaceDetail() {
               />
             </div>
           </div>
-          
+
           {/* Fixed BOOK button above bottom menu */}
           <div className="fixed bottom-16 left-4 right-4 z-40">
             <Link href={`/book/${space.id}`}>
@@ -98,7 +104,7 @@ export default function SpaceDetail() {
               </button>
             </Link>
           </div>
-          
+
           <div className="citybee-element p-4">
             <h3 className="font-bold text-lg mb-2">Available Time</h3>
             <p>{space.availability?.hours || "Available by arrangement"}</p>
@@ -110,11 +116,11 @@ export default function SpaceDetail() {
               ))}
             </div>
           </div>
-          
+
           <div className="citybee-element p-4">
             <h3 className="font-bold text-lg mb-2">Description and Regulations</h3>
             <p className="mb-4">{space.description}</p>
-            
+
             <div className="space-y-2">
               <h4 className="font-bold">Categories:</h4>
               <div className="grid grid-cols-2 gap-2">
@@ -127,7 +133,7 @@ export default function SpaceDetail() {
                 ))}
               </div>
             </div>
-            
+
             <div className="mt-4 space-y-1 text-sm citybee-element p-3">
               <h4 className="font-bold mb-2">General Regulations:</h4>
               <p>• No smoking allowed</p>
