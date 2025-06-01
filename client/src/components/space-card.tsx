@@ -9,7 +9,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   return (
     <Link href={`/space/${space.id}`}>
       <div className="space-card p-4 cursor-pointer hover:bg-gray-50">
-        <div className="citybee-element h-32 mb-3 bg-gray-200 flex items-center justify-center">
+        <div className="citybee-element h-32 mb-3 bg-gray-200 flex items-center justify-center" >
           <span className="text-gray-500 text-sm">Image placeholder</span>
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
