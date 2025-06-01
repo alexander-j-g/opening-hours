@@ -4,25 +4,21 @@ import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
 
-// Array of placeholder image paths
-const placeholderImages = [
-  "/attached_assets/placeholder-images/00002-002-1.png",
-  "/attached_assets/placeholder-images/00003-002-1.png",
-  "/attached_assets/placeholder-images/00005-002-1.png",
-  "/attached_assets/placeholder-images/00007-002-1.png",
-  "/attached_assets/placeholder-images/00008-004-1.png",
-  "/attached_assets/placeholder-images/00010-002-1.png",
-  "/attached_assets/placeholder-images/00012-008-1.png",
-  "/attached_assets/placeholder-images/00013-006-1.png",
-  "/attached_assets/placeholder-images/00014-002-1.png",
-  "/attached_assets/placeholder-images/00017-008-1.png",
-  "/attached_assets/placeholder-images/00018-010-1.png",
+// Use only the working placeholder images
+const workingImages = [
   "/attached_assets/placeholder-images/00019-006-1.png",
-  "/attached_assets/placeholder-images/00020-012-1.png",
-  "/attached_assets/placeholder-images/00022-002-1.png",
-  "/attached_assets/placeholder-images/00022-008-1.png",
-  "/attached_assets/placeholder-images/00023-012-1.png",
-  "/attached_assets/placeholder-images/00024-010-1.png"
+  "/attached_assets/placeholder-images/00020-012-1.png"
+];
+
+const placeholderImages = [
+  ...workingImages,
+  ...workingImages,
+  ...workingImages,
+  ...workingImages,
+  ...workingImages,
+  ...workingImages,
+  ...workingImages,
+  ...workingImages
 ];
 
 export default function SpaceDetail() {
