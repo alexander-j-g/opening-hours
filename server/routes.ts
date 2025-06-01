@@ -80,21 +80,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/spaces/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const updates = req.body;
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
 
-      console.log("Updating space with ID:", id);
-      console.log("Updates:", updates);
-
-      const updatedSpace = await storage.updateSpace(id, updates);
-      if (!updatedSpace) {
+      const validatedData = insertSpaceSchema.partial().parse(req.body);
+      const space = await storage.updateSpace(id, validatedData);
+      
+      if (!space) {
         return res.status(404).json({ error: "Space not found" });
       }
 
-      console.log("Successfully updated space:", updatedSpace);
-      res.json(updatedSpace);
+      res.json(space);
     } catch (error) {
-      console.error("Error updating space:", error);
-      res.status(500).json({ error: "Failed to add image" });
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid space data", details: error.errors });
+      }
+      res.status(500).json({ error: "Failed to update space" });
     }
   });
 
@@ -143,7 +145,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/bookings", async (req, res) => {
     try {
       const validatedData = insertBookingSchema.parse(req.body);
-
+      
       // Create a default user if none exists
       let user = await storage.getUserByEmail("guest@citybee.com");
       if (!user) {
@@ -157,7 +159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ...validatedData,
         userId: user.id
       });
-
+      
       res.status(201).json(booking);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -176,7 +178,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const validatedData = insertBookingSchema.partial().parse(req.body);
       const booking = await storage.updateBooking(id, validatedData);
-
+      
       if (!booking) {
         return res.status(404).json({ error: "Booking not found" });
       }
