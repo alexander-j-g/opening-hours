@@ -35,9 +35,9 @@ export default function SpaceDetail() {
     );
   }
 
-  // Use space ID to consistently select the same placeholder for each space
-  const placeholderIndex = space.id % placeholderImages.length;
-  const placeholderImage = placeholderImages[placeholderIndex];
+  // Generate image URL for this space
+  const spaceImageUrl = `/images/spaces/space-${space.id}.jpg`;
+  const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
 
   return (
     <div className="page-container">
@@ -59,11 +59,21 @@ export default function SpaceDetail() {
           </div>
           
           <div className="citybee-element p-4">
-            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element overflow-hidden">
+            <div 
+              className="h-48 flex items-center justify-center citybee-element overflow-hidden"
+              style={{ backgroundColor }}
+            >
               <img 
-                src={space.images && space.images.length > 0 ? space.images[0] : placeholderImage} 
+                src={space.images && space.images.length > 0 ? space.images[0] : spaceImageUrl} 
                 alt={space.name}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const parent = e.currentTarget.parentElement;
+                  if (parent) {
+                    parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                  }
+                }}
               />
             </div>
           </div>
