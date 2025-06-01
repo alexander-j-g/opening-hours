@@ -11,6 +11,9 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   // Generate a unique color for each space as fallback
   const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
   
+  // Try to load image from /images/spaces/space-[ID].jpg or .png
+  const spaceImageUrl = `/images/spaces/space-${space.id}.jpg`;
+  
   return (
     <Link href={`/space/${space.id}`}>
       <div className="space-card p-4 cursor-pointer hover:bg-gray-50">
@@ -18,17 +21,19 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           className="h-32 mb-3 flex items-center justify-center overflow-hidden" 
           style={{ backgroundColor }}
         >
-          {hasImages ? (
-            <img 
-              src={space.images[0]} 
-              alt={space.name}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <span className="text-white font-bold text-sm">
-              {space.name.substring(0, 3).toUpperCase()}
-            </span>
-          )}
+          <img 
+            src={hasImages && space.images ? space.images[0] : spaceImageUrl} 
+            alt={space.name}
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              // If image fails to load, show colored background with initials
+              e.currentTarget.style.display = 'none';
+              const parent = e.currentTarget.parentElement;
+              if (parent) {
+                parent.innerHTML = `<span class="text-white font-bold text-sm">${space.name.substring(0, 3).toUpperCase()}</span>`;
+              }
+            }}
+          />
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
         <p className="text-gray-600 text-sm mb-2">{space.address}</p>

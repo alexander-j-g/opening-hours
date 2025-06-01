@@ -4,12 +4,6 @@ import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
 
-// Use only the working placeholder images
-const placeholderImages = [
-  "/attached_assets/placeholder-images/00019-006-1.png",
-  "/attached_assets/placeholder-images/00020-012-1.png"
-];
-
 export default function SpaceDetail() {
   const { id } = useParams();
   const spaceId = parseInt(id || "0");
