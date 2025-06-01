@@ -76,11 +76,27 @@ export default function SpaceDetail() {
           </div>
           
           <div className="citybee-element p-4">
-            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element overflow-hidden">
+            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element overflow-hidden relative">
               <img 
                 src={space.images && space.images.length > 0 ? space.images[0] : placeholderImage} 
                 alt={space.name}
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  console.error('Space detail image failed to load:', space.images && space.images.length > 0 ? space.images[0] : placeholderImage);
+                  // Create a colored div when image fails
+                  e.currentTarget.style.display = 'none';
+                  const parent = e.currentTarget.parentElement;
+                  if (parent && !parent.querySelector('.fallback-bg')) {
+                    const fallbackDiv = document.createElement('div');
+                    fallbackDiv.className = 'fallback-bg w-full h-full absolute inset-0 flex items-center justify-center text-white font-bold text-2xl';
+                    fallbackDiv.style.background = `hsl(${space.id * 137.5 % 360}, 70%, 60%)`;
+                    fallbackDiv.textContent = space.name.substring(0, 2).toUpperCase();
+                    parent.appendChild(fallbackDiv);
+                  }
+                }}
+                onLoad={() => {
+                  console.log('Space detail image loaded successfully:', space.images && space.images.length > 0 ? space.images[0] : placeholderImage);
+                }}
               />
             </div>
           </div>

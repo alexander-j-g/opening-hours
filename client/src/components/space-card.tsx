@@ -30,16 +30,18 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   const placeholderIndex = space.id % placeholderImages.length;
   const placeholderImage = placeholderImages[placeholderIndex];
   
+  const imageUrl = hasImages && space.images ? space.images[0] : placeholderImage;
+  
   return (
     <Link href={`/space/${space.id}`}>
       <div className="space-card p-4 cursor-pointer hover:bg-gray-50">
         <div className="h-32 mb-3 bg-gray-200 flex items-center justify-center overflow-hidden relative">
           <img 
-            src={hasImages && space.images ? space.images[0] : placeholderImage} 
+            src={imageUrl} 
             alt={space.name}
             className="w-full h-full object-cover"
             onError={(e) => {
-              console.error('Image failed to load:', placeholderImage);
+              console.error('Image failed to load:', imageUrl);
               // Create a colored div when image fails
               e.currentTarget.style.display = 'none';
               const parent = e.currentTarget.parentElement;
@@ -52,7 +54,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               }
             }}
             onLoad={() => {
-              console.log('Image loaded successfully:', hasImages ? space.images![0] : placeholderImage);
+              console.log('Image loaded successfully:', imageUrl);
             }}
           />
         </div>
