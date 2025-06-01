@@ -36,7 +36,8 @@ export default function SpaceDetail() {
   }
 
   // Generate image URL for this space
-  const spaceImageUrl = `/images/spaces/space-${space.id}.jpg`;
+  const imageFormats = ['png', 'jpg', 'jpeg'];
+  const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
   const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
 
   return (
@@ -68,10 +69,22 @@ export default function SpaceDetail() {
                 alt={space.name}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                  const parent = e.currentTarget.parentElement;
-                  if (parent) {
-                    parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                  // Try next image format
+                  const currentSrc = e.currentTarget.src;
+                  const currentFormat = currentSrc.split('.').pop();
+                  const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
+                  
+                  if (currentFormatIndex < imageFormats.length - 1) {
+                    // Try next format
+                    const nextFormat = imageFormats[currentFormatIndex + 1];
+                    e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
+                  } else {
+                    // All formats failed, show colored background with initials
+                    e.currentTarget.style.display = 'none';
+                    const parent = e.currentTarget.parentElement;
+                    if (parent) {
+                      parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                    }
                   }
                 }}
               />

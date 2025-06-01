@@ -11,8 +11,9 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   // Generate a unique color for each space as fallback
   const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
   
-  // Try to load image from /images/spaces/space-[ID].jpg or .png
-  const spaceImageUrl = `/images/spaces/space-${space.id}.jpg`;
+  // Try multiple image formats - will fallback through these options
+  const imageFormats = ['png', 'jpg', 'jpeg'];
+  const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
   
   return (
     <Link href={`/space/${space.id}`}>
@@ -26,11 +27,22 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             alt={space.name}
             className="w-full h-full object-cover"
             onError={(e) => {
-              // If image fails to load, show colored background with initials
-              e.currentTarget.style.display = 'none';
-              const parent = e.currentTarget.parentElement;
-              if (parent) {
-                parent.innerHTML = `<span class="text-white font-bold text-sm">${space.name.substring(0, 3).toUpperCase()}</span>`;
+              // Try next image format
+              const currentSrc = e.currentTarget.src;
+              const currentFormat = currentSrc.split('.').pop();
+              const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
+              
+              if (currentFormatIndex < imageFormats.length - 1) {
+                // Try next format
+                const nextFormat = imageFormats[currentFormatIndex + 1];
+                e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
+              } else {
+                // All formats failed, show colored background with initials
+                e.currentTarget.style.display = 'none';
+                const parent = e.currentTarget.parentElement;
+                if (parent) {
+                  parent.innerHTML = `<span class="text-white font-bold text-sm">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                }
               }
             }}
           />
