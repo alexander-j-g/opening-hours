@@ -55,8 +55,16 @@ export default function SpaceDetail() {
           </div>
           
           <div className="citybee-element p-4">
-            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element">
-              <span className="text-gray-500">Image placeholder</span>
+            <div className="h-48 bg-gray-200 flex items-center justify-center citybee-element overflow-hidden">
+              {space.images && space.images.length > 0 ? (
+                <img 
+                  src={space.images[0]} 
+                  alt={space.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-gray-500">Image placeholder</span>
+              )}
             </div>
           </div>
           

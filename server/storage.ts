@@ -74,12 +74,30 @@ export class DatabaseStorage implements IStorage {
     return space;
   }
 
-  async updateSpace(id: number, updateSpace: Partial<InsertSpace>): Promise<Space | undefined> {
+  async updateSpace(id: number, data: Partial<InsertSpace & { images?: string[] }>): Promise<Space | undefined> {
+    const updateData: any = {
+      ...data,
+      updatedAt: new Date()
+    };
+
+    // Handle images array
+    if (data.images) {
+      updateData.images = JSON.stringify(data.images);
+    }
+
     const [space] = await db
       .update(spaces)
-      .set({ ...updateSpace, updatedAt: new Date() })
+      .set(updateData)
       .where(eq(spaces.id, id))
       .returning();
+
+    if (space && space.images) {
+      return {
+        ...space,
+        images: JSON.parse(space.images as string)
+      };
+    }
+
     return space || undefined;
   }
 
