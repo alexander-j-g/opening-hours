@@ -303,6 +303,28 @@ export default function AddSpace() {
                 />
               </div>
 
+              {/* Size Field */}
+              <div className="citybee-element bg-white p-4">
+                <FormField
+                  control={form.control}
+                  name="categories.size"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-lg font-medium">Size (square meters):</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="Enter size in square meters"
+                          className="border-2 border-black bg-transparent text-lg p-4 h-14"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               {/* Upload Images */}
               <div className="citybee-element bg-white p-4">
                 <Label className="text-lg font-medium flex items-center mb-4">
