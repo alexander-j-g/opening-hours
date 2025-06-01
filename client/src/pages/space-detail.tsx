@@ -50,7 +50,6 @@ export default function SpaceDetail() {
         <h1 className="text-xl font-bold">Space Details</h1>
         <div></div>
       </div>
-
       {/* Space Content */}
       <div className="content-scroll px-4 pt-20">
         <div className="space-y-6 pb-20">
@@ -59,7 +58,7 @@ export default function SpaceDetail() {
             <p className="text-lg">{space.address}</p>
           </div>
           
-          <div className="citybee-element p-4">
+          <div className="citybee-element p-4 mt-[12px] mb-[12px] pl-[0px] pr-[0px] pt-[0px] pb-[0px]">
             <div 
               className="h-48 flex items-center justify-center citybee-element overflow-hidden"
               style={{ backgroundColor }}
@@ -139,7 +138,6 @@ export default function SpaceDetail() {
           </div>
         </div>
       </div>
-
       <BottomNavigation />
     </div>
   );
