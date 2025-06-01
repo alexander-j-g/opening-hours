@@ -9,7 +9,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   return (
     <Link href={`/space/${space.id}`}>
       <div className="space-card p-4 cursor-pointer hover:bg-gray-50">
-        <div className="citybee-element h-32 mb-3 bg-gray-200 flex items-center justify-center" >
+        <div className="h-32 mb-3 bg-gray-200 flex items-center justify-center" >
           <span className="text-gray-500 text-sm">Image placeholder</span>
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
@@ -17,12 +17,12 @@ export default function SpaceCard({ space }: SpaceCardProps) {
         <p className="text-sm mb-3">{space.description}</p>
         <div className="flex flex-wrap gap-1">
           {Object.entries(space.categories).slice(0, 3).map(([key, value]) => (
-            <span key={key} className="citybee-element px-2 py-1 text-xs">
+            <span key={key} className="px-2 py-1 text-xs bg-gray-100">
               {value}
             </span>
           ))}
           {Object.keys(space.categories).length > 3 && (
-            <span className="citybee-element px-2 py-1 text-xs">
+            <span className="px-2 py-1 text-xs bg-gray-100">
               +{Object.keys(space.categories).length - 3} more
             </span>
           )}
