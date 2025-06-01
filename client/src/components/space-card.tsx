@@ -5,25 +5,10 @@ interface SpaceCardProps {
   space: Space;
 }
 
-// Array of placeholder image paths
+// Use only the working placeholder images
 const placeholderImages = [
-  "/attached_assets/placeholder-images/00002-002-1.png",
-  "/attached_assets/placeholder-images/00003-002-1.png",
-  "/attached_assets/placeholder-images/00005-002-1.png",
-  "/attached_assets/placeholder-images/00007-002-1.png",
-  "/attached_assets/placeholder-images/00008-004-1.png",
-  "/attached_assets/placeholder-images/00010-002-1.png",
-  "/attached_assets/placeholder-images/00012-008-1.png",
-  "/attached_assets/placeholder-images/00013-006-1.png",
-  "/attached_assets/placeholder-images/00014-002-1.png",
-  "/attached_assets/placeholder-images/00017-008-1.png",
-  "/attached_assets/placeholder-images/00018-010-1.png",
   "/attached_assets/placeholder-images/00019-006-1.png",
-  "/attached_assets/placeholder-images/00020-012-1.png",
-  "/attached_assets/placeholder-images/00022-002-1.png",
-  "/attached_assets/placeholder-images/00022-008-1.png",
-  "/attached_assets/placeholder-images/00023-012-1.png",
-  "/attached_assets/placeholder-images/00024-010-1.png"
+  "/attached_assets/placeholder-images/00020-012-1.png"
 ];
 
 export default function SpaceCard({ space }: SpaceCardProps) {
@@ -56,8 +41,8 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           />
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
-        <p className="text-sm text-gray-600 mb-2">{space.address}</p>
-        <p className="text-sm text-gray-800 mb-3 line-clamp-2">{space.description}</p>
+        <p className="text-sm mb-2">{space.address}</p>
+        <p className="text-sm mb-3">{space.description}</p>
         <div className="flex flex-wrap gap-1">
           {Object.entries(space.categories).slice(0, 3).map(([key, value]) => (
             <span key={key} className="px-2 py-1 text-xs bg-gray-100">
