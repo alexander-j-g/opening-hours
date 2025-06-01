@@ -210,6 +210,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Image upload endpoint
+  app.post("/api/spaces/:id/images", async (req, res) => {
+    try {
+      const spaceId = parseInt(req.params.id);
+      if (isNaN(spaceId)) {
+        return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const { imageUrl } = req.body;
+      if (!imageUrl) {
+        return res.status(400).json({ error: "Image URL is required" });
+      }
+
+      const space = await storage.getSpace(spaceId);
+      if (!space) {
+        return res.status(404).json({ error: "Space not found" });
+      }
+
+      const updatedImages = [...(space.images || []), imageUrl];
+      const updatedSpace = await storage.updateSpace(spaceId, { images: updatedImages });
+
+      res.json(updatedSpace);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to add image" });
+    }
+  });
+
   // Users endpoints
   app.post("/api/users", async (req, res) => {
     try {
