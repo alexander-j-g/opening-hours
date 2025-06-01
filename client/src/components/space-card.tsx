@@ -58,7 +58,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
         <div className="flex items-center justify-between mb-2">
           <p className="text-gray-800 text-sm">{space.description}</p>
           {space.categories?.size && (
-            <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap">
+            <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
               {space.categories.size} m²
             </span>
           )}
