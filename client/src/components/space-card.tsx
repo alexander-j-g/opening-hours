@@ -26,7 +26,11 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             src={hasImages && space.images ? space.images[0] : spaceImageUrl} 
             alt={space.name}
             className="w-full h-full object-cover"
+            onLoad={() => {
+              console.log(`Image loaded for space ${space.id}: ${hasImages && space.images ? space.images[0] : spaceImageUrl}`);
+            }}
             onError={(e) => {
+              console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
               // Try next image format
               const currentSrc = e.currentTarget.src;
               const currentFormat = currentSrc.split('.').pop();
@@ -35,9 +39,11 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               if (currentFormatIndex < imageFormats.length - 1) {
                 // Try next format
                 const nextFormat = imageFormats[currentFormatIndex + 1];
+                console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
                 e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
               } else {
                 // All formats failed, show colored background with initials
+                console.log(`All formats failed for space ${space.id}, showing fallback`);
                 e.currentTarget.style.display = 'none';
                 const parent = e.currentTarget.parentElement;
                 if (parent) {
