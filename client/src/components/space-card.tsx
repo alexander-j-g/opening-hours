@@ -23,11 +23,11 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           style={{ backgroundColor }}
         >
           <img 
-            src={hasImages && space.images ? space.images[0] : spaceImageUrl} 
+            src={spaceImageUrl} 
             alt={space.name}
             className="w-full h-full object-cover"
             onLoad={() => {
-              console.log(`Image loaded for space ${space.id}: ${hasImages && space.images ? space.images[0] : spaceImageUrl}`);
+              console.log(`Image loaded for space ${space.id}: ${spaceImageUrl}`);
             }}
             onError={(e) => {
               console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
