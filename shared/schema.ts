@@ -54,6 +54,7 @@ export const spaces = pgTable("spaces", {
     security: string;
     storage: string;
     wasteDisposal: string;
+    size: string;
   }>().notNull(),
   description: text("description").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),

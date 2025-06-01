@@ -45,7 +45,8 @@ const addSpaceSchema = insertSpaceSchema.extend({
     parking: z.string().default("street"),
     security: z.string().default("basic-locks"),
     storage: z.string().default("minimal"),
-    wasteDisposal: z.string().default("standard-bins")
+    wasteDisposal: z.string().default("standard-bins"),
+    size: z.string().default("50")
   })
 });
 
@@ -121,7 +122,8 @@ export default function AddSpace() {
         parking: "street",
         security: "basic-locks",
         storage: "minimal",
-        wasteDisposal: "standard-bins"
+        wasteDisposal: "standard-bins",
+        size: "50"
       }
     }
   });
@@ -481,6 +483,25 @@ export default function AddSpace() {
                                 <SelectItem value="stairs-only">Stairs only</SelectItem>
                               </SelectContent>
                             </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.size"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Size (square meters)</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="Enter size in sqm"
+                                className="border-2 border-gray-300"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
                           </FormItem>
                         )}
                       />

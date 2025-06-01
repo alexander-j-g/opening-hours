@@ -208,7 +208,8 @@ export async function seedDatabase() {
           parking: "street",
           security: "basic-locks",
           storage: "minimal",
-          wasteDisposal: "standard-bins"
+          wasteDisposal: "standard-bins",
+          size: "85"
         },
         description: "Bright creative space perfect for workshops, photoshoots, and small events. Features natural lighting and modern amenities."
       },
