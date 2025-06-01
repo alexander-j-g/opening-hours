@@ -55,7 +55,14 @@ export default function SpaceCard({ space }: SpaceCardProps) {
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
         <p className="text-gray-600 text-sm mb-2">{space.address}</p>
-        <p className="text-gray-800 text-sm mb-3">{space.description}</p>
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-gray-800 text-sm">{space.description}</p>
+          {space.categories?.size && (
+            <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap">
+              {space.categories.size} m²
+            </span>
+          )}
+        </div>
         <div className="flex flex-wrap gap-1">
           {Object.entries(space.categories).slice(0, 3).map(([key, value]) => (
             <span key={key} className="px-2 py-1 text-xs bg-gray-100 rounded">
