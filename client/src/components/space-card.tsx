@@ -41,7 +41,19 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             src={hasImages && space.images ? space.images[0] : placeholderImage} 
             alt={space.name}
             className="w-full h-full object-cover"
+            onError={(e) => {
+              console.error('Image failed to load:', placeholderImage);
+              e.currentTarget.style.display = 'none';
+            }}
+            onLoad={() => {
+              console.log('Image loaded successfully:', placeholderImage);
+            }}
           />
+          {!hasImages && (
+            <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
+              Space {space.id} - Image: {placeholderImage}
+            </div>
+          )}
         </div>
         <h3 className="font-bold text-lg mb-2">{space.name}</h3>
         <p className="text-sm mb-2">{space.address}</p>
