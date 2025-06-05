@@ -56,9 +56,9 @@ export default function MapView() {
   };
 
   const handleFilterChange = (filter: keyof FilterState) => {
-    setFilters((prev) => ({
+    setFilters(prev => ({
       ...prev,
-      [filter]: !prev[filter],
+      [filter]: !prev[filter]
     }));
   };
 
@@ -68,8 +68,7 @@ export default function MapView() {
 
   const filteredSpaces = spaces.filter((space: Space) => {
     // First apply search filter
-    const matchesSearch =
-      searchQuery === "" ||
+    const matchesSearch = searchQuery === "" || 
       space.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       space.address.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -82,7 +81,7 @@ export default function MapView() {
 
     if (activeFilters.length === 0) return true;
 
-    return activeFilters.some((filter) => {
+    return activeFilters.some(filter => {
       const categoryKey = filter as keyof typeof space.categories;
       return space.categories[categoryKey];
     });
@@ -91,23 +90,23 @@ export default function MapView() {
   useEffect(() => {
     // Load Leaflet dynamically
     if (!window.L) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-      link.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
-      link.crossOrigin = "";
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+      link.crossOrigin = '';
       document.head.appendChild(link);
 
-      const script = document.createElement("script");
-      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-      script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
-      script.crossOrigin = "";
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+      script.crossOrigin = '';
       script.onload = () => {
         // Small delay to ensure CSS is loaded
         setTimeout(initializeMap, 100);
       };
       script.onerror = () => {
-        console.error("Failed to load Leaflet library");
+        console.error('Failed to load Leaflet library');
       };
       document.head.appendChild(script);
     } else {
@@ -141,15 +140,14 @@ export default function MapView() {
         center: [48.2082, 16.3738],
         zoom: 13,
         zoomControl: true,
-        scrollWheelZoom: true,
+        scrollWheelZoom: true
       });
 
-      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
         tileSize: 256,
-        zoomOffset: 0,
+        zoomOffset: 0
       }).addTo(mapInstanceRef.current);
 
       // Add markers after map is initialized
@@ -157,7 +155,7 @@ export default function MapView() {
         updateMapMarkers();
       }
     } catch (error) {
-      console.error("Error initializing map:", error);
+      console.error('Error initializing map:', error);
     }
   };
 
@@ -173,18 +171,16 @@ export default function MapView() {
 
     // Create custom location marker icon
     const locationIcon = window.L.icon({
-      iconUrl: "/location-img03.png",
+      iconUrl: '/location-marker.png',
       iconSize: [32, 32],
       iconAnchor: [16, 16],
-      popupAnchor: [0, -16],
+      popupAnchor: [0, -16]
     });
 
     // Add new markers for filtered spaces
     filteredSpaces.forEach((space: Space) => {
-      const marker = window.L.marker(
-        [parseFloat(space.lat), parseFloat(space.lng)],
-        { icon: locationIcon },
-      ).addTo(mapInstanceRef.current);
+      const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], { icon: locationIcon })
+        .addTo(mapInstanceRef.current);
 
       const popupContent = `
         <div style="font-family: 'Times New Roman', serif; border: 2px solid black; background: white; padding: 8px;">
@@ -210,7 +206,7 @@ export default function MapView() {
 
   return (
     <div className="page-container">
-      <TopMenu
+      <TopMenu 
         currentView="map"
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
@@ -218,7 +214,7 @@ export default function MapView() {
         onSearchChange={setSearchQuery}
       />
 
-      <FilterPanel
+      <FilterPanel 
         isVisible={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
@@ -226,10 +222,10 @@ export default function MapView() {
       />
 
       <div className="flex-1 mx-4 mb-20 pt-20">
-        <div
+        <div 
           ref={mapRef}
           className="w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-8rem)] citybee-element z-10"
-          style={{ minHeight: "400px" }}
+          style={{ minHeight: '400px' }}
         />
       </div>
 
