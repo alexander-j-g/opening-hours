@@ -122,7 +122,6 @@ export default function SpaceDetail() {
             <p className="mb-4">{space.description}</p>
 
             <div className="space-y-2">
-              <h4 className="font-bold">Categories:</h4>
               <div className="grid grid-cols-2 gap-2">
                 {Object.entries(space.categories).map(([key, value]) => (
                   <div key={key} className="citybee-element px-3 py-2 text-sm">
