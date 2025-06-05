@@ -60,7 +60,7 @@ export default function SpaceDetail() {
 
           <div className="citybee-element p-4">
             <div 
-              className="h-48 flex items-center justify-center citybee-element overflow-hidden"
+              className="h-48 flex items-center justify-center citybee-element overflow-hidden image-frame-corners"
               style={{ backgroundColor }}
             >
               <img 
