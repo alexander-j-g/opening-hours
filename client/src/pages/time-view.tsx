@@ -113,8 +113,8 @@ export default function TimeView() {
         onFilterChange={handleFilterChange}
         onApplyFilters={handleApplyFilters}
       />
-      <div className="content-scroll px-4">
-        <div className="space-y-4 pb-24">
+      <div className="content-scroll">
+        <div className="space-y-4 pb-24 px-4">
           {filteredSpaces.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-lg">No spaces found matching your criteria.</p>
