@@ -57,21 +57,26 @@ export default function SpaceCard({ space }: SpaceCardProps) {
         <p className="text-gray-600 text-sm mb-2">{space.address}</p>
         <div className="flex items-center justify-between mb-2">
           <p className="text-gray-800 text-sm">{space.description}</p>
-          {space.categories?.size && (
+          {space.features?.size && (
             <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
-              {space.categories.size} m²
+              {space.features.size} m²
             </span>
           )}
         </div>
         <div className="flex flex-wrap gap-1">
-          {Object.entries(space.categories).slice(0, 3).map(([key, value]) => (
+          {space.features && Object.entries(space.features).slice(0, 2).map(([key, value]) => (
             <span key={key} className="px-2 py-1 text-xs bg-gray-100 rounded">
               {key.replace(/([A-Z])/g, ' $1').trim()}
             </span>
           ))}
-          {Object.keys(space.categories).length > 3 && (
+          {space.permissions && Object.entries(space.permissions).slice(0, 1).map(([key, value]) => (
+            <span key={key} className="px-2 py-1 text-xs bg-blue-100 rounded">
+              {key.replace(/([A-Z])/g, ' $1').trim()}
+            </span>
+          ))}
+          {space.features && space.permissions && Object.keys(space.features).length + Object.keys(space.permissions).length > 3 && (
             <span className="px-2 py-1 text-xs bg-gray-100 rounded">
-              +{Object.keys(space.categories).length - 3} more
+              +{Object.keys(space.features).length + Object.keys(space.permissions).length - 3} more
             </span>
           )}
         </div>

@@ -1,21 +1,26 @@
 export interface FilterState {
-  powerSupply: boolean;
-  waterAccess: boolean;
-  internetConnectivity: boolean;
-  heatingCooling: boolean;
-  flooringType: boolean;
-  loadingAccess: boolean;
-  layout: boolean;
-  privacyLevel: boolean;
-  acousticProperties: boolean;
-  noiseLevel: boolean;
-  foodPreparation: boolean;
-  publicAccess: boolean;
-  assemblyWork: boolean;
-  parking: boolean;
-  security: boolean;
-  storage: boolean;
-  wasteDisposal: boolean;
+  features: {
+    powerSupply: string | null;
+    waterAccess: string | null;
+    bathroom: string | null;
+    internetConnectivity: string | null;
+    heatingCooling: string | null;
+    flooringType: string | null;
+    loadingAccess: string | null;
+    layout: string | null;
+    privacyLevel: string | null;
+    acousticProperties: string | null;
+    parking: string | null;
+    security: string | null;
+    storage: string | null;
+    wasteDisposal: string | null;
+  };
+  permissions: {
+    noiseLevel: string | null;
+    foodPreparation: string | null;
+    publicAccess: string | null;
+    assemblyWork: string | null;
+  };
 }
 
 export interface TimeSelection {

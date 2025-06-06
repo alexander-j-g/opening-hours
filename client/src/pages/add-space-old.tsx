@@ -307,6 +307,28 @@ export default function AddSpace() {
                 />
               </div>
 
+              {/* Size Field */}
+              <div className="citybee-element bg-white p-4">
+                <FormField
+                  control={form.control}
+                  name="categories.size"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-lg font-medium">Size (square meters):</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="Enter size in square meters"
+                          className="border-2 border-black bg-transparent text-lg p-4 h-14"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               {/* Upload Images */}
               <div className="citybee-element bg-white p-4">
                 <Label className="text-lg font-medium flex items-center mb-4">
@@ -323,11 +345,11 @@ export default function AddSpace() {
                 </div>
               </div>
 
-              {/* Space Features */}
+              {/* Space Categories */}
               <div className="citybee-element bg-white p-4">
                 <Label className="text-lg font-medium flex items-center mb-6">
                   <Settings className="w-5 h-5 mr-2" />
-                  Space Features
+                  Space Categories
                 </Label>
                 
                 <div className="space-y-6">
@@ -337,7 +359,7 @@ export default function AddSpace() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
-                        name="features.powerSupply"
+                        name="categories.powerSupply"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Power Supply</FormLabel>
@@ -348,7 +370,7 @@ export default function AddSpace() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="standard-outlets">Standard outlets</SelectItem>
+                                <SelectItem value="standard">Standard outlets</SelectItem>
                                 <SelectItem value="high-voltage">High-voltage</SelectItem>
                                 <SelectItem value="three-phase">Three-phase</SelectItem>
                                 <SelectItem value="generator-backup">Generator backup</SelectItem>
@@ -360,7 +382,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.waterAccess"
+                        name="categories.waterAccess"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Water Access</FormLabel>
@@ -382,7 +404,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.bathroom"
+                        name="categories.bathroom"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Bathroom</FormLabel>
@@ -404,14 +426,14 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.internetConnectivity"
+                        name="categories.internetConnectivity"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Internet Connectivity</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select internet connectivity" />
+                                  <SelectValue placeholder="Select internet" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -426,14 +448,14 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.heatingCooling"
+                        name="categories.heatingCooling"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Heating/Cooling</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select heating/cooling" />
+                                  <SelectValue placeholder="Select climate control" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -448,14 +470,14 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.flooringType"
+                        name="categories.flooringType"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Flooring Type</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select flooring type" />
+                                  <SelectValue placeholder="Select flooring" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -471,7 +493,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.loadingAccess"
+                        name="categories.loadingAccess"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Loading Access</FormLabel>
@@ -493,7 +515,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.size"
+                        name="categories.size"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Size (square meters)</FormLabel>
@@ -518,7 +540,7 @@ export default function AddSpace() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
-                        name="features.layout"
+                        name="categories.layout"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Layout</FormLabel>
@@ -540,7 +562,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.privacyLevel"
+                        name="categories.privacyLevel"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Privacy Level</FormLabel>
@@ -551,7 +573,7 @@ export default function AddSpace() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="street-facing-windows">Street-facing windows</SelectItem>
+                                <SelectItem value="street-facing">Street-facing windows</SelectItem>
                                 <SelectItem value="private">Private</SelectItem>
                                 <SelectItem value="semi-private">Semi-private</SelectItem>
                               </SelectContent>
@@ -562,14 +584,14 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.acousticProperties"
+                        name="categories.acousticProperties"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Acoustic Properties</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select acoustic properties" />
+                                  <SelectValue placeholder="Select acoustics" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -584,20 +606,113 @@ export default function AddSpace() {
                     </div>
                   </div>
 
+                  {/* Permitted Activities */}
+                  <div>
+                    <h3 className="font-semibold text-lg mb-4 text-gray-800">Permitted Activities</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="categories.noiseLevel"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Noise Level Allowed</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select noise level" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="quiet-only">Quiet only</SelectItem>
+                                <SelectItem value="moderate">Moderate</SelectItem>
+                                <SelectItem value="loud-music">Loud/music</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.foodPreparation"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Food Preparation</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select food prep" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="basic-prep">Basic prep</SelectItem>
+                                <SelectItem value="commercial-kitchen">Commercial kitchen</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.publicAccess"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Public Access</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select public access" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="private-events-only">Private events only</SelectItem>
+                                <SelectItem value="walk-in-customers">Walk-in customers allowed</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="categories.assemblyWork"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Assembly/Construction Work</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="border-2 border-gray-300">
+                                  <SelectValue placeholder="Select work type" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="light-assembly">Light assembly</SelectItem>
+                                <SelectItem value="heavy-work">Heavy work</SelectItem>
+                                <SelectItem value="none">None</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
+
                   {/* Practical Considerations */}
                   <div>
                     <h3 className="font-semibold text-lg mb-4 text-gray-800">Practical Considerations</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
-                        name="features.parking"
+                        name="categories.parking"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Parking Availability</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select parking availability" />
+                                  <SelectValue placeholder="Select parking" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -612,14 +727,14 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.security"
+                        name="categories.security"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Security Features</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="border-2 border-gray-300">
-                                  <SelectValue placeholder="Select security features" />
+                                  <SelectValue placeholder="Select security" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -634,7 +749,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.storage"
+                        name="categories.storage"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Storage Space</FormLabel>
@@ -647,7 +762,7 @@ export default function AddSpace() {
                               <SelectContent>
                                 <SelectItem value="none">None</SelectItem>
                                 <SelectItem value="minimal">Minimal</SelectItem>
-                                <SelectItem value="dedicated-storage-areas">Dedicated storage areas</SelectItem>
+                                <SelectItem value="dedicated-areas">Dedicated storage areas</SelectItem>
                               </SelectContent>
                             </Select>
                           </FormItem>
@@ -656,7 +771,7 @@ export default function AddSpace() {
 
                       <FormField
                         control={form.control}
-                        name="features.wasteDisposal"
+                        name="categories.wasteDisposal"
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Waste Disposal</FormLabel>
@@ -680,111 +795,46 @@ export default function AddSpace() {
                 </div>
               </div>
 
-              {/* Space Permissions */}
+              {/* Available From */}
               <div className="citybee-element bg-white p-4">
-                <Label className="text-lg font-medium flex items-center mb-6">
-                  <Settings className="w-5 h-5 mr-2" />
-                  Space Permissions
-                </Label>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="permissions.noiseLevel"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Noise Level Allowed</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="border-2 border-gray-300">
-                              <SelectValue placeholder="Select noise level" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="quiet-only">Quiet only</SelectItem>
-                            <SelectItem value="moderate">Moderate</SelectItem>
-                            <SelectItem value="loud-music">Loud/music</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="permissions.foodPreparation"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Food Preparation</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="border-2 border-gray-300">
-                              <SelectValue placeholder="Select food preparation" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="none">None</SelectItem>
-                            <SelectItem value="basic-prep">Basic prep</SelectItem>
-                            <SelectItem value="commercial-kitchen">Commercial kitchen</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="permissions.publicAccess"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Public Access</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="border-2 border-gray-300">
-                              <SelectValue placeholder="Select public access" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="private-events-only">Private events only</SelectItem>
-                            <SelectItem value="walk-in-customers-allowed">Walk-in customers allowed</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="permissions.assemblyWork"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Assembly/Construction Work</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger className="border-2 border-gray-300">
-                              <SelectValue placeholder="Select assembly work" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="none">None</SelectItem>
-                            <SelectItem value="light-assembly">Light assembly</SelectItem>
-                            <SelectItem value="heavy-work">Heavy work</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              </div>
-
-              {/* Availability Section */}
-              <div className="citybee-element bg-white p-4">
-                <Label className="text-lg font-medium flex items-center mb-6">
+                <Label className="text-lg font-medium flex items-center mb-4">
                   <Calendar className="w-5 h-5 mr-2" />
-                  Availability
+                  Available from:
                 </Label>
                 
                 <div className="space-y-4">
+                  {/* Calendar for date selection */}
+                  <div>
+                    <Label className="text-sm font-medium mb-2 block">Select Available Dates:</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="w-full h-14 border-2 border-black justify-start text-left font-normal"
+                        >
+                          <Calendar className="mr-2 h-4 w-4" />
+                          {selectedDates.length > 0
+                            ? `${selectedDates.length} date(s) selected`
+                            : "Select available dates"
+                          }
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <CalendarComponent
+                          mode="multiple"
+                          selected={selectedDates}
+                          onSelect={(dates) => {
+                            setSelectedDates(dates || []);
+                            const dateStrings = (dates || []).map(date => format(date, 'yyyy-MM-dd'));
+                            form.setValue("availability.dates", dateStrings);
+                          }}
+                          className="rounded-md border"
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+
                   {/* Hours input */}
                   <FormField
                     control={form.control}
@@ -817,6 +867,17 @@ export default function AddSpace() {
                 </Button>
               </div>
 
+              {/* Menu Button */}
+              <div className="citybee-element bg-white">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full h-16 text-xl font-medium"
+                  asChild
+                >
+                  <Link href="/">Menu</Link>
+                </Button>
+              </div>
             </form>
           </Form>
         </div>
