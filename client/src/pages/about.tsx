@@ -1,0 +1,95 @@
+import BottomNavigation from "../components/bottom-navigation";
+
+export default function About() {
+  return (
+    <div className="page-container">
+      <div className="content-scroll px-4 pt-8 pb-24">
+        <div className="max-w-4xl mx-auto">
+          {/* Hero Section */}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Turn Empty Spaces Into Opportunities
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-600 mb-6">
+              Rent by the hour, not the year.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              Discover unique spaces for your next project, event, or creative venture. 
+              From vacant storefronts perfect for pop-up shops to empty offices ideal for 
+              workshops, photo shoots, or intimate gatherings.
+            </p>
+          </div>
+
+          {/* Why Choose Section */}
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold mb-8 text-center">
+              Why Choose Short-Term Space Rental?
+            </h2>
+            
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
+              {/* For Space Owners */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">
+                  For Space Owners:
+                </h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Transform your unused property into steady income. Empty between tenants? 
+                  Renovating next month? Your downtime becomes profitable uptime.
+                </p>
+              </div>
+
+              {/* For Renters */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h3 className="text-xl font-semibold mb-4 text-green-600">
+                  For Renters:
+                </h3>
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  Pay only for the time you actually need. No long-term commitments, 
+                  no wasted months of rent. Perfect for:
+                </p>
+                <ul className="text-gray-700 space-y-2">
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Pop-up events and markets
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Creative workshops and classes
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Photography and video shoots
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Small conferences and meetups
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Art exhibitions and performances
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-500 mr-2">•</span>
+                    Product launches and testing
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center bg-black text-white p-8 rounded-lg">
+            <h2 className="text-3xl font-bold mb-4">
+              Smart. Affordable. Flexible.
+            </h2>
+            <p className="text-lg leading-relaxed">
+              Whether you need a space for 3 hours or 3 days, find exactly what you're looking for. 
+              Every unused hour in traditional rental is money saved in your pocket.
+            </p>
+          </div>
+        </div>
+      </div>
+      <BottomNavigation />
+    </div>
+  );
+}
