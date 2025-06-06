@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
+import FilterPanel from "./filter-panel";
+import type { FilterState } from "@/types/index";
 
 interface TopMenuProps {
   onToggleView: () => void;
@@ -7,12 +9,16 @@ interface TopMenuProps {
   currentView: "time" | "map";
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  showFilters: boolean;
+  filters: FilterState;
+  onFilterChange: (category: keyof FilterState, field: string, value: string | null) => void;
+  onApplyFilters: () => void;
 }
 
-export default function TopMenu({ onToggleView, onToggleFilters, currentView, searchQuery, onSearchChange }: TopMenuProps) {
+export default function TopMenu({ onToggleView, onToggleFilters, currentView, searchQuery, onSearchChange, showFilters, filters, onFilterChange, onApplyFilters }: TopMenuProps) {
 
   return (
-    <div className="fixed top-0 left-0 right-0 citybee-element p-4 bg-white mx-4 z-40">
+    <div className="fixed top-0 left-0 right-0 citybee-element p-4 bg-white mx-4 z-40 relative">
       <div className="flex items-stretch space-x-4 h-12">
         <div className="citybee-element overflow-hidden flex-shrink-0 h-full">
           <div className="flex flex-col h-full">
@@ -66,6 +72,13 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           Filter
         </button>
       </div>
+      
+      <FilterPanel 
+        isVisible={showFilters}
+        filters={filters}
+        onFilterChange={onFilterChange}
+        onApplyFilters={onApplyFilters}
+      />
     </div>
   );
 }

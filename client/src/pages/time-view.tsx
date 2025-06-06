@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import TopMenu from "../components/top-menu";
-import FilterPanel from "../components/filter-panel";
 import SpaceCard from "../components/space-card";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
@@ -109,9 +108,7 @@ export default function TimeView() {
         onToggleFilters={handleToggleFilters}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-      />
-      <FilterPanel 
-        isVisible={showFilters}
+        showFilters={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
         onApplyFilters={handleApplyFilters}

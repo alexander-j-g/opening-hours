@@ -222,10 +222,7 @@ export default function MapView() {
         onToggleFilters={handleToggleFilters}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-      />
-
-      <FilterPanel 
-        isVisible={showFilters}
+        showFilters={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
         onApplyFilters={handleApplyFilters}
