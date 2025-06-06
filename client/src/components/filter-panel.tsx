@@ -14,24 +14,24 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
   if (!isVisible) return null;
 
   return (
-    <div className="absolute top-full left-0 right-0 bg-white border-2 border-black z-10 p-4 shadow-lg">
-      <div className="space-y-3">
+    <div className="absolute top-full left-0 right-0 bg-white border-2 border-black z-10 p-2 shadow-lg">
+      <div className="space-y-1">
         {/* Features Section */}
         <div>
-          <h3 className="font-semibold text-lg mb-2">Features</h3>
+          <h3 className="font-semibold text-lg mb-1">Features</h3>
           
           {/* Physical Infrastructure */}
-          <div className="mb-3">
-            <h4 className="font-medium text-md mb-2 text-gray-700">Physical Infrastructure</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="mb-1">
+            <h4 className="font-medium text-md mb-1 text-gray-700">Physical Infrastructure</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               
               <div>
-                <Label className="text-sm font-medium mb-1 block">Power Supply</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Power Supply</Label>
                 <Select 
                   value={filters.features.powerSupply || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'powerSupply', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -45,12 +45,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Water Access</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Water Access</Label>
                 <Select 
                   value={filters.features.waterAccess || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'waterAccess', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -63,12 +63,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Bathroom</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Bathroom</Label>
                 <Select 
                   value={filters.features.bathroom || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'bathroom', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -81,12 +81,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Internet Connectivity</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Internet Connectivity</Label>
                 <Select 
                   value={filters.features.internetConnectivity || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'internetConnectivity', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -99,12 +99,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Heating/Cooling</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Heating/Cooling</Label>
                 <Select 
                   value={filters.features.heatingCooling || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'heatingCooling', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -117,12 +117,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Flooring Type</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Flooring Type</Label>
                 <Select 
                   value={filters.features.flooringType || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'flooringType', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -136,12 +136,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Loading Access</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Loading Access</Label>
                 <Select 
                   value={filters.features.loadingAccess || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'loadingAccess', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -156,17 +156,17 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
           </div>
 
           {/* Space Configuration */}
-          <div className="mb-3">
-            <h4 className="font-medium text-md mb-2 text-gray-700">Space Configuration</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="mb-1">
+            <h4 className="font-medium text-md mb-1 text-gray-700">Space Configuration</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               
               <div>
-                <Label className="text-sm font-medium mb-1 block">Layout</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Layout</Label>
                 <Select 
                   value={filters.features.layout || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'layout', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -179,12 +179,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Privacy Level</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Privacy Level</Label>
                 <Select 
                   value={filters.features.privacyLevel || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'privacyLevel', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -197,12 +197,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Acoustic Properties</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Acoustic Properties</Label>
                 <Select 
                   value={filters.features.acousticProperties || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'acousticProperties', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -217,17 +217,17 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
           </div>
 
           {/* Practical Considerations */}
-          <div className="mb-3">
-            <h4 className="font-medium text-md mb-2 text-gray-700">Practical Considerations</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="mb-1">
+            <h4 className="font-medium text-md mb-1 text-gray-700">Practical Considerations</h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               
               <div>
-                <Label className="text-sm font-medium mb-1 block">Parking Availability</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Parking Availability</Label>
                 <Select 
                   value={filters.features.parking || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'parking', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -240,12 +240,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Security Features</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Security Features</Label>
                 <Select 
                   value={filters.features.security || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'security', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -258,12 +258,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Storage Space</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Storage Space</Label>
                 <Select 
                   value={filters.features.storage || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'storage', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -276,12 +276,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-sm font-medium mb-1 block">Waste Disposal</Label>
+                <Label className="text-xs font-medium mb-0.5 block">Waste Disposal</Label>
                 <Select 
                   value={filters.features.wasteDisposal || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'wasteDisposal', value === "any" ? null : value)}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
                   <SelectContent>
@@ -298,16 +298,16 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
 
         {/* Permissions Section */}
         <div>
-          <h3 className="font-semibold text-lg mb-2">Permissions</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <h3 className="font-semibold text-lg mb-1">Permissions</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
             
             <div>
-              <Label className="text-sm font-medium mb-1 block">Noise Level Allowed</Label>
+              <Label className="text-xs font-medium mb-0.5 block">Noise Level Allowed</Label>
               <Select 
                 value={filters.permissions.noiseLevel || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'noiseLevel', value === "any" ? null : value)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
                 <SelectContent>
@@ -320,12 +320,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-1 block">Food Preparation</Label>
+              <Label className="text-xs font-medium mb-0.5 block">Food Preparation</Label>
               <Select 
                 value={filters.permissions.foodPreparation || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'foodPreparation', value === "any" ? null : value)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
                 <SelectContent>
@@ -338,12 +338,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-1 block">Public Access</Label>
+              <Label className="text-xs font-medium mb-0.5 block">Public Access</Label>
               <Select 
                 value={filters.permissions.publicAccess || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'publicAccess', value === "any" ? null : value)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
                 <SelectContent>
@@ -355,12 +355,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-1 block">Assembly/Construction Work</Label>
+              <Label className="text-xs font-medium mb-0.5 block">Assembly/Construction Work</Label>
               <Select 
                 value={filters.permissions.assemblyWork || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'assemblyWork', value === "any" ? null : value)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
                 <SelectContent>
@@ -375,10 +375,10 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
         </div>
 
         {/* Apply Filters Button */}
-        <div className="pt-3 border-t">
+        <div className="pt-1 border-t">
           <Button 
             onClick={onApplyFilters} 
-            className="w-full bg-black text-white hover:bg-gray-800"
+            className="w-full bg-black text-white hover:bg-gray-800 h-8"
           >
             Apply Filters
           </Button>
