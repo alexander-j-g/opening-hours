@@ -47,7 +47,7 @@ export default function About() {
                   Pay only for the time you actually need. No long-term commitments, 
                   no wasted months of rent. Perfect for:
                 </p>
-                <ul className="text-gray-700 space-y-2">
+                <ul className="space-y-2 text-[#000000]">
                   <li className="flex items-start">
                     <span className="text-green-500 mr-2">•</span>
                     Pop-up events and markets
