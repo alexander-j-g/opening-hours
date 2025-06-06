@@ -141,6 +141,40 @@ export default function SpaceDetail() {
               <p>• Equipment must be returned in original condition</p>
             </div>
           </div>
+
+          <div className="citybee-element p-4">
+            <h4 className="font-bold mb-4">Features & Amenities</h4>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <h5 className="font-semibold mb-2">Features</h5>
+                <div className="space-y-1">
+                  {space.features && Object.entries(space.features).map(([key, value]) => (
+                    <div key={key} className="flex justify-between text-sm">
+                      <span>{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
+                      <span className="font-medium">{value || 'Not specified'}</span>
+                    </div>
+                  ))}
+                  {!space.features && (
+                    <p className="text-sm text-gray-500">No features specified</p>
+                  )}
+                </div>
+              </div>
+              <div>
+                <h5 className="font-semibold mb-2">Permissions</h5>
+                <div className="space-y-1">
+                  {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
+                    <div key={key} className="flex justify-between text-sm">
+                      <span>{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
+                      <span className="font-medium">{value || 'Not specified'}</span>
+                    </div>
+                  ))}
+                  {!space.permissions && (
+                    <p className="text-sm text-gray-500">No permissions specified</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <BottomNavigation />

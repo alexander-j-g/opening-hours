@@ -178,6 +178,13 @@
     text-decoration: underline;
   }
 
+  /* Override global font for Jost buttons */
+  .jost-font {
+    font-family: "Jost", sans-serif !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+  }
+
   /* Custom scrollbar for feeds */
   .space-feed::-webkit-scrollbar {
     width: 8px;
