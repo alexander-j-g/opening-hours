@@ -227,7 +227,7 @@ export default function MapView() {
         onApplyFilters={handleApplyFilters}
       />
 
-      <div className="flex-1 mx-4 mb-20 pt-20">
+      <div className="flex-1 mx-4 mb-20 pt-4">
         <div 
           ref={mapRef}
           className="w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-8rem)] citybee-element z-10"
