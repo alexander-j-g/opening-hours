@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import TopMenu from "../components/top-menu";
-import FilterPanel from "../components/filter-panel";
 import BottomNavigation from "../components/bottom-navigation";
 import { spacesApi } from "../lib/api";
 import type { FilterState } from "../types";
