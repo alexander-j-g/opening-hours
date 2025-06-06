@@ -123,13 +123,16 @@ export default function SpaceDetail() {
 
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
-                {Object.entries(space.categories).map(([key, value]) => (
+                {space.categories && Object.entries(space.categories).map(([key, value]) => (
                   <div key={key} className="citybee-element px-3 py-2 text-sm">
                     <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
                     <br />
                     <span>{value}</span>
                   </div>
                 ))}
+                {!space.categories && (
+                  <p className="text-sm text-gray-500 col-span-2">No categories specified</p>
+                )}
               </div>
             </div>
 
