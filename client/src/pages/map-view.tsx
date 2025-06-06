@@ -20,23 +20,28 @@ export default function MapView() {
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<FilterState>({
-    powerSupply: false,
-    waterAccess: false,
-    internetConnectivity: false,
-    heatingCooling: false,
-    flooringType: false,
-    loadingAccess: false,
-    layout: false,
-    privacyLevel: false,
-    acousticProperties: false,
-    noiseLevel: false,
-    foodPreparation: false,
-    publicAccess: false,
-    assemblyWork: false,
-    parking: false,
-    security: false,
-    storage: false,
-    wasteDisposal: false,
+    features: {
+      powerSupply: null,
+      waterAccess: null,
+      bathroom: null,
+      internetConnectivity: null,
+      heatingCooling: null,
+      flooringType: null,
+      loadingAccess: null,
+      layout: null,
+      privacyLevel: null,
+      acousticProperties: null,
+      parking: null,
+      security: null,
+      storage: null,
+      wasteDisposal: null,
+    },
+    permissions: {
+      noiseLevel: null,
+      foodPreparation: null,
+      publicAccess: null,
+      assemblyWork: null,
+    },
   });
 
   const mapRef = useRef<any>(null);
@@ -55,10 +60,13 @@ export default function MapView() {
     setShowFilters(!showFilters);
   };
 
-  const handleFilterChange = (filter: keyof FilterState) => {
+  const handleFilterChange = (category: keyof FilterState, field: string, value: string | null) => {
     setFilters(prev => ({
       ...prev,
-      [filter]: !prev[filter]
+      [category]: {
+        ...prev[category],
+        [field]: value
+      }
     }));
   };
 
@@ -74,17 +82,19 @@ export default function MapView() {
 
     if (!matchesSearch) return false;
 
-    // Then apply category filters
-    const activeFilters = Object.entries(filters)
-      .filter(([_, isActive]) => isActive)
-      .map(([key, _]) => key);
-
-    if (activeFilters.length === 0) return true;
-
-    return activeFilters.some(filter => {
-      const categoryKey = filter as keyof typeof space.categories;
-      return space.categories[categoryKey];
+    // Apply features filters
+    const featuresMatch = Object.entries(filters.features).every(([key, value]) => {
+      if (!value) return true; // No filter applied
+      return space.features && space.features[key as keyof typeof space.features] === value;
     });
+
+    // Apply permissions filters
+    const permissionsMatch = Object.entries(filters.permissions).every(([key, value]) => {
+      if (!value) return true; // No filter applied
+      return space.permissions && space.permissions[key as keyof typeof space.permissions] === value;
+    });
+
+    return featuresMatch && permissionsMatch;
   });
 
   useEffect(() => {

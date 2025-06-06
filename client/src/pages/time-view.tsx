@@ -56,10 +56,13 @@ export default function TimeView() {
     setShowFilters(!showFilters);
   };
 
-  const handleFilterChange = (filter: keyof FilterState) => {
+  const handleFilterChange = (category: keyof FilterState, field: string, value: string | null) => {
     setFilters(prev => ({
       ...prev,
-      [filter]: !prev[filter]
+      [category]: {
+        ...prev[category],
+        [field]: value
+      }
     }));
   };
 
@@ -75,17 +78,19 @@ export default function TimeView() {
 
     if (!matchesSearch) return false;
 
-    // Then apply category filters
-    const activeFilters = Object.entries(filters)
-      .filter(([_, isActive]) => isActive)
-      .map(([key, _]) => key);
-
-    if (activeFilters.length === 0) return true;
-
-    return activeFilters.some(filter => {
-      const categoryKey = filter as keyof typeof space.categories;
-      return space.categories[categoryKey];
+    // Apply features filters
+    const featuresMatch = Object.entries(filters.features).every(([key, value]) => {
+      if (!value) return true; // No filter applied
+      return space.features && space.features[key as keyof typeof space.features] === value;
     });
+
+    // Apply permissions filters
+    const permissionsMatch = Object.entries(filters.permissions).every(([key, value]) => {
+      if (!value) return true; // No filter applied
+      return space.permissions && space.permissions[key as keyof typeof space.permissions] === value;
+    });
+
+    return featuresMatch && permissionsMatch;
   });
 
   if (isLoading) {
