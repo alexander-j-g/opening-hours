@@ -17,7 +17,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   
   return (
     <Link href={`/space/${space.id}`}>
-      <div className="space-card p-4 cursor-pointer hover:bg-gray-50">
+      <div className="border-b border-black p-4 cursor-pointer hover:bg-gray-50 bg-white">
         <div 
           className="h-32 mb-3 flex items-center justify-center overflow-hidden" 
           style={{ backgroundColor }}

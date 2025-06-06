@@ -227,10 +227,10 @@ export default function MapView() {
         onApplyFilters={handleApplyFilters}
       />
 
-      <div className="flex-1 mb-20">
+      <div className="flex-1 mb-20 pt-20">
         <div 
           ref={mapRef}
-          className="w-full h-[calc(100vh-8rem)] md:h-[calc(100vh-8rem)] citybee-element z-10"
+          className="w-full h-[calc(100vh-12rem)] md:h-[calc(100vh-12rem)] citybee-element z-10"
           style={{ minHeight: '400px' }}
         />
       </div>
