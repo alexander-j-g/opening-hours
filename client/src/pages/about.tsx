@@ -13,7 +13,7 @@ export default function About() {
             <p className="text-xl md:text-2xl text-gray-600 mb-6">
               Rent by the hour, not the year.
             </p>
-            <p className="text-lg text-gray-700 leading-relaxed">
+            <p className="text-lg leading-relaxed text-[#000000]">
               Discover unique spaces for your next project, event, or creative venture. 
               From vacant storefronts perfect for pop-up shops to empty offices ideal for 
               workshops, photo shoots, or intimate gatherings.
