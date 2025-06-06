@@ -26,14 +26,14 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
               <>
                 <button 
                   className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black"
-                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
+                  style={{ fontFamily: 'Jost, sans-serif', fontWeight: '500', letterSpacing: '0.05em' }}
                 >
                   Time
                 </button>
                 <button 
                   className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
-                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
+                  style={{ fontFamily: 'Jost, sans-serif', fontWeight: '500', letterSpacing: '0.05em' }}
                 >
                   Space
                 </button>
@@ -42,14 +42,14 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
               <>
                 <button 
                   className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black"
-                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
+                  style={{ fontFamily: 'Jost, sans-serif', fontWeight: '500', letterSpacing: '0.05em' }}
                 >
                   Space
                 </button>
                 <button 
                   className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors"
                   onClick={onToggleView}
-                  style={{ fontStretch: '125%', letterSpacing: '0.1em' }}
+                  style={{ fontFamily: 'Jost, sans-serif', fontWeight: '500', letterSpacing: '0.05em' }}
                 >
                   Time
                 </button>
@@ -68,7 +68,11 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           />
         </div>
         
-        <button onClick={onToggleFilters} className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] ml-[0px] mr-[0px] pl-[6px] pr-[6px]">
+        <button 
+          onClick={onToggleFilters} 
+          className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] ml-[0px] mr-[0px] pl-[6px] pr-[6px]"
+          style={{ fontFamily: 'Jost, sans-serif', fontWeight: '500', letterSpacing: '0.05em' }}
+        >
           Filter
         </button>
       </div>
