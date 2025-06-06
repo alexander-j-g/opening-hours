@@ -39,7 +39,7 @@ export default function About() {
               </div>
 
               {/* For Renters */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="p-6 rounded-lg bg-[#ffffff]">
                 <h3 className="text-xl font-semibold mb-4 text-[#000000]">
                   For Renters:
                 </h3>
