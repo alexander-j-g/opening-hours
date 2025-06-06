@@ -27,26 +27,28 @@ const addSpaceSchema = insertSpaceSchema.extend({
     dates: z.array(z.string()).default([]),
     hours: z.string().default("9:00-18:00")
   }),
-  categories: z.object({
-    powerSupply: z.string().default("standard"),
-    waterAccess: z.string().default("basic-tap"),
+  features: z.object({
+    powerSupply: z.string().default("standard-outlets"),
+    waterAccess: z.string().default("none"),
     bathroom: z.string().default("none"),
-    internetConnectivity: z.string().default("basic-wifi"),
-    heatingCooling: z.string().default("basic"),
+    internetConnectivity: z.string().default("none"),
+    heatingCooling: z.string().default("none"),
     flooringType: z.string().default("concrete"),
     loadingAccess: z.string().default("street-level"),
     layout: z.string().default("open-plan"),
     privacyLevel: z.string().default("semi-private"),
     acousticProperties: z.string().default("standard"),
-    noiseLevel: z.string().default("moderate"),
-    foodPreparation: z.string().default("none"),
-    publicAccess: z.string().default("private-events-only"),
-    assemblyWork: z.string().default("light-assembly"),
-    parking: z.string().default("street"),
+    parking: z.string().default("none"),
     security: z.string().default("basic-locks"),
-    storage: z.string().default("minimal"),
+    storage: z.string().default("none"),
     wasteDisposal: z.string().default("standard-bins"),
     size: z.string().default("50")
+  }),
+  permissions: z.object({
+    noiseLevel: z.string().default("quiet-only"),
+    foodPreparation: z.string().default("none"),
+    publicAccess: z.string().default("private-events-only"),
+    assemblyWork: z.string().default("none")
   })
 });
 
@@ -104,26 +106,28 @@ export default function AddSpace() {
         dates: [],
         hours: "9:00-18:00"
       },
-      categories: {
-        powerSupply: "standard",
-        waterAccess: "basic-tap",
+      features: {
+        powerSupply: "standard-outlets",
+        waterAccess: "none",
         bathroom: "none",
-        internetConnectivity: "basic-wifi",
-        heatingCooling: "basic",
+        internetConnectivity: "none",
+        heatingCooling: "none",
         flooringType: "concrete",
         loadingAccess: "street-level",
         layout: "open-plan",
         privacyLevel: "semi-private",
         acousticProperties: "standard",
-        noiseLevel: "moderate",
-        foodPreparation: "none",
-        publicAccess: "private-events-only",
-        assemblyWork: "light-assembly",
-        parking: "street",
+        parking: "none",
         security: "basic-locks",
-        storage: "minimal",
+        storage: "none",
         wasteDisposal: "standard-bins",
         size: "50"
+      },
+      permissions: {
+        noiseLevel: "quiet-only",
+        foodPreparation: "none",
+        publicAccess: "private-events-only",
+        assemblyWork: "none"
       }
     }
   });

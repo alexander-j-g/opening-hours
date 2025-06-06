@@ -36,9 +36,10 @@ export const spaces = pgTable("spaces", {
     dates: string[];
     hours: string;
   }>().notNull(),
-  categories: jsonb("categories").$type<{
+  features: jsonb("features").$type<{
     powerSupply: string;
     waterAccess: string;
+    bathroom: string;
     internetConnectivity: string;
     heatingCooling: string;
     flooringType: string;
@@ -46,15 +47,17 @@ export const spaces = pgTable("spaces", {
     layout: string;
     privacyLevel: string;
     acousticProperties: string;
-    noiseLevel: string;
-    foodPreparation: string;
-    publicAccess: string;
-    assemblyWork: string;
     parking: string;
     security: string;
     storage: string;
     wasteDisposal: string;
     size: string;
+  }>().notNull(),
+  permissions: jsonb("permissions").$type<{
+    noiseLevel: string;
+    foodPreparation: string;
+    publicAccess: string;
+    assemblyWork: string;
   }>().notNull(),
   description: text("description").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
