@@ -298,11 +298,11 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
 
         {/* Permissions Section */}
         <div>
-          <h3 className="font-semibold text-lg mb-4">Permissions</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <h3 className="font-semibold text-lg mb-2">Permissions</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             
             <div>
-              <Label className="text-sm font-medium mb-2 block">Noise Level Allowed</Label>
+              <Label className="text-sm font-medium mb-1 block">Noise Level Allowed</Label>
               <Select 
                 value={filters.permissions.noiseLevel || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'noiseLevel', value === "any" ? null : value)}
@@ -320,7 +320,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-2 block">Food Preparation</Label>
+              <Label className="text-sm font-medium mb-1 block">Food Preparation</Label>
               <Select 
                 value={filters.permissions.foodPreparation || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'foodPreparation', value === "any" ? null : value)}
@@ -338,7 +338,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-2 block">Public Access</Label>
+              <Label className="text-sm font-medium mb-1 block">Public Access</Label>
               <Select 
                 value={filters.permissions.publicAccess || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'publicAccess', value === "any" ? null : value)}
@@ -355,7 +355,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-sm font-medium mb-2 block">Assembly/Construction Work</Label>
+              <Label className="text-sm font-medium mb-1 block">Assembly/Construction Work</Label>
               <Select 
                 value={filters.permissions.assemblyWork || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'assemblyWork', value === "any" ? null : value)}
@@ -375,7 +375,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
         </div>
 
         {/* Apply Filters Button */}
-        <div className="pt-4 border-t">
+        <div className="pt-3 border-t">
           <Button 
             onClick={onApplyFilters} 
             className="w-full bg-black text-white hover:bg-gray-800"
