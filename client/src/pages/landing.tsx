@@ -7,7 +7,7 @@ export default function Landing() {
     <div className="min-h-screen">
       {/* Marquee Animation */}
       <div className="bg-black text-white overflow-hidden whitespace-nowrap">
-        <div className="inline-block animate-marquee text-lg py-2">
+        <div className="animate-marquee py-2" style={{ fontSize: '18px' }}>
           {marqueeText}
         </div>
       </div>
