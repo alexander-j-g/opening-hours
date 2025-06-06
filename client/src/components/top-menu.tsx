@@ -18,7 +18,7 @@ interface TopMenuProps {
 export default function TopMenu({ onToggleView, onToggleFilters, currentView, searchQuery, onSearchChange, showFilters, filters, onFilterChange, onApplyFilters }: TopMenuProps) {
 
   return (
-    <div className="absolute top-0 left-0 right-0 citybee-element p-4 bg-white z-40">
+    <div className="absolute top-0 left-0 right-0 citybee-element p-4 bg-white z-40 border-t-0">
       <div className="flex items-stretch space-x-4 h-12">
         <div className="citybee-element overflow-hidden flex-shrink-0 h-full">
           <div className="flex flex-col h-full">
