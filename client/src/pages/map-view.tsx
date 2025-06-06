@@ -180,7 +180,7 @@ export default function MapView() {
 
     // Create custom location marker icon
     const locationIcon = window.L.icon({
-      iconUrl: '/location-marker.png',
+      iconUrl: '/location-img03.png',
       iconSize: [32, 32],
       iconAnchor: [16, 16],
       popupAnchor: [0, -16]
