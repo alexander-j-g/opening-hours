@@ -28,7 +28,7 @@ export default function About() {
             
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               {/* For Space Owners */}
-              <div className="bg-gray-50 p-6 rounded-lg">
+              <div className="p-6 rounded-lg bg-[#ffffff]">
                 <h3 className="text-xl font-semibold mb-4 text-[#000000]">
                   For Space Owners:
                 </h3>
