@@ -98,7 +98,7 @@ export default function Booking() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="citybee-element p-4 flex justify-between items-center mx-4 ml-[-18px] mr-[-18px] pl-[12px] pr-[12px] pt-[6px] pb-[6px]">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">← Back</button>
         </Link>
@@ -106,10 +106,10 @@ export default function Booking() {
         <div></div>
       </div>
       {/* Booking Form */}
-      <div className="content-scroll px-4">
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 pb-20">
+      <div className="content-scroll pt-20">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0 pb-20">
           {/* Time Selection */}
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <label className="block font-bold mb-2">Time:</label>
             <div className="space-y-2">
               <input 
@@ -148,7 +148,7 @@ export default function Booking() {
           </div>
 
           {/* Description */}
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <label className="block font-bold mb-2">Describe what you want to do</label>
             <textarea 
               className="citybee-input w-full p-2 h-24"
@@ -160,7 +160,7 @@ export default function Booking() {
           </div>
 
           {/* Number of People */}
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <label className="block font-bold mb-2">How many people do you expect?</label>
             <input 
               type="number" 
@@ -174,7 +174,7 @@ export default function Booking() {
           </div>
 
           {/* Equipment */}
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <label className="block font-bold mb-2">Do you need any equipment</label>
             <textarea 
               className="citybee-input w-full p-2 h-20"
@@ -183,7 +183,7 @@ export default function Booking() {
           </div>
 
           {/* Personal Message */}
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <label className="block font-bold mb-2">Write a personal message</label>
             <textarea 
               className="citybee-input w-full p-2 h-24"
@@ -192,13 +192,15 @@ export default function Booking() {
           </div>
 
           {/* Submit Button */}
-          <button 
-            type="submit" 
-            className="citybee-button w-full py-4 text-xl font-bold"
-            disabled={createBookingMutation.isPending}
-          >
-            {createBookingMutation.isPending ? "SENDING..." : "SEND"}
-          </button>
+          <div className="fixed bottom-16 left-0 right-0 z-40 border-t border-black bg-white">
+            <button 
+              type="submit" 
+              className="citybee-button w-full py-4 text-xl font-bold border-0"
+              disabled={createBookingMutation.isPending}
+            >
+              {createBookingMutation.isPending ? "SENDING..." : "SEND"}
+            </button>
+          </div>
         </form>
       </div>
       <BottomNavigation />
