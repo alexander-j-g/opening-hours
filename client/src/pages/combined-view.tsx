@@ -100,7 +100,11 @@ export default function CombinedView() {
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
+    console.log('Map effect triggered:', { mapRef: !!mapRef, map: !!map, spaces: !!spaces, isMobile, currentView });
+    
     if (mapRef && !map && typeof window !== 'undefined' && spaces && ((isMobile && currentView === "map") || (!isMobile))) {
+      console.log('Initializing map...');
+      
       // Check if Leaflet is already loaded
       if (window.L) {
         initializeMap();
@@ -122,6 +126,7 @@ export default function CombinedView() {
 
     function initializeMap() {
       try {
+        console.log('Creating Leaflet map...');
         const leafletMap = window.L.map(mapRef).setView([48.2082, 16.3738], 12);
         
         window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -138,6 +143,7 @@ export default function CombinedView() {
 
         // Add markers for spaces
         if (filteredSpaces && filteredSpaces.length > 0) {
+          console.log(`Adding ${filteredSpaces.length} markers to map`);
           filteredSpaces.forEach((space: Space) => {
             if (space.lat && space.lng) {
               const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
@@ -156,6 +162,7 @@ export default function CombinedView() {
         }
 
         setMap(leafletMap);
+        console.log('Map initialized successfully');
       } catch (error) {
         console.error('Error initializing map:', error);
       }
