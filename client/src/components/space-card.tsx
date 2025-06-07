@@ -17,8 +17,8 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   
   return (
     <Link href={`/space/${space.id}`}>
-      <div className="border-b border-black p-4 cursor-pointer hover:bg-gray-50 bg-white">
-        <h3 className="font-bold text-lg mb-3">{space.name}</h3>
+      <div className="border-b border-black dark:border-white p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
+        <h3 className="font-bold text-lg mb-3 text-black dark:text-white">{space.name}</h3>
         
         <div className="flex gap-4">
           <div 
@@ -59,7 +59,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between mb-2">
-              <p className="text-gray-600 text-sm">{space.address}</p>
+              <p className="text-gray-600 dark:text-gray-300 text-sm">{space.address}</p>
               {space.features?.size && (
                 <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
                   {space.features.size} m²
@@ -67,7 +67,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               )}
             </div>
             
-            <p className="text-gray-800 text-sm mb-2 line-clamp-2">{space.description}</p>
+            <p className="text-gray-800 dark:text-gray-200 text-sm mb-2 line-clamp-2">{space.description}</p>
             
             <div className="flex flex-wrap gap-1">
               {space.features && Object.entries(space.features).slice(0, 2).map(([key, value]) => (

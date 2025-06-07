@@ -26,12 +26,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
+                  className="px-2 flex-1 text-base bg-white dark:bg-black text-black dark:text-white font-bold border-b border-black dark:border-white jost-font"
                 >
                   Time
                 </button>
                 <button 
-                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
+                  className="px-2 flex-1 text-base bg-black dark:bg-white text-white dark:text-black cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors jost-font"
                   onClick={onToggleView}
                 >
                   Space
@@ -40,12 +40,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
+                  className="px-2 flex-1 text-base bg-white dark:bg-black text-black dark:text-white font-bold border-b border-black dark:border-white jost-font"
                 >
                   Space
                 </button>
                 <button 
-                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
+                  className="px-2 flex-1 text-base bg-black dark:bg-white text-white dark:text-black cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors jost-font"
                   onClick={onToggleView}
                 >
                   Time
