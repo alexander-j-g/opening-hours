@@ -119,61 +119,49 @@ export default function SpaceDetail() {
           </div>
 
           <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-2">Description and Regulations</h3>
+            <h3 className="font-bold text-lg mb-2">Description</h3>
             <p className="mb-4">{space.description}</p>
+          </div>
 
-            <div className="space-y-2">
-              <div className="grid grid-cols-2 gap-2">
-                {space.features && Object.entries(space.features).map(([key, value]) => (
-                  <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
-                    <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                    <br />
-                    <span>{String(value)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4 space-y-1 text-sm border border-black p-3 bg-white">
-              <h4 className="font-bold mb-2">General Regulations:</h4>
-              <p>• No smoking allowed</p>
-              <p>• Clean up after use</p>
-              <p>• Respect noise limitations</p>
-              <p>• Equipment must be returned in original condition</p>
+          <div className="border-b border-black p-4 bg-white">
+            <h3 className="font-bold text-lg mb-4">Features</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {space.features && Object.entries(space.features).map(([key, value]) => (
+                <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
+                  <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
+                  <br />
+                  <span>{String(value)}</span>
+                </div>
+              ))}
+              {!space.features && (
+                <p className="text-sm text-gray-500">No features specified</p>
+              )}
             </div>
           </div>
 
           <div className="border-b border-black p-4 bg-white">
-            <h4 className="font-bold mb-4">Features & Amenities</h4>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <h5 className="font-semibold mb-2">Features</h5>
-                <div className="space-y-1">
-                  {space.features && Object.entries(space.features).map(([key, value]) => (
-                    <div key={key} className="flex justify-between text-sm">
-                      <span>{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
-                      <span className="font-medium">{value || 'Not specified'}</span>
-                    </div>
-                  ))}
-                  {!space.features && (
-                    <p className="text-sm text-gray-500">No features specified</p>
-                  )}
+            <h3 className="font-bold text-lg mb-4">Permissions</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
+                <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
+                  <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
+                  <br />
+                  <span>{String(value)}</span>
                 </div>
-              </div>
-              <div>
-                <h5 className="font-semibold mb-2">Permissions</h5>
-                <div className="space-y-1">
-                  {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
-                    <div key={key} className="flex justify-between text-sm">
-                      <span>{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
-                      <span className="font-medium">{value || 'Not specified'}</span>
-                    </div>
-                  ))}
-                  {!space.permissions && (
-                    <p className="text-sm text-gray-500">No permissions specified</p>
-                  )}
-                </div>
-              </div>
+              ))}
+              {!space.permissions && (
+                <p className="text-sm text-gray-500">No permissions specified</p>
+              )}
+            </div>
+          </div>
+
+          <div className="border-b border-black p-4 bg-white">
+            <h3 className="font-bold text-lg mb-2">General Regulations</h3>
+            <div className="space-y-1 text-sm border border-black p-3 bg-white">
+              <p>• No smoking allowed</p>
+              <p>• Clean up after use</p>
+              <p>• Respect noise limitations</p>
+              <p>• Equipment must be returned in original condition</p>
             </div>
           </div>
         </div>
