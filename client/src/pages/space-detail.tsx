@@ -151,7 +151,7 @@ export default function SpaceDetail() {
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0">
                   {space.permissions &&
                     Object.entries(space.permissions).map(([key, value]) => (
-                      <div key={key} className="px-3 py-2 text-sm bg-white">
+                      <div key={key} className="px-3 py-2 text-sm bg-white pt-[2px] pb-[2px]">
                         <span className="font-bold">
                           {key
                             .replace(/([A-Z])/g, " $1")
