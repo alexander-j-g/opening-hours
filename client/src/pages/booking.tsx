@@ -192,10 +192,10 @@ export default function Booking() {
           </div>
 
           {/* Submit Button */}
-          <div className="fixed bottom-16 left-2 right-2 md:left-4 md:right-4 lg:left-8 lg:right-8 z-40 border-t border-black bg-white">
+          <div className="fixed bottom-16 left-0 right-0 z-40 border-t border-black bg-white">
             <button 
               type="submit" 
-              className="citybee-button w-full py-4 font-bold border-0 bg-[#000000] text-[#ffffff] pt-[6px] pb-[6px] text-[28px]"
+              className="citybee-button w-full py-4 text-xl font-bold border-0"
               disabled={createBookingMutation.isPending}
             >
               {createBookingMutation.isPending ? "SENDING..." : "SEND"}
