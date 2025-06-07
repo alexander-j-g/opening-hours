@@ -13,10 +13,7 @@ export default function Landing() {
           className="w-full h-full object-cover"
         />
       </div>
-
-
-
-      <div className="relative z-10 page-container">
+      <div className="relative z-10 page-container bg-[#ffffff00]">
         <div className="content-scroll">
           <div className="flex-1 flex flex-col min-h-full">
             {/* Top half with logo */}
@@ -48,7 +45,6 @@ export default function Landing() {
           </div>
         </div>
       </div>
-
       {/* Small descriptive text fixed at bottom */}
       <div className="absolute bottom-0 left-0 right-0 text-center px-6 pb-4 z-10">
         <div className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto">
