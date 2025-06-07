@@ -181,9 +181,9 @@ export default function MapView() {
     // Create custom location marker icon
     const locationIcon = window.L.icon({
       iconUrl: '/location-img03.png',
-      iconSize: [32, 32],
-      iconAnchor: [16, 16],
-      popupAnchor: [0, -16]
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -40]
     });
 
     // Add new markers for filtered spaces
