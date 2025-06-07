@@ -1,18 +1,28 @@
 import { Link } from "wouter";
+import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 export default function Landing() {
   const marqueeText = "Turn Empty Spaces Into Opportunities • Rent by the hour, not the year • Transform your unused property into income • Making space work for everyone • ";
 
   return (
     <div className="min-h-screen relative">
+      {/* Background GIF */}
+      <div className="fixed inset-0 w-full h-full z-0">
+        <img 
+          src={backgroundGif}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </div>
+
       {/* Marquee Animation */}
-      <div className="bg-black dark:bg-white text-white dark:text-black overflow-hidden whitespace-nowrap">
+      <div className="relative z-10 bg-black dark:bg-white text-white dark:text-black overflow-hidden whitespace-nowrap">
         <div className="animate-marquee py-2" style={{ fontSize: '18px' }}>
           {marqueeText}
         </div>
       </div>
       
-      <div className="page-container">
+      <div className="relative z-10 page-container">
         <div className="content-scroll">
           <div className="flex-1 flex flex-col min-h-full">
             {/* Top half with logo */}
@@ -45,7 +55,7 @@ export default function Landing() {
       </div>
 
       {/* Small descriptive text fixed at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 text-center px-6 pb-4">
+      <div className="absolute bottom-0 left-0 right-0 text-center px-6 pb-4 z-10">
         <div className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto">
           <p className="mb-2">Turn Empty Spaces Into Opportunities</p>
           <p>Rent by the hour, not the year.</p>
