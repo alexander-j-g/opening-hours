@@ -9,7 +9,11 @@ export default function SpaceDetail() {
   const { id } = useParams();
   const spaceId = parseInt(id || "0");
 
-  const { data: space, isLoading, error } = useQuery({
+  const {
+    data: space,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["/api/spaces", spaceId],
     queryFn: () => spacesApi.getById(spaceId),
     enabled: !!spaceId,
@@ -37,9 +41,9 @@ export default function SpaceDetail() {
   }
 
   // Generate image URL for this space
-  const imageFormats = ['png', 'jpg', 'jpeg'];
+  const imageFormats = ["png", "jpg", "jpeg"];
   const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
-  const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
+  const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
   return (
     <div className="page-container">
@@ -63,33 +67,43 @@ export default function SpaceDetail() {
           <div className="md:flex md:border-b md:border-black">
             {/* Image Container */}
             <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
-              <div 
+              <div
                 className="h-48 md:h-80 flex items-center justify-center overflow-hidden border border-black"
                 style={{ backgroundColor }}
               >
-                <img 
-                  src={spaceImageUrl} 
+                <img
+                  src={spaceImageUrl}
                   alt={space.name}
                   className="w-full h-full object-cover"
                   onLoad={() => {
-                    console.log(`Image loaded for space ${space.id}: ${spaceImageUrl}`);
+                    console.log(
+                      `Image loaded for space ${space.id}: ${spaceImageUrl}`,
+                    );
                   }}
                   onError={(e) => {
-                    console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
+                    console.log(
+                      `Image failed for space ${space.id}: ${e.currentTarget.src}`,
+                    );
                     // Try next image format
                     const currentSrc = e.currentTarget.src;
-                    const currentFormat = currentSrc.split('.').pop();
-                    const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
+                    const currentFormat = currentSrc.split(".").pop();
+                    const currentFormatIndex = imageFormats.indexOf(
+                      currentFormat || "",
+                    );
 
                     if (currentFormatIndex < imageFormats.length - 1) {
                       // Try next format
                       const nextFormat = imageFormats[currentFormatIndex + 1];
-                      console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
+                      console.log(
+                        `Trying next format for space ${space.id}: ${nextFormat}`,
+                      );
                       e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
                     } else {
                       // All formats failed, show colored background with initials
-                      console.log(`All formats failed for space ${space.id}, showing fallback`);
-                      e.currentTarget.style.display = 'none';
+                      console.log(
+                        `All formats failed for space ${space.id}, showing fallback`,
+                      );
+                      e.currentTarget.style.display = "none";
                       const parent = e.currentTarget.parentElement;
                       if (parent) {
                         parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
@@ -109,30 +123,50 @@ export default function SpaceDetail() {
 
               <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-bold text-lg mb-4">Features</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
-                  {space.features && Object.entries(space.features).map(([key, value]) => (
-                    <div key={key} className="px-3 py-2 text-sm bg-white">
-                      <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                      <span className="ml-2 break-words">{String(value)}</span>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0">
+                  {space.features &&
+                    Object.entries(space.features).map(([key, value]) => (
+                      <div key={key} className="px-3 py-2 text-sm bg-white">
+                        <span className="font-bold">
+                          {key
+                            .replace(/([A-Z])/g, " $1")
+                            .replace(/^./, (str) => str.toUpperCase())}
+                          :
+                        </span>
+                        <span className="ml-2 break-words">
+                          {String(value)}
+                        </span>
+                      </div>
+                    ))}
                   {!space.features && (
-                    <p className="text-sm text-gray-500">No features specified</p>
+                    <p className="text-sm text-gray-500">
+                      No features specified
+                    </p>
                   )}
                 </div>
               </div>
 
               <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-bold text-lg mb-4">Permissions</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
-                  {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
-                    <div key={key} className="px-3 py-2 text-sm bg-white">
-                      <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                      <span className="ml-2 break-words">{String(value)}</span>
-                    </div>
-                  ))}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0">
+                  {space.permissions &&
+                    Object.entries(space.permissions).map(([key, value]) => (
+                      <div key={key} className="px-3 py-2 text-sm bg-white">
+                        <span className="font-bold">
+                          {key
+                            .replace(/([A-Z])/g, " $1")
+                            .replace(/^./, (str) => str.toUpperCase())}
+                          :
+                        </span>
+                        <span className="ml-2 break-words">
+                          {String(value)}
+                        </span>
+                      </div>
+                    ))}
                   {!space.permissions && (
-                    <p className="text-sm text-gray-500">No permissions specified</p>
+                    <p className="text-sm text-gray-500">
+                      No permissions specified
+                    </p>
                   )}
                 </div>
               </div>
@@ -144,7 +178,10 @@ export default function SpaceDetail() {
             <p>{space.availability?.hours || "Available by arrangement"}</p>
             <div className="mt-2">
               {space.availability?.dates?.map((date: string) => (
-                <span key={date} className="border border-black px-2 py-1 text-xs mr-2 mb-2 inline-block bg-white">
+                <span
+                  key={date}
+                  className="border border-black px-2 py-1 text-xs mr-2 mb-2 inline-block bg-white"
+                >
                   {date}
                 </span>
               ))}
@@ -159,8 +196,6 @@ export default function SpaceDetail() {
               </button>
             </Link>
           </div>
-
-
 
           <div className="border-b border-black p-4 bg-white">
             <h3 className="font-bold text-lg mb-2">General Regulations</h3>
