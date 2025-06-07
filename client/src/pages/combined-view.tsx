@@ -100,10 +100,28 @@ export default function CombinedView() {
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
-    if (mapRef && !map && typeof window !== 'undefined' && (currentView === "map" || !isMobile)) {
-      const script = document.createElement('script');
-      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      script.onload = () => {
+    if (mapRef && !map && typeof window !== 'undefined' && spaces && (currentView === "map" || !isMobile)) {
+      // Check if Leaflet is already loaded
+      if (window.L) {
+        initializeMap();
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.onload = initializeMap;
+        script.onerror = () => {
+          console.error('Failed to load Leaflet script');
+        };
+        document.head.appendChild(script);
+
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(link);
+      }
+    }
+
+    function initializeMap() {
+      try {
         const leafletMap = window.L.map(mapRef).setView([48.2082, 16.3738], 12);
         
         window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -111,30 +129,28 @@ export default function CombinedView() {
         }).addTo(leafletMap);
 
         // Add markers for spaces
-        filteredSpaces.forEach((space: Space) => {
-          if (space.lat && space.lng) {
-            const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)])
-              .addTo(leafletMap)
-              .bindPopup(`
-                <div class="p-2">
-                  <h3 class="font-bold">${space.name}</h3>
-                  <p class="text-sm">${space.address}</p>
-                  <a href="/space/${space.id}" class="text-blue-600 hover:underline">View Details</a>
-                </div>
-              `);
-          }
-        });
+        if (filteredSpaces && filteredSpaces.length > 0) {
+          filteredSpaces.forEach((space: Space) => {
+            if (space.lat && space.lng) {
+              const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)])
+                .addTo(leafletMap)
+                .bindPopup(`
+                  <div class="p-2">
+                    <h3 class="font-bold">${space.name}</h3>
+                    <p class="text-sm">${space.address}</p>
+                    <a href="/space/${space.id}" class="text-blue-600 hover:underline">View Details</a>
+                  </div>
+                `);
+            }
+          });
+        }
 
         setMap(leafletMap);
-      };
-      document.head.appendChild(script);
-
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-      document.head.appendChild(link);
+      } catch (error) {
+        console.error('Error initializing map:', error);
+      }
     }
-  }, [isMobile, mapRef, filteredSpaces, map]);
+  }, [isMobile, mapRef, filteredSpaces, map, spaces, currentView]);
 
   return (
     <div className="page-container">
