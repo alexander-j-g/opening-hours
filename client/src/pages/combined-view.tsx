@@ -57,6 +57,11 @@ export default function CombinedView() {
   });
 
   const handleToggleView = () => {
+    // Reset map when switching views on mobile to allow re-initialization
+    if (isMobile && map) {
+      map.remove();
+      setMap(null);
+    }
     setCurrentView(prev => prev === "time" ? "map" : "time");
   };
 
