@@ -59,41 +59,85 @@ export default function SpaceDetail() {
             <p className="text-lg">{space.address}</p>
           </div>
 
-          <div className="border-b border-black p-4 bg-white">
-            <div 
-              className="h-48 flex items-center justify-center overflow-hidden border border-black"
-              style={{ backgroundColor }}
-            >
-              <img 
-                src={spaceImageUrl} 
-                alt={space.name}
-                className="w-full h-full object-cover"
-                onLoad={() => {
-                  console.log(`Image loaded for space ${space.id}: ${spaceImageUrl}`);
-                }}
-                onError={(e) => {
-                  console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
-                  // Try next image format
-                  const currentSrc = e.currentTarget.src;
-                  const currentFormat = currentSrc.split('.').pop();
-                  const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
+          {/* Desktop: Image and Content Side by Side, Mobile: Stacked */}
+          <div className="md:flex md:border-b md:border-black">
+            {/* Image Container */}
+            <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
+              <div 
+                className="h-48 md:h-80 flex items-center justify-center overflow-hidden border border-black"
+                style={{ backgroundColor }}
+              >
+                <img 
+                  src={spaceImageUrl} 
+                  alt={space.name}
+                  className="w-full h-full object-cover"
+                  onLoad={() => {
+                    console.log(`Image loaded for space ${space.id}: ${spaceImageUrl}`);
+                  }}
+                  onError={(e) => {
+                    console.log(`Image failed for space ${space.id}: ${e.currentTarget.src}`);
+                    // Try next image format
+                    const currentSrc = e.currentTarget.src;
+                    const currentFormat = currentSrc.split('.').pop();
+                    const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
 
-                  if (currentFormatIndex < imageFormats.length - 1) {
-                    // Try next format
-                    const nextFormat = imageFormats[currentFormatIndex + 1];
-                    console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
-                    e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
-                  } else {
-                    // All formats failed, show colored background with initials
-                    console.log(`All formats failed for space ${space.id}, showing fallback`);
-                    e.currentTarget.style.display = 'none';
-                    const parent = e.currentTarget.parentElement;
-                    if (parent) {
-                      parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                    if (currentFormatIndex < imageFormats.length - 1) {
+                      // Try next format
+                      const nextFormat = imageFormats[currentFormatIndex + 1];
+                      console.log(`Trying next format for space ${space.id}: ${nextFormat}`);
+                      e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
+                    } else {
+                      // All formats failed, show colored background with initials
+                      console.log(`All formats failed for space ${space.id}, showing fallback`);
+                      e.currentTarget.style.display = 'none';
+                      const parent = e.currentTarget.parentElement;
+                      if (parent) {
+                        parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
+                      }
                     }
-                  }
-                }}
-              />
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Content Container */}
+            <div className="md:w-1/2">
+              <div className="border-b border-black p-4 bg-white">
+                <h3 className="font-bold text-lg mb-2">Description</h3>
+                <p className="mb-4">{space.description}</p>
+              </div>
+
+              <div className="border-b border-black p-4 bg-white">
+                <h3 className="font-bold text-lg mb-4">Features</h3>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  {space.features && Object.entries(space.features).map(([key, value]) => (
+                    <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
+                      <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
+                      <br />
+                      <span>{String(value)}</span>
+                    </div>
+                  ))}
+                  {!space.features && (
+                    <p className="text-sm text-gray-500">No features specified</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="border-b border-black p-4 bg-white">
+                <h3 className="font-bold text-lg mb-4">Permissions</h3>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                  {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
+                    <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
+                      <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
+                      <br />
+                      <span>{String(value)}</span>
+                    </div>
+                  ))}
+                  {!space.permissions && (
+                    <p className="text-sm text-gray-500">No permissions specified</p>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
 
@@ -118,42 +162,7 @@ export default function SpaceDetail() {
             </Link>
           </div>
 
-          <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-2">Description</h3>
-            <p className="mb-4">{space.description}</p>
-          </div>
 
-          <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-4">Features</h3>
-            <div className="grid grid-cols-2 gap-2">
-              {space.features && Object.entries(space.features).map(([key, value]) => (
-                <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
-                  <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                  <br />
-                  <span>{String(value)}</span>
-                </div>
-              ))}
-              {!space.features && (
-                <p className="text-sm text-gray-500">No features specified</p>
-              )}
-            </div>
-          </div>
-
-          <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-4">Permissions</h3>
-            <div className="grid grid-cols-2 gap-2">
-              {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
-                <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
-                  <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                  <br />
-                  <span>{String(value)}</span>
-                </div>
-              ))}
-              {!space.permissions && (
-                <p className="text-sm text-gray-500">No permissions specified</p>
-              )}
-            </div>
-          </div>
 
           <div className="border-b border-black p-4 bg-white">
             <h3 className="font-bold text-lg mb-2">General Regulations</h3>
