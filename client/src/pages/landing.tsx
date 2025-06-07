@@ -31,7 +31,7 @@ export default function Landing() {
               <img
                 src="/bee-logo.png"
                 alt="CityBee Logo"
-                className="h-32 w-32 object-contain"
+                className="h-20 w-20 object-contain"
                 onLoad={() => console.log("Image loaded successfully")}
               />
             </div>
