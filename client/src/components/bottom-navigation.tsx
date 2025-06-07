@@ -47,7 +47,7 @@ export default function BottomNavigation() {
             <button className="citybee-button px-2 py-1 jost-medium pt-[0px] pb-[0px] text-[32px]">Add Space</button>
           </Link>
           <Link href="/about">
-            <button className="citybee-button px-2 py-1 text-xl jost-medium">About</button>
+            <button className="citybee-button px-2 py-1 jost-medium text-[32px] pt-[0px] pb-[0px] font-normal">About</button>
           </Link>
         </div>
       </div>
