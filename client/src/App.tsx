@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "@/pages/landing";
 import TimeView from "@/pages/time-view";
 import MapView from "@/pages/map-view";
+import CombinedView from "@/pages/combined-view";
 import SpaceDetail from "@/pages/space-detail";
 import Booking from "@/pages/booking";
 import Bookings from "@/pages/bookings";
@@ -19,8 +20,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
-      <Route path="/time" component={TimeView} />
-      <Route path="/map" component={MapView} />
+      <Route path="/time" component={CombinedView} />
+      <Route path="/map" component={CombinedView} />
+      <Route path="/spaces" component={CombinedView} />
       <Route path="/space/:id" component={SpaceDetail} />
       <Route path="/book/:id" component={Booking} />
       <Route path="/bookings" component={Bookings} />

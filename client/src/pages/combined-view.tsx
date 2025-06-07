@@ -1,0 +1,228 @@
+import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { spacesApi } from "../lib/api";
+import SpaceCard from "../components/space-card";
+import TopMenu from "../components/top-menu";
+import BottomNavigation from "../components/bottom-navigation";
+import type { FilterState } from "@/types/index";
+import type { Space } from "@shared/schema";
+
+declare global {
+  interface Window {
+    L: any;
+  }
+}
+
+export default function CombinedView() {
+  const isMobile = useIsMobile();
+  const [location] = useLocation();
+  const [currentView, setCurrentView] = useState<"time" | "map">(() => {
+    return location.includes('/map') ? "map" : "time";
+  });
+  const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mapRef, setMapRef] = useState<HTMLDivElement | null>(null);
+  const [map, setMap] = useState<any>(null);
+
+  const [filters, setFilters] = useState<FilterState>({
+    features: {
+      powerSupply: null,
+      waterAccess: null,
+      bathroom: null,
+      internetConnectivity: null,
+      heatingCooling: null,
+      flooringType: null,
+      loadingAccess: null,
+      layout: null,
+      privacyLevel: null,
+      acousticProperties: null,
+      parking: null,
+      security: null,
+      storage: null,
+      wasteDisposal: null,
+    },
+    permissions: {
+      noiseLevel: null,
+      foodPreparation: null,
+      publicAccess: null,
+      assemblyWork: null,
+    },
+  });
+
+  const { data: spaces, isLoading, error } = useQuery({
+    queryKey: ["/api/spaces"],
+    queryFn: () => spacesApi.getAll(),
+  });
+
+  const handleToggleView = () => {
+    setCurrentView(prev => prev === "time" ? "map" : "time");
+  };
+
+  const handleToggleFilters = () => {
+    setShowFilters(!showFilters);
+  };
+
+  const handleFilterChange = (category: keyof FilterState, field: string, value: string | null) => {
+    setFilters(prev => ({
+      ...prev,
+      [category]: {
+        ...prev[category],
+        [field]: value
+      }
+    }));
+  };
+
+  const handleApplyFilters = () => {
+    setShowFilters(false);
+  };
+
+  const filteredSpaces = spaces?.filter((space: Space) => {
+    if (searchQuery && !space.name.toLowerCase().includes(searchQuery.toLowerCase()) && 
+        !space.address.toLowerCase().includes(searchQuery.toLowerCase())) {
+      return false;
+    }
+
+    for (const [category, categoryFilters] of Object.entries(filters)) {
+      for (const [field, value] of Object.entries(categoryFilters)) {
+        if (value && value !== "any") {
+          const spaceValue = (space as any)[category]?.[field];
+          if (spaceValue !== value) {
+            return false;
+          }
+        }
+      }
+    }
+
+    return true;
+  }) || [];
+
+  // Initialize map for desktop view or mobile map view
+  useEffect(() => {
+    if (mapRef && !map && typeof window !== 'undefined' && (currentView === "map" || !isMobile)) {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.onload = () => {
+        const leafletMap = window.L.map(mapRef).setView([48.2082, 16.3738], 12);
+        
+        window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(leafletMap);
+
+        // Add markers for spaces
+        filteredSpaces.forEach((space: Space) => {
+          if (space.lat && space.lng) {
+            const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)])
+              .addTo(leafletMap)
+              .bindPopup(`
+                <div class="p-2">
+                  <h3 class="font-bold">${space.name}</h3>
+                  <p class="text-sm">${space.address}</p>
+                  <a href="/space/${space.id}" class="text-blue-600 hover:underline">View Details</a>
+                </div>
+              `);
+          }
+        });
+
+        setMap(leafletMap);
+      };
+      document.head.appendChild(script);
+
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+    }
+  }, [isMobile, mapRef, filteredSpaces, map]);
+
+  return (
+    <div className="page-container">
+      <TopMenu 
+        onToggleView={handleToggleView}
+        onToggleFilters={handleToggleFilters}
+        currentView={currentView}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        showFilters={showFilters}
+        filters={filters}
+        onFilterChange={handleFilterChange}
+        onApplyFilters={handleApplyFilters}
+      />
+
+      {/* Mobile view - stacked layout */}
+      <div className="md:hidden">
+        {currentView === "time" ? (
+          <div className="content-scroll pt-20">
+            <div className="space-y-0 pb-24">
+              {isLoading ? (
+                <div className="text-center py-8">
+                  <p className="text-lg">Loading spaces...</p>
+                </div>
+              ) : error ? (
+                <div className="text-center py-8">
+                  <p className="text-lg text-red-500">Error loading spaces</p>
+                </div>
+              ) : filteredSpaces.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-lg">No spaces found matching your criteria.</p>
+                </div>
+              ) : (
+                filteredSpaces.map((space: Space) => (
+                  <SpaceCard key={space.id} space={space} />
+                ))
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="flex-1 mb-20 pt-20">
+            <div 
+              ref={setMapRef}
+              className="w-full h-[calc(100vh-12rem)] border border-black z-10"
+              style={{ minHeight: '400px' }}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Desktop view - side by side layout */}
+      <div className="hidden md:block">
+        <div className="content-scroll pt-20 flex h-[calc(100vh-5rem)]">
+          {/* Time View - Left Side */}
+          <div className="w-1/2 border-r border-black overflow-y-auto">
+            <div className="space-y-0 pb-24">
+              {isLoading ? (
+                <div className="text-center py-8">
+                  <p className="text-lg">Loading spaces...</p>
+                </div>
+              ) : error ? (
+                <div className="text-center py-8">
+                  <p className="text-lg text-red-500">Error loading spaces</p>
+                </div>
+              ) : filteredSpaces.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-lg">No spaces found matching your criteria.</p>
+                </div>
+              ) : (
+                filteredSpaces.map((space: Space) => (
+                  <SpaceCard key={space.id} space={space} />
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* Map View - Right Side */}
+          <div className="w-1/2">
+            <div 
+              ref={setMapRef}
+              className="w-full h-full z-10"
+              style={{ minHeight: '400px' }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <BottomNavigation />
+    </div>
+  );
+}
