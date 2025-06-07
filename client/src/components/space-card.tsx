@@ -70,19 +70,23 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             <p className="text-gray-800 dark:text-gray-200 text-sm mb-2 line-clamp-2">{space.description}</p>
             
             <div className="flex flex-wrap gap-1">
-              {space.features && Object.entries(space.features).slice(0, 2).map(([key, value]) => (
-                <span key={key} className="px-2 py-1 text-xs bg-gray-100 rounded">
+              {space.features && Object.entries(space.features)
+                .filter(([key]) => key !== 'size')
+                .slice(0, 2)
+                .map(([key, value]) => (
+                <span key={key} className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
                   {key.replace(/([A-Z])/g, ' $1').trim()}
                 </span>
               ))}
               {space.permissions && Object.entries(space.permissions).slice(0, 1).map(([key, value]) => (
-                <span key={key} className="px-2 py-1 text-xs bg-blue-100 rounded">
+                <span key={key} className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
                   {key.replace(/([A-Z])/g, ' $1').trim()}
                 </span>
               ))}
-              {space.features && space.permissions && Object.keys(space.features).length + Object.keys(space.permissions).length > 3 && (
-                <span className="px-2 py-1 text-xs bg-gray-100 rounded">
-                  +{Object.keys(space.features).length + Object.keys(space.permissions).length - 3} more
+              {space.features && space.permissions && 
+                (Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length > 3) && (
+                <span className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
+                  +{Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length - 3} more
                 </span>
               )}
             </div>
