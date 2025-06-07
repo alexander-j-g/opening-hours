@@ -2,8 +2,6 @@ import { Link } from "wouter";
 import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 export default function Landing() {
-  const marqueeText =
-    "Turn Empty Spaces Into Opportunities • Rent by the hour, not the year • Transform your unused property into income • Making space work for everyone • ";
 
   return (
     <div className="min-h-screen relative">
@@ -16,12 +14,7 @@ export default function Landing() {
         />
       </div>
 
-      {/* Marquee Animation */}
-      <div className="relative z-10 bg-black dark:bg-white text-white dark:text-black overflow-hidden whitespace-nowrap">
-        <div className="animate-marquee py-2" style={{ fontSize: "18px" }}>
-          {marqueeText}
-        </div>
-      </div>
+
 
       <div className="relative z-10 page-container">
         <div className="content-scroll">
