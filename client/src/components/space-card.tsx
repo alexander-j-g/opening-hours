@@ -22,7 +22,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
 
         <div className="flex gap-4">
           <div 
-            className="w-32 h-64 md:h-80 flex-shrink-0 flex items-center justify-center overflow-hidden border border-black" 
+            className="w-32 h-32 md:h-40 flex-shrink-0 flex items-center justify-center overflow-hidden border border-black" 
             style={{ backgroundColor }}
           >
             <img 
