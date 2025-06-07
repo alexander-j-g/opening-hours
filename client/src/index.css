@@ -247,6 +247,25 @@
     box-sizing: border-box;
   }
 
+  /* Responsive adjustments for smaller screens */
+  @media (max-width: 768px) {
+    .page-container {
+      margin: 4px;
+      padding: 4px;
+      max-width: calc(100vw - 8px);
+      max-height: calc(100vh - 8px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page-container {
+      margin: 2px;
+      padding: 2px;
+      max-width: calc(100vw - 4px);
+      max-height: calc(100vh - 4px);
+    }
+  }
+
   .content-scroll {
     @apply flex-1 overflow-y-auto pb-20;
   }
