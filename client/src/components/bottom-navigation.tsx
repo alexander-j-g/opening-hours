@@ -57,7 +57,7 @@ export default function BottomNavigation() {
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <span 
-          className="text-2xl text-black select-none"
+          className="text-black select-none text-[28px]"
           style={{ fontFamily: 'cursive' }}
         >
           Menu
