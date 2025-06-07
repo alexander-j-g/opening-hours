@@ -2,7 +2,6 @@ import { Link } from "wouter";
 import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 export default function Landing() {
-
   return (
     <div className="min-h-screen relative">
       {/* Background GIF */}
@@ -37,7 +36,9 @@ export default function Landing() {
 
               {/* Explore button */}
               <Link href="/time">
-                <button className="citybee-button px-8 py-4 text-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">Explore Spaces</button>
+                <button className="citybee-button px-8 py-4 text-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                  Explore Spaces
+                </button>
               </Link>
             </div>
           </div>
