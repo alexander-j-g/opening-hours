@@ -23,9 +23,8 @@ export default function Landing() {
         </div>
       </div>
 
-      <div className="relative z-10 page-container">
-        <div className="content-scroll">
-          <div className="flex-1 flex flex-col min-h-full">
+      <div className="relative z-10 min-h-screen flex flex-col p-4">
+        <div className="flex-1 flex flex-col min-h-full">
             {/* Top half with logo */}
             <div className="flex-1 flex items-center justify-center">
               <img
@@ -53,7 +52,6 @@ export default function Landing() {
               </Link>
             </div>
           </div>
-        </div>
       </div>
 
       {/* Small descriptive text fixed at bottom */}
