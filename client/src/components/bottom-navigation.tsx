@@ -20,7 +20,7 @@ export default function BottomNavigation() {
     } else {
       return (
         <Link href="/profile">
-          <button className="citybee-button px-4 py-2 bg-[#080000] text-[#ffffff] pt-[0px] pb-[0px] text-xl jost-medium">Sign Up</button>
+          <button className="citybee-button px-2 py-1 bg-[#080000] text-[#ffffff] text-2xl jost-medium">Sign Up</button>
         </Link>
       );
     }
@@ -41,13 +41,13 @@ export default function BottomNavigation() {
         <div className="flex justify-around py-3 border-b-2 border-black">
           {getProfileButton()}
           <Link href="/bookings">
-            <button className="citybee-button px-4 py-2 text-lg jost-medium">Bookings</button>
+            <button className="citybee-button px-2 py-1 text-xl jost-medium">Bookings</button>
           </Link>
           <Link href="/add-space">
-            <button className="citybee-button px-4 py-2 text-lg jost-medium">Add Space</button>
+            <button className="citybee-button px-2 py-1 text-xl jost-medium">Add Space</button>
           </Link>
           <Link href="/about">
-            <button className="citybee-button px-4 py-2 text-lg jost-medium">About</button>
+            <button className="citybee-button px-2 py-1 text-xl jost-medium">About</button>
           </Link>
         </div>
       </div>

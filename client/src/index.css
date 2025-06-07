@@ -271,7 +271,7 @@
 
 /* Jost Medium font for UI elements */
 .jost-medium {
-  font-family: 'Jost', sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.025em;
+  font-family: 'Jost', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.02em !important;
 }
