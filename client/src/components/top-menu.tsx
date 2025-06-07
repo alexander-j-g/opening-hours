@@ -25,7 +25,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-1 py-1 flex-1 text-xl bg-white text-black font-bold border-b border-black jost-medium pt-[0px] pb-[0px]"
+                  className="px-1 py-1 flex-1 text-xl bg-white text-black font-bold border-b border-black jost-medium ml-[0px] mr-[0px] mt-[-4px] mb-[-4px] pt-[-4px] pb-[-4px]"
                 >
                   Time
                 </button>
