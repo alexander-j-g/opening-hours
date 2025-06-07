@@ -9,6 +9,7 @@ import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
 import type { FilterState, TimeSelection } from "@/types/index";
 import type { Space } from "@shared/schema";
+import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 declare global {
   interface Window {
@@ -197,8 +198,17 @@ export default function CombinedView() {
   }, [isMobile, mapRef, filteredSpaces, map, spaces, currentView]);
 
   return (
-    <div className="page-container">
-      <TopMenu 
+    <div className="min-h-screen relative">
+      {/* Background GIF */}
+      <div className="fixed inset-0 w-full h-full z-0">
+        <img
+          src={backgroundGif}
+          alt=""
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="relative z-10 page-container bg-transparent">
+        <TopMenu 
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
         currentView={currentView}
@@ -311,8 +321,9 @@ export default function CombinedView() {
         </div>
       )}
 
-      <BeeLogoButton />
-      <BottomNavigation />
+        <BeeLogoButton />
+        <BottomNavigation />
+      </div>
     </div>
   );
 }
