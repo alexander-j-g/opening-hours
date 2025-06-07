@@ -20,7 +20,7 @@ export default function BottomNavigation() {
     } else {
       return (
         <Link href="/profile">
-          <button className="citybee-button px-2 py-1 bg-[#080000] text-[#ffffff] text-2xl jost-medium">Sign Up</button>
+          <button className="citybee-button px-2 py-1 bg-[#080000] text-[#ffffff] jost-medium text-[32px] pt-[0px] pb-[0px]">Sign Up</button>
         </Link>
       );
     }
