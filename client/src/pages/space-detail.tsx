@@ -43,7 +43,7 @@ export default function SpaceDetail() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 citybee-element p-4 flex justify-between items-center bg-white z-50 mx-4">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href="/time">
           <button className="citybee-button px-4 py-2">← Back</button>
         </Link>
@@ -51,16 +51,16 @@ export default function SpaceDetail() {
         <div></div>
       </div>
       {/* Space Content */}
-      <div className="content-scroll px-4 pt-20">
-        <div className="space-y-6 pb-20">
-          <div className="citybee-element p-4">
+      <div className="content-scroll pt-20">
+        <div className="space-y-0 pb-20">
+          <div className="border-b border-black p-4 bg-white">
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
             <p className="text-lg">{space.address}</p>
           </div>
 
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <div 
-              className="h-48 flex items-center justify-center citybee-element overflow-hidden"
+              className="h-48 flex items-center justify-center overflow-hidden border border-black"
               style={{ backgroundColor }}
             >
               <img 
@@ -96,47 +96,44 @@ export default function SpaceDetail() {
             </div>
           </div>
 
-          {/* Fixed BOOK button above bottom menu */}
-          <div className="fixed bottom-16 left-4 right-4 z-40">
-            <Link href={`/book/${space.id}`}>
-              <button className="citybee-button w-full py-4 text-2xl font-bold bg-white">
-                BOOK
-              </button>
-            </Link>
-          </div>
-
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <h3 className="font-bold text-lg mb-2">Available Time</h3>
             <p>{space.availability?.hours || "Available by arrangement"}</p>
             <div className="mt-2">
               {space.availability?.dates?.map((date: string) => (
-                <span key={date} className="citybee-element px-2 py-1 text-xs mr-2 mb-2 inline-block">
+                <span key={date} className="border border-black px-2 py-1 text-xs mr-2 mb-2 inline-block bg-white">
                   {date}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="citybee-element p-4">
+          {/* Fixed BOOK button above bottom menu */}
+          <div className="fixed bottom-16 left-0 right-0 z-40 border-t border-black bg-white">
+            <Link href={`/book/${space.id}`}>
+              <button className="citybee-button w-full py-4 text-2xl font-bold bg-white border-0">
+                BOOK
+              </button>
+            </Link>
+          </div>
+
+          <div className="border-b border-black p-4 bg-white">
             <h3 className="font-bold text-lg mb-2">Description and Regulations</h3>
             <p className="mb-4">{space.description}</p>
 
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
-                {space.categories && Object.entries(space.categories).map(([key, value]) => (
-                  <div key={key} className="citybee-element px-3 py-2 text-sm">
+                {space.features && Object.entries(space.features).map(([key, value]) => (
+                  <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
                     <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
                     <br />
-                    <span>{value}</span>
+                    <span>{String(value)}</span>
                   </div>
                 ))}
-                {!space.categories && (
-                  <p className="text-sm text-gray-500 col-span-2">No categories specified</p>
-                )}
               </div>
             </div>
 
-            <div className="mt-4 space-y-1 text-sm citybee-element p-3">
+            <div className="mt-4 space-y-1 text-sm border border-black p-3 bg-white">
               <h4 className="font-bold mb-2">General Regulations:</h4>
               <p>• No smoking allowed</p>
               <p>• Clean up after use</p>
@@ -145,7 +142,7 @@ export default function SpaceDetail() {
             </div>
           </div>
 
-          <div className="citybee-element p-4">
+          <div className="border-b border-black p-4 bg-white">
             <h4 className="font-bold mb-4">Features & Amenities</h4>
             <div className="grid grid-cols-2 gap-4">
               <div>
