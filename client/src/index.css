@@ -101,44 +101,44 @@
 
   /* Citybee design system classes */
   .citybee-element {
-    @apply border border-black bg-white text-black;
+    @apply border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white;
     border-radius: 0 !important;
   }
 
   .citybee-button {
-    @apply border border-black bg-white text-black transition-colors duration-200;
+    @apply border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white transition-colors duration-200;
     border-radius: 0 !important;
   }
 
   .citybee-button:hover {
-    @apply bg-gray-100;
+    @apply bg-gray-100 dark:bg-gray-800;
     text-decoration: underline;
   }
 
   .citybee-button:focus {
-    @apply outline-none ring-2 ring-black;
+    @apply outline-none ring-2 ring-black dark:ring-white;
   }
 
   .citybee-input {
-    @apply border border-black bg-white text-black;
+    @apply border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white;
     border-radius: 0 !important;
   }
 
   .citybee-input:focus {
-    @apply outline-none ring-2 ring-black;
+    @apply outline-none ring-2 ring-black dark:ring-white;
   }
 
   .filter-toggle {
-    @apply border border-black bg-white text-black transition-colors duration-200;
+    @apply border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white transition-colors duration-200;
     border-radius: 0 !important;
   }
 
   .filter-toggle.active {
-    @apply bg-black text-white;
+    @apply bg-black dark:bg-white text-white dark:text-black;
   }
 
   .space-card {
-    @apply border border-black bg-white;
+    @apply border border-black dark:border-white bg-white dark:bg-black;
     border-radius: 0 !important;
   }
 
@@ -147,12 +147,24 @@
     background-color: white !important;
   }
 
+  .dark .bg-white {
+    background-color: black !important;
+  }
+
   .text-black {
     color: black !important;
   }
 
+  .dark .text-black {
+    color: white !important;
+  }
+
   .border-black {
     border-color: black !important;
+  }
+
+  .dark .border-black {
+    border-color: white !important;
   }
 
   /* Leaflet map styling */
@@ -237,11 +249,15 @@
 
 @layer components {
   .page-container {
-    @apply min-h-screen flex flex-col bg-white;
+    @apply min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white;
     margin: 16px;
     border: 1px solid black;
     position: relative;
     padding: 16px;
+  }
+
+  .dark .page-container {
+    border-color: white;
   }
 
   .content-scroll {
