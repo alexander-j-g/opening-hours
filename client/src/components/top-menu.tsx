@@ -25,12 +25,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-1 py-1 flex-1 bg-white text-black font-bold border-b border-black jost-medium ml-[0px] mr-[0px] mt-[-4px] mb-[-4px] pt-[0px] pb-[0px] text-[24px]"
+                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
                 >
                   Time
                 </button>
                 <button 
-                  className="px-1 py-1 flex-1 text-xl bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium pt-[0px] pb-[0px]"
+                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
                   onClick={onToggleView}
                 >
                   Space
@@ -39,12 +39,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-1 py-1 flex-1 bg-white text-black font-bold border-b border-black jost-medium text-[24px] pt-[0px] pb-[0px] mt-[-4px] mb-[-4px]"
+                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
                 >
                   Space
                 </button>
                 <button 
-                  className="px-1 py-1 flex-1 text-xl bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium pt-[0px] pb-[0px]"
+                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
                   onClick={onToggleView}
                 >
                   Time
@@ -66,11 +66,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
         
         <button 
           onClick={onToggleFilters} 
-          className="citybee-button px-2 py-1 flex-shrink-0 h-full jost-medium pt-[0px] pb-[0px] text-[24px] font-medium"
+          className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] ml-[0px] mr-[0px] pl-[6px] pr-[6px] jost-font"
         >
           Filter
         </button>
       </div>
+      
       <FilterPanel 
         isVisible={showFilters}
         filters={filters}

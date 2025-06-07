@@ -14,13 +14,13 @@ export default function BottomNavigation() {
       const displayName = (user as any).firstName || (user as any).email?.split('@')[0] || 'Profile';
       return (
         <Link href="/profile">
-          <button className="citybee-button px-4 py-2 text-sm min-h-[40px] flex items-center justify-center">{displayName}</button>
+          <button className="citybee-button px-4 py-2 text-sm">{displayName}</button>
         </Link>
       );
     } else {
       return (
         <Link href="/profile">
-          <button className="citybee-button px-2 py-2 bg-[#080000] text-[#ffffff] jost-medium text-[32px] min-h-[40px] flex items-center justify-center">Sign Up</button>
+          <button className="citybee-button px-4 py-2 bg-[#080000] text-[#ffffff] pt-[0px] pb-[0px] text-[20px]">Sign Up</button>
         </Link>
       );
     }
@@ -41,23 +41,24 @@ export default function BottomNavigation() {
         <div className="flex justify-around py-3 border-b-2 border-black">
           {getProfileButton()}
           <Link href="/bookings">
-            <button className="citybee-button px-2 py-2 jost-medium text-[32px] min-h-[40px] flex items-center justify-center">Bookings</button>
+            <button className="citybee-button px-4 py-2 text-sm">Bookings</button>
           </Link>
           <Link href="/add-space">
-            <button className="citybee-button px-2 py-2 jost-medium text-[32px] font-normal min-h-[40px] flex items-center justify-center text-center">Add Space</button>
+            <button className="citybee-button px-4 py-2 text-sm">Add Space</button>
           </Link>
           <Link href="/about">
-            <button className="citybee-button px-2 py-2 jost-medium text-[32px] font-normal min-h-[40px] flex items-center justify-center">About</button>
+            <button className="citybee-button px-4 py-2 text-sm">About</button>
           </Link>
         </div>
       </div>
+      
       {/* Menu trigger */}
       <div 
-        className="flex justify-center py-4 cursor-pointer pt-[2px] pb-[2px]"
+        className="flex justify-center py-4 cursor-pointer"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <span 
-          className="text-black select-none text-[28px]"
+          className="text-2xl text-black select-none"
           style={{ fontFamily: 'cursive' }}
         >
           Menu
