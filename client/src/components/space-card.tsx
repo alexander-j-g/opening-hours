@@ -8,21 +8,21 @@ interface SpaceCardProps {
 export default function SpaceCard({ space }: SpaceCardProps) {
   // Generate a unique color for each space as fallback
   const backgroundColor = `hsl(${space.id * 137.5 % 360}, 70%, 85%)`;
-  
+
   // Try multiple image formats - will fallback through these options
   const imageFormats = ['png', 'jpg', 'jpeg'];
   const baseUrl = window.location.protocol + '//' + window.location.host;
   // Always try local files first - ignore database image URLs
   const spaceImageUrl = `${baseUrl}/images/spaces/space-${space.id}.${imageFormats[0]}`;
-  
+
   return (
     <Link href={`/space/${space.id}`}>
       <div className="border-b border-black dark:border-white p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
         <h3 className="font-bold text-lg mb-3 text-black dark:text-white">{space.name}</h3>
-        
+
         <div className="flex gap-4">
           <div 
-            className="w-32 h-24 flex-shrink-0 flex items-center justify-center overflow-hidden border border-black" 
+            className="w-32 h-64 md:h-80 flex-shrink-0 flex items-center justify-center overflow-hidden border border-black" 
             style={{ backgroundColor }}
           >
             <img 
@@ -38,7 +38,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
                 const currentSrc = e.currentTarget.src;
                 const currentFormat = currentSrc.split('.').pop();
                 const currentFormatIndex = imageFormats.indexOf(currentFormat || '');
-                
+
                 if (currentFormatIndex < imageFormats.length - 1) {
                   // Try next format
                   const nextFormat = imageFormats[currentFormatIndex + 1];
@@ -56,7 +56,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               }}
             />
           </div>
-          
+
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between mb-2">
               <p className="text-gray-600 dark:text-gray-300 text-sm">{space.address}</p>
@@ -66,9 +66,9 @@ export default function SpaceCard({ space }: SpaceCardProps) {
                 </span>
               )}
             </div>
-            
+
             <p className="text-gray-800 dark:text-gray-200 text-sm mb-2 line-clamp-2">{space.description}</p>
-            
+
             <div className="flex flex-wrap gap-1">
               {space.features && Object.entries(space.features)
                 .filter(([key]) => key !== 'size')
