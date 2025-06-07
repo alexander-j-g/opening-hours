@@ -53,7 +53,7 @@ export default function BottomNavigation() {
       </div>
       {/* Menu trigger */}
       <div 
-        className="flex justify-center py-4 cursor-pointer"
+        className="flex justify-center py-4 cursor-pointer pt-[2px] pb-[2px]"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <span 
