@@ -31,7 +31,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
                   Time
                 </button>
                 <button 
-                  className="px-2 flex-1 text-base bg-black dark:bg-white text-white dark:text-black cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors jost-font"
+                  className="px-2 flex-1 text-base dark:bg-white text-white dark:text-black cursor-pointer hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors jost-font bg-[#ffffff]"
                   onClick={onToggleView}
                 >
                   Space
@@ -76,7 +76,6 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           <ThemeToggle />
         </div>
       </div>
-      
       <FilterPanel 
         isVisible={showFilters}
         filters={filters}
