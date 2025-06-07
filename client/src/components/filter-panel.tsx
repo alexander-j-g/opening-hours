@@ -19,12 +19,12 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
         {/* Features Section */}
         <div>
           <h3 className="font-semibold text-lg mb-1">Features</h3>
-          
+
           {/* Physical Infrastructure */}
           <div className="mb-1">
             <h4 className="font-medium text-md mb-1 text-gray-700">Physical Infrastructure</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-              
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+
               <div>
                 <Label className="text-xs font-medium mb-0.5 block">Power Supply</Label>
                 <Select 
@@ -158,8 +158,8 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
           {/* Space Configuration */}
           <div className="mb-1">
             <h4 className="font-medium text-md mb-1 text-gray-700">Space Configuration</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-              
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+
               <div>
                 <Label className="text-xs font-medium mb-0.5 block">Layout</Label>
                 <Select 
@@ -219,8 +219,8 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
           {/* Practical Considerations */}
           <div className="mb-1">
             <h4 className="font-medium text-md mb-1 text-gray-700">Practical Considerations</h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-              
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+
               <div>
                 <Label className="text-xs font-medium mb-0.5 block">Parking Availability</Label>
                 <Select 
@@ -300,7 +300,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
         <div>
           <h3 className="font-semibold text-lg mb-1">Permissions</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            
+
             <div>
               <Label className="text-xs font-medium mb-0.5 block">Noise Level Allowed</Label>
               <Select 
