@@ -100,7 +100,7 @@ export default function CombinedView() {
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
-    if (mapRef && !map && typeof window !== 'undefined' && spaces && (currentView === "map" || !isMobile)) {
+    if (mapRef && !map && typeof window !== 'undefined' && spaces && ((isMobile && currentView === "map") || (!isMobile))) {
       // Check if Leaflet is already loaded
       if (window.L) {
         initializeMap();
@@ -128,11 +128,21 @@ export default function CombinedView() {
           attribution: '© OpenStreetMap contributors'
         }).addTo(leafletMap);
 
+        // Create custom icon
+        const customIcon = window.L.icon({
+          iconUrl: '/location-img03.png',
+          iconSize: [32, 32],
+          iconAnchor: [16, 32],
+          popupAnchor: [0, -32]
+        });
+
         // Add markers for spaces
         if (filteredSpaces && filteredSpaces.length > 0) {
           filteredSpaces.forEach((space: Space) => {
             if (space.lat && space.lng) {
-              const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)])
+              const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
+                icon: customIcon
+              })
                 .addTo(leafletMap)
                 .bindPopup(`
                   <div class="p-2">
