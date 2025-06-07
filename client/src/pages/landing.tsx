@@ -37,9 +37,7 @@ export default function Landing() {
 
               {/* Explore button */}
               <Link href="/time">
-                <button className="citybee-button px-8 py-4 text-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
-                  Explore Space
-                </button>
+                <button className="citybee-button px-8 py-4 text-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">Explore Spaces</button>
               </Link>
             </div>
           </div>
