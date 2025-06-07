@@ -8,7 +8,6 @@ import SpaceCard from "../components/space-card";
 import { spacesApi } from "../lib/api";
 import type { FilterState } from "../types";
 import type { Space } from "@shared/schema";
-import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 export default function TimeView() {
   const [, setLocation] = useLocation();
@@ -103,17 +102,8 @@ export default function TimeView() {
   }
 
   return (
-    <div className="min-h-screen relative">
-      {/* Background GIF */}
-      <div className="fixed inset-0 w-full h-full z-0">
-        <img
-          src={backgroundGif}
-          alt=""
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div className="relative z-10 page-container bg-transparent">
-        <TopMenu 
+    <div className="page-container">
+      <TopMenu 
         currentView="time"
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
@@ -163,9 +153,8 @@ export default function TimeView() {
           </div>
         </div>
       </div>
-        <BottomNavigation />
-        <BeeLogoButton />
-      </div>
+      <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }

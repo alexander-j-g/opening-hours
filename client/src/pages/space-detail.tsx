@@ -4,7 +4,6 @@ import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import { spacesApi } from "../lib/api";
-import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
 
 export default function SpaceDetail() {
   const { id } = useParams();
@@ -47,16 +46,7 @@ export default function SpaceDetail() {
   const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
   return (
-    <div className="min-h-screen relative">
-      {/* Background GIF */}
-      <div className="fixed inset-0 w-full h-full z-0">
-        <img
-          src={backgroundGif}
-          alt=""
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div className="relative z-10 page-container bg-transparent">
+    <div className="page-container">
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href="/time">
