@@ -12,7 +12,7 @@ export default function Landing() {
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="relative z-10 page-container bg-transparent">
+      <div className="relative z-10 page-container bg-[#ffffff]">
         <div className="content-scroll">
           <div className="flex-1 flex flex-col min-h-full">
             {/* Top half with logo */}
