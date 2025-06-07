@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { spacesApi } from "../lib/api";
+import BeeLogoButton from "../components/bee-logo-button";
 import SpaceCard from "../components/space-card";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
@@ -106,10 +107,10 @@ export default function CombinedView() {
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
     console.log('Map effect triggered:', { mapRef: !!mapRef, map: !!map, spaces: !!spaces, isMobile, currentView });
-    
+
     if (mapRef && !map && typeof window !== 'undefined' && spaces && ((isMobile && currentView === "map") || (!isMobile))) {
       console.log('Initializing map...');
-      
+
       // Check if Leaflet is already loaded
       if (window.L) {
         initializeMap();
@@ -133,7 +134,7 @@ export default function CombinedView() {
       try {
         console.log('Creating Leaflet map...');
         const leafletMap = window.L.map(mapRef).setView([48.2082, 16.3738], 12);
-        
+
         window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '© OpenStreetMap contributors'
         }).addTo(leafletMap);
@@ -259,7 +260,7 @@ export default function CombinedView() {
           </div>
         </div>
       </div>
-
+      <BeeLogoButton />
       <BottomNavigation />
     </div>
   );

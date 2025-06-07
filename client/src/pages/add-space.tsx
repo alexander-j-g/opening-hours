@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { insertSpaceSchema } from "@shared/schema";
@@ -19,6 +19,8 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "date-fns";
+import BottomNavigation from "../components/bottom-navigation";
+import BeeLogoButton from "../components/bee-logo-button";
 
 // Extend the space schema for the form
 const addSpaceSchema = insertSpaceSchema.extend({
@@ -57,7 +59,7 @@ type AddSpaceFormData = z.infer<typeof addSpaceSchema>;
 // OpenStreetMap Nominatim API for address suggestions
 const getAddressSuggestions = async (query: string) => {
   if (!query || query.length < 3) return [];
-  
+
   try {
     const response = await fetch(
       `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&countrycodes=at&addressdetails=1`,
@@ -67,9 +69,9 @@ const getAddressSuggestions = async (query: string) => {
         }
       }
     );
-    
+
     if (!response.ok) return [];
-    
+
     const data = await response.json();
     return data.map((item: any) => ({
       display_name: item.display_name,
@@ -87,7 +89,7 @@ export default function AddSpace() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  
+
   const [addressQuery, setAddressQuery] = useState("");
   const [addressSuggestions, setAddressSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -154,7 +156,7 @@ export default function AddSpace() {
   const handleAddressChange = async (value: string) => {
     setAddressQuery(value);
     form.setValue("address", value);
-    
+
     if (value.length >= 3) {
       const suggestions = await getAddressSuggestions(value);
       setAddressSuggestions(suggestions);
@@ -329,7 +331,7 @@ export default function AddSpace() {
                   <Settings className="w-5 h-5 mr-2" />
                   Space Features
                 </Label>
-                
+
                 <div className="space-y-6">
                   {/* Physical Infrastructure */}
                   <div>
@@ -686,7 +688,7 @@ export default function AddSpace() {
                   <Settings className="w-5 h-5 mr-2" />
                   Space Permissions
                 </Label>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <FormField
                     control={form.control}
@@ -783,7 +785,7 @@ export default function AddSpace() {
                   <Calendar className="w-5 h-5 mr-2" />
                   Availability
                 </Label>
-                
+
                 <div className="space-y-4">
                   {/* Hours input */}
                   <FormField
@@ -821,6 +823,8 @@ export default function AddSpace() {
           </Form>
         </div>
       </div>
+      <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }

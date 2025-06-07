@@ -1,4 +1,6 @@
 import { Link } from "wouter";
+import BottomNavigation from "../components/bottom-navigation";
+import BeeLogoButton from "../components/bee-logo-button";
 
 export default function Success() {
   return (
@@ -12,6 +14,9 @@ export default function Success() {
           </button>
         </Link>
       </div>
+
+      <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }

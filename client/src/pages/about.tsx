@@ -25,7 +25,7 @@ export default function About() {
             <h2 className="text-3xl font-bold mb-8 text-center">
               Why Choose Short-Term Space Rental?
             </h2>
-            
+
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               {/* For Space Owners */}
               <div className="p-6 rounded-lg bg-[#ffffff]">
@@ -89,7 +89,26 @@ export default function About() {
           </div>
         </div>
       </div>
+
       <BottomNavigation />
+      <BeeLogoButton />
     </div>
+  );
+}
+
+function BeeLogoButton() {
+  return (
+    <a href="/" style={{
+      position: 'fixed',
+      bottom: '10px',
+      left: '10px',
+      zIndex: 1000,
+    }}>
+      <img src="/bee-logo.png" alt="Homepage" style={{
+        width: '50px',
+        height: 'auto',
+        cursor: 'pointer',
+      }} />
+    </a>
   );
 }

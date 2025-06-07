@@ -2,6 +2,7 @@ import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
+import BeeLogoButton from "../components/bee-logo-button";
 import { spacesApi } from "../lib/api";
 
 export default function SpaceDetail() {
@@ -178,6 +179,7 @@ export default function SpaceDetail() {
         </div>
       </div>
       <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }

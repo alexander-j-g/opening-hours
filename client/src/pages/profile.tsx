@@ -4,6 +4,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { LogOut, User, Mail } from "lucide-react";
+import BottomNavigation from "../components/bottom-navigation";
+import BeeLogoButton from "../components/bee-logo-button";
 
 export default function Profile() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -84,10 +86,10 @@ export default function Profile() {
             </CardHeader>
             <CardContent className="space-y-6">
               <Separator />
-              
+
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Account Information</h3>
-                
+
                 <div className="flex items-center space-x-3">
                   <User className="w-5 h-5 text-gray-500" />
                   <div>
@@ -121,12 +123,12 @@ export default function Profile() {
 
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Quick Actions</h3>
-                
+
                 <div className="grid grid-cols-1 gap-3">
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/">View Available Spaces</a>
                   </Button>
-                  
+
                   <Button variant="outline" className="justify-start" asChild>
                     <a href="/booking">Make a Booking</a>
                   </Button>
@@ -151,6 +153,9 @@ export default function Profile() {
           </Card>
         </div>
       </div>
+
+      <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }

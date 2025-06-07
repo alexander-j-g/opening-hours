@@ -1,4 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
+import BottomNavigation from "../components/bottom-navigation";
+import BeeLogoButton from "../components/bee-logo-button";
+import { spacesApi } from "../lib/api";
+import type { Booking } from "@shared/schema";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -202,6 +206,9 @@ export default function Bookings() {
           )}
         </div>
       </div>
+
+      <BottomNavigation />
+      <BeeLogoButton />
     </div>
   );
 }
