@@ -197,23 +197,22 @@ export default function MapView() {
       const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
       const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
-      const safeName = space.name.replace(/'/g, "&apos;").replace(/"/g, "&quot;");
-      const safeAddress = space.address.replace(/'/g, "&apos;").replace(/"/g, "&quot;");
-      const nameInitials = space.name.substring(0, 3).toUpperCase().replace(/'/g, "&apos;").replace(/"/g, "&quot;");
+      const safeName = space.name.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+      const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+      const nameInitials = space.name.substring(0, 3).toUpperCase();
 
-      const popupContent = `
-        <div style="font-family: 'Times New Roman', serif; background: white; padding: 2px; width: 200px;">
-          <div style="width: 100%; height: 80px; background-color: ${backgroundColor}; margin-bottom: 2px; overflow: hidden;">
-            <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
-                 onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\"color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%;\\">${nameInitials}</span>';" />
-          </div>
-          <h4 style="font-weight: bold; margin: 0 0 1px 0; font-size: 14px; padding: 0 2px;">${safeName}</h4>
-          <p style="font-size: 11px; margin: 0 0 2px 0; color: #666; padding: 0 2px;">${safeAddress}</p>
-          <button onclick="window.location.href='/space/${space.id}'" style="background: white; color: black; padding: 2px 4px; font-size: 12px; cursor: pointer; width: 100%; border: none;">
-            View Details
-          </button>
-        </div>
-      `;
+      const popupContent = 
+        '<div style="font-family: \'Times New Roman\', serif; background: white; padding: 2px; width: 200px;">' +
+          '<div style="width: 100%; height: 80px; background-color: ' + backgroundColor + '; margin-bottom: 2px; overflow: hidden;">' +
+            '<img src="' + spaceImageUrl + '" alt="' + safeName + '" style="width: 100%; height: 100%; object-fit: cover;" ' +
+                 'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%;\\\'>' + nameInitials + '</span>\';" />' +
+          '</div>' +
+          '<h4 style="font-weight: bold; margin: 0 0 1px 0; font-size: 14px; padding: 0 2px;">' + safeName + '</h4>' +
+          '<p style="font-size: 11px; margin: 0 0 2px 0; color: #666; padding: 0 2px;">' + safeAddress + '</p>' +
+          '<button onclick="window.location.href=\'/space/' + space.id + '\'" style="background: white; color: black; padding: 2px 4px; font-size: 12px; cursor: pointer; width: 100%; border: none;">' +
+            'View Details' +
+          '</button>' +
+        '</div>';
 
       marker.bindPopup(popupContent);
     });
