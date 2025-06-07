@@ -163,14 +163,14 @@ export default function CombinedView() {
               const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
               const popupContent = `
-                <div style="font-family: 'Times New Roman', serif; border: 2px solid black; background: white; padding: 8px; width: 200px;">
-                  <div style="width: 100%; height: 80px; background-color: ${backgroundColor}; border: 1px solid black; margin-bottom: 8px; overflow: hidden;">
+                <div style="font-family: 'Times New Roman', serif; background: white; padding: 2px; width: 200px;">
+                  <div style="width: 100%; height: 80px; background-color: ${backgroundColor}; margin-bottom: 2px; overflow: hidden;">
                     <img src="${spaceImageUrl}" alt="${space.name}" style="width: 100%; height: 100%; object-fit: cover;" 
                          onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\"color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%;\\">${space.name.substring(0, 3).toUpperCase()}</span>';" />
                   </div>
-                  <h4 style="font-weight: bold; margin: 0 0 4px 0; font-size: 14px;">${space.name}</h4>
-                  <p style="font-size: 11px; margin: 0 0 8px 0; color: #666;">${space.address}</p>
-                  <button onclick="window.location.href='/space/${space.id}'" style="border: 2px solid black; background: white; color: black; padding: 4px 8px; font-size: 12px; cursor: pointer; width: 100%;">
+                  <h4 style="font-weight: bold; margin: 0 0 1px 0; font-size: 14px; padding: 0 2px;">${space.name}</h4>
+                  <p style="font-size: 11px; margin: 0 0 2px 0; color: #666; padding: 0 2px;">${space.address}</p>
+                  <button onclick="window.location.href='/space/${space.id}'" style="background: white; color: black; padding: 2px 4px; font-size: 12px; cursor: pointer; width: 100%; border: none;">
                     View Details
                   </button>
                 </div>
