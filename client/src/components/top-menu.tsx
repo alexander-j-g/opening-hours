@@ -25,12 +25,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             {currentView === "time" ? (
               <>
                 <button 
-                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
+                  className="px-2 flex-1 text-lg bg-white text-black font-bold border-b border-black jost-medium"
                 >
                   Time
                 </button>
                 <button 
-                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
+                  className="px-2 flex-1 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium"
                   onClick={onToggleView}
                 >
                   Space
@@ -39,12 +39,12 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-2 flex-1 text-base bg-white text-black font-bold border-b border-black jost-font"
+                  className="px-2 flex-1 text-lg bg-white text-black font-bold border-b border-black jost-medium"
                 >
                   Space
                 </button>
                 <button 
-                  className="px-2 flex-1 text-base bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-font"
+                  className="px-2 flex-1 text-lg bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium"
                   onClick={onToggleView}
                 >
                   Time
@@ -66,7 +66,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
         
         <button 
           onClick={onToggleFilters} 
-          className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] ml-[0px] mr-[0px] pl-[6px] pr-[6px] jost-font"
+          className="citybee-button px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] ml-[0px] mr-[0px] pl-[6px] pr-[6px] jost-medium text-lg"
         >
           Filter
         </button>
