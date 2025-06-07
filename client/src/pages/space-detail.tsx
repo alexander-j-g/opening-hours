@@ -109,7 +109,7 @@ export default function SpaceDetail() {
 
               <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-bold text-lg mb-4">Features</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
                   {space.features && Object.entries(space.features).map(([key, value]) => (
                     <div key={key} className="px-3 py-2 text-sm bg-white">
                       <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
@@ -124,7 +124,7 @@ export default function SpaceDetail() {
 
               <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-bold text-lg mb-4">Permissions</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
                   {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
                     <div key={key} className="px-3 py-2 text-sm bg-white">
                       <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
