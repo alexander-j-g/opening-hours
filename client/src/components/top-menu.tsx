@@ -39,7 +39,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             ) : (
               <>
                 <button 
-                  className="px-1 py-1 flex-1 bg-white text-black font-bold border-b border-black jost-medium mt-[-4px] mb-[-4px] pt-[0px] pb-[0px] text-[24px]"
+                  className="px-1 py-1 flex-1 bg-white text-black font-bold border-b border-black jost-medium mt-[-4px] mb-[-4px] text-[24px] pt-[-4px] pb-[-4px]"
                 >
                   Space
                 </button>
