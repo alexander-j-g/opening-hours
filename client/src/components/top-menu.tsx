@@ -30,7 +30,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
                   Time
                 </button>
                 <button 
-                  className="px-1 py-1 flex-1 text-xl bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium"
+                  className="px-1 py-1 flex-1 text-xl bg-black text-white cursor-pointer hover:bg-gray-800 transition-colors jost-medium pt-[0px] pb-[0px]"
                   onClick={onToggleView}
                 >
                   Space
