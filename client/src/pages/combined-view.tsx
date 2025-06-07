@@ -7,7 +7,7 @@ import BeeLogoButton from "../components/bee-logo-button";
 import SpaceCard from "../components/space-card";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
-import type { FilterState } from "@/types/index";
+import type { FilterState, TimeSelection } from "@/types/index";
 import type { Space } from "@shared/schema";
 
 declare global {
@@ -26,6 +26,11 @@ export default function CombinedView() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mapRef, setMapRef] = useState<HTMLDivElement | null>(null);
   const [map, setMap] = useState<any>(null);
+  const [timeSelection, setTimeSelection] = useState<TimeSelection>({
+    date: new Date().toISOString().split('T')[0],
+    startTime: "09:00",
+    endTime: "17:00",
+  });
 
   const [filters, setFilters] = useState<FilterState>({
     features: {
@@ -260,6 +265,36 @@ export default function CombinedView() {
           </div>
         </div>
       </div>
+
+      {/* Time Selection Menu - only show on mobile time view or always on desktop */}
+      {((isMobile && currentView === "time") || !isMobile) && (
+        <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4 pt-[4px] pb-[4px]">
+          <div className="flex flex-col md:flex-row md:justify-center md:items-center gap-3">
+            <label className="md:text-base font-bold md:flex-shrink-0 text-[16px] pt-[0px] pb-[0px] mt-[-6px] mb-[-6px]">Choose Time:</label>
+            <div className="flex space-x-2 md:space-x-4">
+              <input 
+                type="date" 
+                className="citybee-input px-2 py-2 text-xs md:text-base md:px-4 md:py-3 flex-1 calendar-upward"
+                value={timeSelection.date}
+                onChange={(e) => setTimeSelection(prev => ({ ...prev, date: e.target.value }))}
+              />
+              <input 
+                type="time" 
+                className="citybee-input px-2 py-2 text-xs md:text-base md:px-4 md:py-3 flex-1"
+                value={timeSelection.startTime}
+                onChange={(e) => setTimeSelection(prev => ({ ...prev, startTime: e.target.value }))}
+              />
+              <input 
+                type="time" 
+                className="citybee-input px-2 py-2 text-xs md:text-base md:px-4 md:py-3 flex-1"
+                value={timeSelection.endTime}
+                onChange={(e) => setTimeSelection(prev => ({ ...prev, endTime: e.target.value }))}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       <BeeLogoButton />
       <BottomNavigation />
     </div>

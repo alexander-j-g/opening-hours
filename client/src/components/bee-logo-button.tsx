@@ -4,7 +4,7 @@ import { Link } from "wouter";
 export default function BeeLogoButton() {
   return (
     <Link href="/">
-      <button className="fixed bottom-4 left-4 z-[60] w-12 h-12 citybee-button p-1 hover:scale-110 transition-transform duration-200">
+      <button className="fixed bottom-4 right-4 z-[60] w-12 h-12 citybee-button p-1 hover:scale-110 transition-transform duration-200">
         <img
           src="/bee-logo.png"
           alt="Home"
