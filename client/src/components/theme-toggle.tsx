@@ -7,7 +7,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="citybee-button p-2 hover:scale-105 transition-transform duration-200"
+      className="border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white transition-colors duration-200 p-2 hover:scale-105 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none"
       aria-label="Toggle theme"
     >
       {theme === "light" ? (
