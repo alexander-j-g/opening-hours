@@ -14,13 +14,13 @@ export default function BottomNavigation() {
       const displayName = (user as any).firstName || (user as any).email?.split('@')[0] || 'Profile';
       return (
         <Link href="/profile">
-          <button className="citybee-button px-4 py-2 text-sm">{displayName}</button>
+          <button className="citybee-button px-4 py-2 text-sm min-h-[40px] flex items-center justify-center">{displayName}</button>
         </Link>
       );
     } else {
       return (
         <Link href="/profile">
-          <button className="citybee-button px-2 py-1 bg-[#080000] text-[#ffffff] jost-medium text-[32px] pt-[0px] pb-[0px]">Sign Up</button>
+          <button className="citybee-button px-2 py-2 bg-[#080000] text-[#ffffff] jost-medium text-[32px] min-h-[40px] flex items-center justify-center">Sign Up</button>
         </Link>
       );
     }
@@ -41,13 +41,13 @@ export default function BottomNavigation() {
         <div className="flex justify-around py-3 border-b-2 border-black">
           {getProfileButton()}
           <Link href="/bookings">
-            <button className="citybee-button px-2 py-1 jost-medium pt-[0px] pb-[0px] text-[32px]">Bookings</button>
+            <button className="citybee-button px-2 py-2 jost-medium text-[32px] min-h-[40px] flex items-center justify-center">Bookings</button>
           </Link>
           <Link href="/add-space">
-            <button className="citybee-button px-2 py-1 jost-medium pt-[0px] pb-[0px] text-[32px] font-normal">Add Space</button>
+            <button className="citybee-button px-2 py-2 jost-medium text-[32px] font-normal min-h-[40px] flex items-center justify-center text-center">Add Space</button>
           </Link>
           <Link href="/about">
-            <button className="citybee-button px-2 py-1 jost-medium text-[32px] pt-[0px] pb-[0px] font-normal">About</button>
+            <button className="citybee-button px-2 py-2 jost-medium text-[32px] font-normal min-h-[40px] flex items-center justify-center">About</button>
           </Link>
         </div>
       </div>
