@@ -117,12 +117,12 @@ export default function SpaceDetail() {
             {/* Content Container */}
             <div className="md:w-1/2">
               <div className="border-b border-black p-4 bg-white">
-                <h3 className="font-bold text-lg mb-2">Description</h3>
+                <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Description</h3>
                 <p className="mb-4">{space.description}</p>
               </div>
 
               <div className="border-b border-black p-4 bg-white">
-                <h3 className="font-bold text-lg mb-4">Features</h3>
+                <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Features</h3>
                 <div className="grid grid-cols-2 gap-0">
                   {space.features &&
                     Object.entries(space.features).map(([key, value]) => (
@@ -147,7 +147,7 @@ export default function SpaceDetail() {
               </div>
 
               <div className="border-b border-black p-4 bg-white">
-                <h3 className="font-bold text-lg mb-4">Permissions</h3>
+                <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Permissions</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0">
                   {space.permissions &&
                     Object.entries(space.permissions).map(([key, value]) => (
@@ -174,7 +174,7 @@ export default function SpaceDetail() {
           </div>
 
           <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-2">Available Time</h3>
+            <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Available Time</h3>
             <p>{space.availability?.hours || "Available by arrangement"}</p>
             <div className="mt-2">
               {space.availability?.dates?.map((date: string) => (
@@ -198,7 +198,7 @@ export default function SpaceDetail() {
           </div>
 
           <div className="border-b border-black p-4 bg-white">
-            <h3 className="font-bold text-lg mb-2">General Regulations</h3>
+            <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">General Regulations</h3>
             <div className="space-y-1 text-sm border border-black p-3 bg-white">
               <p>• No smoking allowed</p>
               <p>• Clean up after use</p>

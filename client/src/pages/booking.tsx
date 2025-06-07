@@ -38,7 +38,7 @@ export default function Booking() {
   const form = useForm<BookingFormData>({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
-      date: new Date().toISOString().split('T')[0],
+      date: new Date().toISOString().split("T")[0],
       startTime: "09:00",
       endTime: "17:00",
       numberOfPeople: 1,
@@ -49,7 +49,7 @@ export default function Booking() {
   });
 
   const createBookingMutation = useMutation({
-    mutationFn: (data: BookingFormData) => 
+    mutationFn: (data: BookingFormData) =>
       bookingsApi.create({
         spaceId,
         ...data,
@@ -108,40 +108,51 @@ export default function Booking() {
       </div>
       {/* Booking Form */}
       <div className="content-scroll pt-20">
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-0 pb-20">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="space-y-0 pb-20"
+        >
           {/* Time Selection */}
           <div className="border-b border-black p-4 bg-white">
-            <label className="block font-bold mb-2">Time:</label>
+            <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
+              Time:
+            </label>
             <div className="space-y-2">
-              <input 
-                type="date" 
+              <input
+                type="date"
                 className="citybee-input w-full p-2"
                 {...form.register("date")}
               />
               {form.formState.errors.date && (
-                <p className="text-red-500 text-sm">{form.formState.errors.date.message}</p>
+                <p className="text-red-500 text-sm">
+                  {form.formState.errors.date.message}
+                </p>
               )}
               <div className="flex space-x-2">
                 <div className="flex-1">
-                  <input 
-                    type="time" 
+                  <input
+                    type="time"
                     className="citybee-input w-full p-2"
                     placeholder="Start"
                     {...form.register("startTime")}
                   />
                   {form.formState.errors.startTime && (
-                    <p className="text-red-500 text-sm">{form.formState.errors.startTime.message}</p>
+                    <p className="text-red-500 text-sm">
+                      {form.formState.errors.startTime.message}
+                    </p>
                   )}
                 </div>
                 <div className="flex-1">
-                  <input 
-                    type="time" 
+                  <input
+                    type="time"
                     className="citybee-input w-full p-2"
                     placeholder="End"
                     {...form.register("endTime")}
                   />
                   {form.formState.errors.endTime && (
-                    <p className="text-red-500 text-sm">{form.formState.errors.endTime.message}</p>
+                    <p className="text-red-500 text-sm">
+                      {form.formState.errors.endTime.message}
+                    </p>
                   )}
                 </div>
               </div>
@@ -150,34 +161,44 @@ export default function Booking() {
 
           {/* Description */}
           <div className="border-b border-black p-4 bg-white">
-            <label className="block font-bold mb-2">Describe what you want to do</label>
-            <textarea 
+            <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
+              Describe what you want to do
+            </label>
+            <textarea
               className="citybee-input w-full p-2 h-24"
               {...form.register("description")}
             />
             {form.formState.errors.description && (
-              <p className="text-red-500 text-sm">{form.formState.errors.description.message}</p>
+              <p className="text-red-500 text-sm">
+                {form.formState.errors.description.message}
+              </p>
             )}
           </div>
 
           {/* Number of People */}
           <div className="border-b border-black p-4 bg-white">
-            <label className="block font-bold mb-2">How many people do you expect?</label>
-            <input 
-              type="number" 
+            <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
+              How many people do you expect?
+            </label>
+            <input
+              type="number"
               className="citybee-input w-full p-2"
               min="1"
               {...form.register("numberOfPeople", { valueAsNumber: true })}
             />
             {form.formState.errors.numberOfPeople && (
-              <p className="text-red-500 text-sm">{form.formState.errors.numberOfPeople.message}</p>
+              <p className="text-red-500 text-sm">
+                {form.formState.errors.numberOfPeople.message}
+              </p>
             )}
           </div>
 
           {/* Equipment */}
           <div className="border-b border-black p-4 bg-white">
-            <label className="block font-bold mb-2">Do you need any equipment</label>
-            <textarea 
+            <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
+              Do you need any equipment?
+            </label>
+            <textarea
               className="citybee-input w-full p-2 h-20"
               {...form.register("equipment")}
             />
@@ -185,8 +206,10 @@ export default function Booking() {
 
           {/* Personal Message */}
           <div className="border-b border-black p-4 bg-white">
-            <label className="block font-bold mb-2">Write a personal message</label>
-            <textarea 
+            <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
+              Write a personal message
+            </label>
+            <textarea
               className="citybee-input w-full p-2 h-24"
               {...form.register("personalMessage")}
             />
@@ -194,8 +217,8 @@ export default function Booking() {
 
           {/* Submit Button */}
           <div className="fixed bottom-16 left-4 right-4 z-40 border border-black bg-white">
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="citybee-button w-full py-4 text-xl font-bold border-0"
               disabled={createBookingMutation.isPending}
             >
