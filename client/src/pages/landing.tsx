@@ -25,14 +25,16 @@ export default function Landing() {
 
             {/* Explore button */}
             <Link href="/time">
-              <button className="citybee-button px-8 py-4 text-xl font-bold mb-6 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+              <button className="citybee-button px-8 py-4 text-xl font-bold mb-16 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
                 Explore Space
               </button>
             </Link>
+          </div>
 
-            {/* Small descriptive text */}
-            <div className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md">
-              <p className="font-semibold mb-2">Turn Empty Spaces Into Opportunities</p>
+          {/* Small descriptive text at bottom */}
+          <div className="text-center px-6 pb-8">
+            <div className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto">
+              <p className="mb-2">Turn Empty Spaces Into Opportunities</p>
               <p>Rent by the hour, not the year.</p>
               <p>Transform your unused property into income.</p>
               <p>Making space work for everyone.</p>
