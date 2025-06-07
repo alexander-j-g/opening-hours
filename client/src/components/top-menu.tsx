@@ -20,7 +20,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
   return (
     <div className="absolute top-0 left-0 right-0 p-4 bg-white z-40 border-b border-black">
       <div className="flex items-stretch space-x-4 h-12">
-        <div className="citybee-element overflow-hidden flex-shrink-0 h-full">
+        <div className="citybee-element overflow-hidden flex-shrink-0 h-full md:hidden">
           <div className="flex flex-col h-full">
             {currentView === "time" ? (
               <>
