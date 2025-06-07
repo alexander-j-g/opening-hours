@@ -22,7 +22,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
 
           {/* Physical Infrastructure */}
           <div className="mb-1">
-            <h4 className="font-medium text-md mb-1 text-gray-700">Physical Infrastructure</h4>
+            <h4 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Physical Infrastructure</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
@@ -157,7 +157,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
 
           {/* Space Configuration */}
           <div className="mb-1">
-            <h4 className="font-medium text-md mb-1 text-gray-700">Space Configuration</h4>
+            <h4 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Space Configuration</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
@@ -218,7 +218,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
 
           {/* Practical Considerations */}
           <div className="mb-1">
-            <h4 className="font-medium text-md mb-1 text-gray-700">Practical Considerations</h4>
+            <h4 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Practical Considerations</h4>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
