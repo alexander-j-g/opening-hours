@@ -151,6 +151,14 @@
     background-color: black !important;
   }
 
+  .bg-transparent {
+    background-color: transparent !important;
+  }
+
+  .dark .bg-transparent {
+    background-color: transparent !important;
+  }
+
   .text-black {
     color: black !important;
   }
