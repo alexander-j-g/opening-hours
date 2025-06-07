@@ -113,8 +113,7 @@ export default function SpaceDetail() {
                   {space.features && Object.entries(space.features).map(([key, value]) => (
                     <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
                       <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                      <br />
-                      <span>{String(value)}</span>
+                      <span className="ml-2 break-words">{String(value)}</span>
                     </div>
                   ))}
                   {!space.features && (
@@ -129,8 +128,7 @@ export default function SpaceDetail() {
                   {space.permissions && Object.entries(space.permissions).map(([key, value]) => (
                     <div key={key} className="border border-black px-3 py-2 text-sm bg-white">
                       <span className="font-bold">{key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}:</span>
-                      <br />
-                      <span>{String(value)}</span>
+                      <span className="ml-2 break-words">{String(value)}</span>
                     </div>
                   ))}
                   {!space.permissions && (
