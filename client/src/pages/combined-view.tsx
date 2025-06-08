@@ -238,7 +238,7 @@ export default function CombinedView() {
           <div className="flex-1 mb-20 pt-20">
             <div 
               ref={setMapRef}
-              className="w-full h-[calc(100vh-12rem)] border border-black z-10"
+              className="w-full h-[calc(100vh-12rem)] z-10"
               style={{ minHeight: '400px' }}
             />
           </div>
@@ -249,7 +249,7 @@ export default function CombinedView() {
       <div className="hidden md:block">
         <div className="content-scroll pt-20 flex h-[calc(100vh-5rem)]">
           {/* Time View - Left Side */}
-          <div className="w-1/2 border-r border-black overflow-y-auto">
+          <div className="w-1/2 overflow-y-auto">
             <div className="space-y-0 pb-24">
               {isLoading ? (
                 <div className="text-center py-8">
@@ -284,7 +284,7 @@ export default function CombinedView() {
 
       {/* Time Selection Menu - only show on mobile time view or always on desktop */}
       {((isMobile && currentView === "time") || !isMobile) && (
-        <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4 pt-[4px] pb-[4px]">
+        <div className="fixed bottom-16 left-0 right-0 p-4 bg-white mx-4 pt-[4px] pb-[4px]">
           <div className="flex flex-col md:flex-row md:justify-center md:items-center gap-3">
             <label className="md:text-base font-bold md:flex-shrink-0 text-[16px] pt-[0px] pb-[0px] mt-[-6px] mb-[-6px]">Choose Time:</label>
             <div className="flex space-x-2 md:space-x-4">

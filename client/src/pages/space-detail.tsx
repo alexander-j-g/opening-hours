@@ -48,7 +48,7 @@ export default function SpaceDetail() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50">
         <Link href="/time">
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
@@ -58,15 +58,15 @@ export default function SpaceDetail() {
       {/* Space Content */}
       <div className="content-scroll pt-20">
         <div className="space-y-0 pb-20">
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
             <p className="text-lg">{space.address}</p>
           </div>
 
           {/* Desktop: Image and Content Side by Side, Mobile: Stacked */}
-          <div className="md:flex md:border-b md:border-black">
+          <div className="md:flex">
             {/* Image Container */}
-            <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
+            <div className="md:w-1/2 p-4 bg-white">
               <div
                 className="h-48 md:h-80 flex items-center justify-center overflow-hidden border border-black"
                 style={{ backgroundColor }}
