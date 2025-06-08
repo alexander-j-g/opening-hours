@@ -207,6 +207,11 @@
     letter-spacing: -0.05rem !important;
   }
 
+  /* Make h4 elements not bold */
+  h4 {
+    font-weight: normal !important;
+  }
+
   /* Custom scrollbar for feeds */
   .space-feed::-webkit-scrollbar {
     width: 8px;
