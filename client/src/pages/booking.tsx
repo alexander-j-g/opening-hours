@@ -99,7 +99,7 @@ export default function Booking() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
@@ -113,7 +113,7 @@ export default function Booking() {
           className="space-y-0 pb-20"
         >
           {/* Time Selection */}
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Time:
             </label>
@@ -160,7 +160,7 @@ export default function Booking() {
           </div>
 
           {/* Description */}
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Describe what you want to do
             </label>
@@ -176,7 +176,7 @@ export default function Booking() {
           </div>
 
           {/* Number of People */}
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               How many people do you expect?
             </label>
@@ -194,7 +194,7 @@ export default function Booking() {
           </div>
 
           {/* Equipment */}
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Do you need any equipment?
             </label>
@@ -205,7 +205,7 @@ export default function Booking() {
           </div>
 
           {/* Personal Message */}
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Write a personal message
             </label>
@@ -216,7 +216,7 @@ export default function Booking() {
           </div>
 
           {/* Submit Button */}
-          <div className="fixed bottom-16 left-4 right-4 z-40 bg-white">
+          <div className="fixed bottom-16 left-4 right-4 z-40 border border-black bg-white">
             <button
               type="submit"
               className="citybee-button w-full py-4 text-xl font-bold border-0"

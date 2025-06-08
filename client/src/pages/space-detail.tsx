@@ -48,7 +48,7 @@ export default function SpaceDetail() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href="/time">
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
@@ -58,17 +58,17 @@ export default function SpaceDetail() {
       {/* Space Content */}
       <div className="content-scroll pt-20">
         <div className="space-y-0 pb-20">
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
             <p className="text-lg">{space.address}</p>
           </div>
 
           {/* Desktop: Image and Content Side by Side, Mobile: Stacked */}
-          <div className="md:flex">
+          <div className="md:flex md:border-b md:border-black">
             {/* Image Container */}
-            <div className="md:w-1/2 p-4 bg-white">
+            <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
               <div
-                className="h-48 md:h-80 flex items-center justify-center overflow-hidden"
+                className="h-48 md:h-80 flex items-center justify-center overflow-hidden border border-black"
                 style={{ backgroundColor }}
               >
                 <img
@@ -116,12 +116,12 @@ export default function SpaceDetail() {
 
             {/* Content Container */}
             <div className="md:w-1/2">
-              <div className="p-4 bg-white">
+              <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Description</h3>
                 <p className="mb-4">{space.description}</p>
               </div>
 
-              <div className="p-4 bg-white">
+              <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Features</h3>
                 <div className="grid grid-cols-2 gap-0">
                   {space.features &&
@@ -146,7 +146,7 @@ export default function SpaceDetail() {
                 </div>
               </div>
 
-              <div className="p-4 bg-white">
+              <div className="border-b border-black p-4 bg-white">
                 <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Permissions</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0">
                   {space.permissions &&
@@ -173,14 +173,14 @@ export default function SpaceDetail() {
             </div>
           </div>
 
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">Available Time</h3>
             <p>{space.availability?.hours || "Available by arrangement"}</p>
             <div className="mt-2">
               {space.availability?.dates?.map((date: string) => (
                 <span
                   key={date}
-                  className="px-2 py-1 text-xs mr-2 mb-2 inline-block bg-white"
+                  className="border border-black px-2 py-1 text-xs mr-2 mb-2 inline-block bg-white"
                 >
                   {date}
                 </span>
@@ -189,7 +189,7 @@ export default function SpaceDetail() {
           </div>
 
           {/* Fixed BOOK button above bottom menu */}
-          <div className="fixed bottom-16 left-4 right-4 z-40 bg-white">
+          <div className="fixed bottom-16 left-4 right-4 z-40 border border-black bg-white">
             <Link href={`/book/${space.id}`}>
               <button className="citybee-button w-full py-4 text-2xl font-bold bg-white border-0">
                 BOOK
@@ -197,9 +197,9 @@ export default function SpaceDetail() {
             </Link>
           </div>
 
-          <div className="p-4 bg-white">
+          <div className="border-b border-black p-4 bg-white">
             <h3 className="font-medium text-lg mb-1 text-black dark:text-white underline italic">General Regulations</h3>
-            <div className="space-y-1 text-sm p-3 bg-white">
+            <div className="space-y-1 text-sm border border-black p-3 bg-white">
               <p>• No smoking allowed</p>
               <p>• Clean up after use</p>
               <p>• Respect noise limitations</p>

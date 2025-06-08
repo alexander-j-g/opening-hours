@@ -17,12 +17,12 @@ export default function SpaceCard({ space }: SpaceCardProps) {
 
   return (
     <Link href={`/space/${space.id}`}>
-      <div className="p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
+      <div className="border-b border-black dark:border-white p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
         <h3 className="font-bold text-lg mb-3 text-black dark:text-white">{space.name}</h3>
 
         <div className="flex gap-4">
           <div 
-            className="w-32 h-32 md:h-40 flex-shrink-0 flex items-center justify-center overflow-hidden" 
+            className="w-32 h-32 md:h-40 flex-shrink-0 flex items-center justify-center overflow-hidden border border-black" 
             style={{ backgroundColor }}
           >
             <img 
