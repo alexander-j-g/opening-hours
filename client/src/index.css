@@ -203,6 +203,7 @@
   .jost-font {
     font-family: "Times New Roman", Times, serif;
     font-weight: 500 !important;
+    outline: none;
     letter-spacing: -0.05rem !important;
   }
 
