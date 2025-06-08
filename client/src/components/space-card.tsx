@@ -58,7 +58,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           </div>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between mb-2">
+            <div className="flex items-start justify-between mt-[0px] mb-[0px]">
               <p className="dark:text-gray-300 text-sm mt-[0px] mb-[0px] pt-[0px] pb-[0px] text-[#000000] font-normal">{space.address}</p>
               {space.features?.size && (
                 <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
