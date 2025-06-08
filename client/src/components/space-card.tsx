@@ -75,25 +75,25 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             {/* Description */}
             <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2 mb-2 flex-1">{space.description}</p>
 
-            {/* Tags at bottom */}
-            <div className="flex flex-wrap gap-1 mt-auto">
+            {/* Details at bottom - single line */}
+            <div className="flex items-center gap-2 mt-auto text-xs text-gray-600 dark:text-gray-400 truncate">
               {space.features && Object.entries(space.features)
                 .filter(([key]) => key !== 'size')
-                .slice(0, 2)
+                .slice(0, 3)
                 .map(([key, value]) => (
-                <span key={key} className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
-                  {key.replace(/([A-Z])/g, ' $1').trim()}
+                <span key={key} className="whitespace-nowrap">
+                  {key.replace(/([A-Z])/g, ' $1').trim().toLowerCase()}: {String(value)}
                 </span>
               ))}
               {space.permissions && Object.entries(space.permissions).slice(0, 1).map(([key, value]) => (
-                <span key={key} className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
-                  {key.replace(/([A-Z])/g, ' $1').trim()}
+                <span key={key} className="whitespace-nowrap">
+                  {key.replace(/([A-Z])/g, ' $1').trim().toLowerCase()}: {String(value)}
                 </span>
               ))}
               {space.features && space.permissions && 
-                (Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length > 3) && (
-                <span className="px-2 py-1 text-xs text-black dark:text-white border border-black dark:border-white rounded">
-                  +{Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length - 3} more
+                (Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length > 4) && (
+                <span className="whitespace-nowrap">
+                  +{Object.keys(space.features).filter(key => key !== 'size').length + Object.keys(space.permissions).length - 4} more
                 </span>
               )}
             </div>
