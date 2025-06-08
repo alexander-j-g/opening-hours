@@ -59,7 +59,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
           <input 
             type="text" 
             placeholder="Search spaces..." 
-            className="w-full p-2 border-none bg-transparent focus:ring-0 focus:outline-none pl-[0px] pr-[0px] pt-[8px] pb-[8px]"
+            className="w-full p-2 border-none bg-transparent focus:ring-0 focus:outline-none pl-[0px] pr-[0px] pt-[8px] pb-[8px] text-sm placeholder:text-sm"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
           />
