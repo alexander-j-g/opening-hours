@@ -52,7 +52,7 @@ export default function SpaceDetail() {
         <Link href="/time">
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
-        <h1 className="text-xl font-bold">Space Details</h1>
+        <h1 className="text-xl font-medium">Space Details</h1>
         <div></div>
       </div>
       {/* Space Content */}
