@@ -34,7 +34,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="standard-outlets">Standard outlets</SelectItem>
                     <SelectItem value="high-voltage">High-voltage</SelectItem>
@@ -53,7 +53,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="basic-tap">Basic tap</SelectItem>
@@ -71,7 +71,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="toilet">Toilet</SelectItem>
@@ -89,7 +89,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="basic-wifi">Basic WiFi</SelectItem>
@@ -107,7 +107,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="basic">Basic</SelectItem>
@@ -125,7 +125,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="concrete">Concrete</SelectItem>
                     <SelectItem value="wood">Wood</SelectItem>
@@ -144,7 +144,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="street-level">Street level</SelectItem>
                     <SelectItem value="loading-dock">Loading dock</SelectItem>
@@ -169,7 +169,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="open-plan">Open plan</SelectItem>
                     <SelectItem value="divided-rooms">Divided rooms</SelectItem>
@@ -187,7 +187,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="street-facing-windows">Street-facing windows</SelectItem>
                     <SelectItem value="private">Private</SelectItem>
@@ -205,7 +205,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="soundproof">Soundproof</SelectItem>
                     <SelectItem value="echo-prone">Echo-prone</SelectItem>
@@ -230,7 +230,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="street">Street</SelectItem>
@@ -248,7 +248,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="basic-locks">Basic locks</SelectItem>
                     <SelectItem value="alarm-system">Alarm system</SelectItem>
@@ -266,7 +266,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="none">None</SelectItem>
                     <SelectItem value="minimal">Minimal</SelectItem>
@@ -284,7 +284,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                   <SelectTrigger className="w-full h-8">
                     <SelectValue placeholder="Any" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                     <SelectItem value="any">Any</SelectItem>
                     <SelectItem value="standard-bins">Standard bins</SelectItem>
                     <SelectItem value="recycling">Recycling</SelectItem>
@@ -310,7 +310,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                 <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                   <SelectItem value="any">Any</SelectItem>
                   <SelectItem value="quiet-only">Quiet only</SelectItem>
                   <SelectItem value="moderate">Moderate</SelectItem>
@@ -328,7 +328,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                 <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                   <SelectItem value="any">Any</SelectItem>
                   <SelectItem value="none">None</SelectItem>
                   <SelectItem value="basic-prep">Basic prep</SelectItem>
@@ -346,7 +346,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                 <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                   <SelectItem value="any">Any</SelectItem>
                   <SelectItem value="private-events-only">Private events only</SelectItem>
                   <SelectItem value="walk-in-customers-allowed">Walk-in customers allowed</SelectItem>
@@ -363,7 +363,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
                 <SelectTrigger className="w-full h-8">
                   <SelectValue placeholder="Any" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="pt-[0px] pb-[0px] text-[12px]">
                   <SelectItem value="any">Any</SelectItem>
                   <SelectItem value="none">None</SelectItem>
                   <SelectItem value="light-assembly">Light assembly</SelectItem>
