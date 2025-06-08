@@ -59,7 +59,7 @@ export default function SpaceDetail() {
       <div className="flex-1 overflow-y-auto pb-20 pt-20">
         <div className="space-y-0 pb-20">
           <div className="border-b border-black p-4 bg-white">
-            <h2 className="text-2xl font-bold mb-2">{space.name}</h2>
+            <h2 className="text-2xl mb-2 font-normal">{space.name}</h2>
             <p className="text-lg">{space.address}</p>
           </div>
 
