@@ -67,7 +67,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               )}
             </div>
 
-            <p className="text-gray-800 dark:text-gray-200 text-sm mb-2 line-clamp-2">{space.description}</p>
+            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2 mt-[0px] mb-[0px] pt-[0px] pb-[0px]">{space.description}</p>
 
             <div className="flex flex-wrap gap-1">
               {space.features && Object.entries(space.features)

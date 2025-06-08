@@ -112,6 +112,7 @@
 
   .citybee-button:hover {
     @apply bg-black dark:bg-white;
+    color: white;
     text-decoration: underline;
   }
 
