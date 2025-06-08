@@ -26,7 +26,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Power Supply</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Power Supply</Label>
                 <Select 
                   value={filters.features.powerSupply || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'powerSupply', value === "any" ? null : value)}
@@ -45,7 +45,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Water Access</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Water Access</Label>
                 <Select 
                   value={filters.features.waterAccess || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'waterAccess', value === "any" ? null : value)}
@@ -63,7 +63,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Bathroom</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Bathroom</Label>
                 <Select 
                   value={filters.features.bathroom || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'bathroom', value === "any" ? null : value)}
@@ -81,7 +81,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Internet Connectivity</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Internet Connectivity</Label>
                 <Select 
                   value={filters.features.internetConnectivity || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'internetConnectivity', value === "any" ? null : value)}
@@ -99,7 +99,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Heating/Cooling</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Heating/Cooling</Label>
                 <Select 
                   value={filters.features.heatingCooling || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'heatingCooling', value === "any" ? null : value)}
@@ -117,7 +117,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Flooring Type</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Flooring Type</Label>
                 <Select 
                   value={filters.features.flooringType || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'flooringType', value === "any" ? null : value)}
@@ -136,7 +136,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Loading Access</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Loading Access</Label>
                 <Select 
                   value={filters.features.loadingAccess || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'loadingAccess', value === "any" ? null : value)}
@@ -161,7 +161,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Layout</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Layout</Label>
                 <Select 
                   value={filters.features.layout || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'layout', value === "any" ? null : value)}
@@ -179,7 +179,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Privacy Level</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Privacy Level</Label>
                 <Select 
                   value={filters.features.privacyLevel || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'privacyLevel', value === "any" ? null : value)}
@@ -197,7 +197,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Acoustic Properties</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Acoustic Properties</Label>
                 <Select 
                   value={filters.features.acousticProperties || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'acousticProperties', value === "any" ? null : value)}
@@ -222,7 +222,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Parking Availability</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Parking Availability</Label>
                 <Select 
                   value={filters.features.parking || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'parking', value === "any" ? null : value)}
@@ -240,7 +240,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Security Features</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Security Features</Label>
                 <Select 
                   value={filters.features.security || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'security', value === "any" ? null : value)}
@@ -258,7 +258,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Storage Space</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Storage Space</Label>
                 <Select 
                   value={filters.features.storage || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'storage', value === "any" ? null : value)}
@@ -276,7 +276,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
               </div>
 
               <div>
-                <Label className="text-xs font-medium mb-0.5 block">Waste Disposal</Label>
+                <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Waste Disposal</Label>
                 <Select 
                   value={filters.features.wasteDisposal || "any"} 
                   onValueChange={(value) => onFilterChange('features', 'wasteDisposal', value === "any" ? null : value)}
@@ -302,7 +302,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
 
             <div>
-              <Label className="text-xs font-medium mb-0.5 block">Noise Level Allowed</Label>
+              <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Noise Level Allowed</Label>
               <Select 
                 value={filters.permissions.noiseLevel || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'noiseLevel', value === "any" ? null : value)}
@@ -320,7 +320,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-xs font-medium mb-0.5 block">Food Preparation</Label>
+              <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Food Preparation</Label>
               <Select 
                 value={filters.permissions.foodPreparation || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'foodPreparation', value === "any" ? null : value)}
@@ -338,7 +338,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-xs font-medium mb-0.5 block">Public Access</Label>
+              <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Public Access</Label>
               <Select 
                 value={filters.permissions.publicAccess || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'publicAccess', value === "any" ? null : value)}
@@ -355,7 +355,7 @@ export default function FilterPanel({ isVisible, filters, onFilterChange, onAppl
             </div>
 
             <div>
-              <Label className="text-xs font-medium mb-0.5 block">Assembly/Construction Work</Label>
+              <Label className="text-xs font-medium block mt-[0px] mb-[0px]">Assembly/Construction Work</Label>
               <Select 
                 value={filters.permissions.assemblyWork || "any"} 
                 onValueChange={(value) => onFilterChange('permissions', 'assemblyWork', value === "any" ? null : value)}

@@ -122,7 +122,7 @@
 
   .citybee-input {
     @apply border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white;
-    border-radius: 0 !important;
+
   }
 
   .citybee-input:focus {
