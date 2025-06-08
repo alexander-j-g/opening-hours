@@ -111,7 +111,7 @@
   }
 
   .citybee-button:hover {
-    @apply bg-gray-100 dark:bg-gray-800;
+    @apply bg-black dark:bg-white;
     text-decoration: underline;
   }
 
@@ -200,9 +200,9 @@
 
   /* Override global font for Jost buttons */
   .jost-font {
-    font-family: "Jost", sans-serif !important;
+    font-family: "Times New Roman", Times, serif;
     font-weight: 500 !important;
-    letter-spacing: 0.05em !important;
+    letter-spacing: -0.05rem !important;
   }
 
   /* Custom scrollbar for feeds */
@@ -282,6 +282,7 @@
   0% {
     transform: translateX(100vw);
   }
+
   100% {
     transform: translateX(-100%);
   }

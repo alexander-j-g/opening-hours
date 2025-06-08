@@ -18,7 +18,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   return (
     <Link href={`/space/${space.id}`}>
       <div className="border-b border-black dark:border-white p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
-        <h3 className="font-bold text-lg mb-3 text-black dark:text-white">{space.name}</h3>
+        <h3 className="text-lg text-black dark:text-white font-normal mt-[0px] mb-[0px]">{space.name}</h3>
 
         <div className="flex gap-4">
           <div 
