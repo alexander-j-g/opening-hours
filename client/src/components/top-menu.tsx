@@ -54,7 +54,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             )}
           </div>
         </div>
-        
+
         <div className="p-2 flex-1 outline-none h-full flex items-center ml-[0px] mr-[0px] pl-[0px] pr-[0px] pt-[0px] pb-[0px] border-0 bg-transparent">
           <input 
             type="text" 
@@ -64,14 +64,14 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             onChange={(e) => onSearchChange(e.target.value)}
           />
         </div>
-        
+
         <button 
           onClick={onToggleFilters} 
           className="px-4 py-2 flex-shrink-0 h-full pt-[0px] pb-[0px] jost-font pl-[0px] pr-[0px] focus:outline-none focus:ring-0 ml-[0px] mr-[0px] border-0 bg-transparent text-black dark:text-white transition-colors duration-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
         >
           Filter
         </button>
-        
+
         <div className="flex-shrink-0 h-full">
           <ThemeToggle />
         </div>
@@ -85,3 +85,4 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
     </div>
   );
 }
+```
