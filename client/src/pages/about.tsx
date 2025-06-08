@@ -79,12 +79,8 @@ export default function About() {
 
           {/* Call to Action */}
           <div className="text-center bg-black text-white p-8 rounded-lg">
-            <h2 className="text-3xl font-bold mb-4">
-              Smart. Affordable. Flexible.
-            </h2>
             <p className="text-lg leading-relaxed">
-              Whether you need a space for 3 hours or 3 days, find exactly what you're looking for. 
-              Every unused hour in traditional rental is money saved in your pocket.
+              This website is part of the masters thesis „A Palace for a Second" by Alexander Groiss. It exists, as of now, as an image of possibility more than a real service. The idea that spaces in the city should be accessible for everyone for very short times and that small platforms ingrained in local contexts can bring about a vast degree of potentiality that is orthogonal to both the modus operandi of silicon valley funded behemoths and traditional governance of urban space, however is an earnest one. This project is a first attempt to open the window of possibility in this direction and experiment how we can shape the future of our cities bottom up.If you are interested in any of this, please get in touch with me at alex@groiss.com
             </p>
           </div>
         </div>
