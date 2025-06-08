@@ -287,7 +287,7 @@ export default function CombinedView() {
             <div className="flex space-x-2 md:space-x-4">
               <input 
                 type="date" 
-                className="citybee-input px-2 py-2 text-xs md:text-base md:px-4 md:py-3 flex-1 calendar-upward"
+                className="citybee-input px-2 py-2 text-xs md:text-base md:px-4 md:py-3 flex-1 calendar-upward pl-[0px] pr-[0px] pt-[0px] pb-[0px]"
                 value={timeSelection.date}
                 onChange={(e) => setTimeSelection(prev => ({ ...prev, date: e.target.value }))}
               />
