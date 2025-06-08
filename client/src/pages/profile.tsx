@@ -26,7 +26,7 @@ export default function Profile() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle>Welcome to CityBee</CardTitle>
+            <CardTitle>Welcome to Current Dynamics</CardTitle>
             <CardDescription>Sign in to access your profile and bookings</CardDescription>
           </CardHeader>
           <CardContent>
