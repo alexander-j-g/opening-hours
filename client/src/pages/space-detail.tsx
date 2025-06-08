@@ -46,7 +46,7 @@ export default function SpaceDetail() {
   const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
   return (
-    <div className="page-container">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href="/time">
@@ -56,7 +56,7 @@ export default function SpaceDetail() {
         <div></div>
       </div>
       {/* Space Content */}
-      <div className="content-scroll pt-20">
+      <div className="flex-1 overflow-y-auto pb-20 pt-20">
         <div className="space-y-0 pb-20">
           <div className="border-b border-black p-4 bg-white">
             <h2 className="text-2xl font-bold mb-2">{space.name}</h2>

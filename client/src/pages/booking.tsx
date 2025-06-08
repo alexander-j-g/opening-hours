@@ -77,7 +77,7 @@ export default function Booking() {
 
   if (isLoading) {
     return (
-      <div className="page-container justify-center items-center">
+      <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white justify-center items-center">
         <div className="text-xl">Loading booking form...</div>
       </div>
     );
@@ -85,7 +85,7 @@ export default function Booking() {
 
   if (!space) {
     return (
-      <div className="page-container justify-center items-center">
+      <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white justify-center items-center">
         <div className="text-center">
           <h2 className="text-xl font-bold mb-4">Space Not Found</h2>
           <Link href="/">
@@ -97,7 +97,7 @@ export default function Booking() {
   }
 
   return (
-    <div className="page-container">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
       {/* Header */}
       <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
         <Link href={`/space/${spaceId}`}>
@@ -107,7 +107,7 @@ export default function Booking() {
         <div></div>
       </div>
       {/* Booking Form */}
-      <div className="content-scroll pt-20">
+      <div className="flex-1 overflow-y-auto pb-20 pt-20">
         <form
           onSubmit={form.handleSubmit(onSubmit)}
           className="space-y-0 pb-20"

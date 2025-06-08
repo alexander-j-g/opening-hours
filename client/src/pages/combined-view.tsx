@@ -197,7 +197,7 @@ export default function CombinedView() {
   }, [isMobile, mapRef, filteredSpaces, map, spaces, currentView]);
 
   return (
-    <div className="page-container">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
       <TopMenu 
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
@@ -213,7 +213,7 @@ export default function CombinedView() {
       {/* Mobile view - stacked layout */}
       <div className="md:hidden">
         {currentView === "time" ? (
-          <div className="content-scroll pt-20">
+          <div className="flex-1 overflow-y-auto pb-20 pt-20">
             <div className="space-y-0 pb-24">
               {isLoading ? (
                 <div className="text-center py-8">
@@ -247,7 +247,7 @@ export default function CombinedView() {
 
       {/* Desktop view - side by side layout */}
       <div className="hidden md:block">
-        <div className="content-scroll pt-20 flex h-[calc(100vh-5rem)]">
+        <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)]">
           {/* Time View - Left Side */}
           <div className="w-1/2 border-r border-black overflow-y-auto">
             <div className="space-y-0 pb-24">
