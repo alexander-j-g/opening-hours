@@ -97,7 +97,7 @@ function BeeLogoButton() {
     <a href="/" style={{
       position: 'fixed',
       bottom: '10px',
-      left: '10px',
+      right: '10px',
       zIndex: 1000,
     }}>
       <img src="/bee-logo.png" alt="Homepage" style={{
