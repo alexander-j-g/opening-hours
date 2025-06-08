@@ -99,7 +99,7 @@ export default function Booking() {
   return (
     <div className="page-container">
       {/* Header */}
-      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50 border-b border-black">
+      <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center bg-white z-50">
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
@@ -113,7 +113,7 @@ export default function Booking() {
           className="space-y-0 pb-20"
         >
           {/* Time Selection */}
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Time:
             </label>
