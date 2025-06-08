@@ -103,7 +103,7 @@ export default function Booking() {
         <Link href={`/space/${spaceId}`}>
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
-        <h1 className="text-xl font-normal">Book {space.name}</h1>
+        <h1 className="text-xl font-bold">Book {space.name}</h1>
         <div></div>
       </div>
       {/* Booking Form */}
@@ -216,7 +216,7 @@ export default function Booking() {
           </div>
 
           {/* Submit Button */}
-          <div className="fixed bottom-16 left-4 right-4 z-40 border border-black bg-white">
+          <div className="fixed bottom-16 left-0 right-0 z-40 border border-black bg-white">
             <button
               type="submit"
               className="citybee-button w-full py-4 text-xl font-bold border-0"
