@@ -160,7 +160,7 @@ export default function Booking() {
           </div>
 
           {/* Description */}
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Describe what you want to do
             </label>
@@ -176,7 +176,7 @@ export default function Booking() {
           </div>
 
           {/* Number of People */}
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               How many people do you expect?
             </label>
@@ -194,7 +194,7 @@ export default function Booking() {
           </div>
 
           {/* Equipment */}
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Do you need any equipment?
             </label>
@@ -205,7 +205,7 @@ export default function Booking() {
           </div>
 
           {/* Personal Message */}
-          <div className="border-b border-black p-4 bg-white">
+          <div className="p-4 bg-white">
             <label className="font-medium text-lg mb-1 text-black dark:text-white underline italic">
               Write a personal message
             </label>
@@ -216,7 +216,7 @@ export default function Booking() {
           </div>
 
           {/* Submit Button */}
-          <div className="fixed bottom-16 left-4 right-4 z-40 border border-black bg-white">
+          <div className="fixed bottom-16 left-4 right-4 z-40 bg-white">
             <button
               type="submit"
               className="citybee-button w-full py-4 text-xl font-bold border-0"
