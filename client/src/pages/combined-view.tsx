@@ -209,7 +209,6 @@ export default function CombinedView() {
         onFilterChange={handleFilterChange}
         onApplyFilters={handleApplyFilters}
       />
-
       {/* Mobile view - stacked layout */}
       <div className="md:hidden">
         {currentView === "time" ? (
@@ -244,7 +243,6 @@ export default function CombinedView() {
           </div>
         )}
       </div>
-
       {/* Desktop view - side by side layout */}
       <div className="hidden md:block">
         <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)]">
@@ -281,12 +279,11 @@ export default function CombinedView() {
           </div>
         </div>
       </div>
-
       {/* Time Selection Menu - only show on mobile time view or always on desktop */}
       {((isMobile && currentView === "time") || !isMobile) && (
         <div className="fixed bottom-16 left-0 right-0 citybee-element p-4 bg-white mx-4 pt-[4px] pb-[4px]">
           <div className="flex flex-col md:flex-row md:justify-center md:items-center gap-3">
-            <label className="md:text-base font-bold md:flex-shrink-0 text-[16px] pt-[0px] pb-[0px] mt-[-6px] mb-[-6px]">Choose Time:</label>
+            <label className="md:text-base md:flex-shrink-0 text-[16px] pt-[0px] pb-[0px] mt-[-8px] mb-[-8px] font-normal">Choose Time:</label>
             <div className="flex space-x-2 md:space-x-4">
               <input 
                 type="date" 
@@ -310,7 +307,6 @@ export default function CombinedView() {
           </div>
         </div>
       )}
-
       <BeeLogoButton />
       <BottomNavigation />
     </div>
