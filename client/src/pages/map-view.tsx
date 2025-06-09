@@ -218,18 +218,33 @@ export default function MapView() {
         const borderColor = isDarkMode ? 'black' : 'white';
         const textColor = isDarkMode ? 'white' : 'black';
 
+        // Calculate popup position to keep it within map bounds
+        const mapContainerEl = mapInstanceRef.current.getContainer();
+        const mapRect = mapContainerEl.getBoundingClientRect();
+        const popupWidth = 180;
+        const popupHeight = 180;
+        const offset = 60;
+        
+        let popupX = markerPoint.x - (popupWidth / 2);
+        let popupY = markerPoint.y - popupHeight - offset;
+        
+        // Keep popup within map bounds
+        if (popupX < 10) popupX = 10;
+        if (popupX + popupWidth > mapRect.width - 10) popupX = mapRect.width - popupWidth - 10;
+        if (popupY < 10) popupY = markerPoint.y + offset;
+
         // Create custom popup element
         const customPopup = document.createElement('div');
         customPopup.setAttribute('class', 'custom-popup');
         customPopup.style.cssText = `
           position: absolute;
-          left: ${markerPoint.x - 120}px;
-          top: ${markerPoint.y - 350}px;
+          left: ${popupX}px;
+          top: ${popupY}px;
           z-index: 1000;
           font-family: 'Times New Roman', serif;
-          border: 8px solid ${borderColor};
-          width: 240px;
-          height: 240px;
+          border: 6px solid ${borderColor};
+          width: ${popupWidth}px;
+          height: ${popupHeight}px;
           background: transparent;
         `;
 
@@ -263,17 +278,16 @@ export default function MapView() {
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
         line.setAttribute('x1', markerPoint.x.toString());
         line.setAttribute('y1', markerPoint.y.toString());
-        line.setAttribute('x2', markerPoint.x.toString());
-        line.setAttribute('y2', (markerPoint.y - 110).toString());
+        line.setAttribute('x2', (popupX + popupWidth / 2).toString());
+        line.setAttribute('y2', (popupY + popupHeight).toString());
         line.setAttribute('stroke', borderColor);
         line.setAttribute('stroke-width', '2');
         
         svg.appendChild(line);
 
         // Add to map container
-        const mapContainer = mapInstanceRef.current.getContainer();
-        mapContainer.appendChild(svg);
-        mapContainer.appendChild(customPopup);
+        mapContainerEl.appendChild(svg);
+        mapContainerEl.appendChild(customPopup);
 
         // Close popup when clicking elsewhere
         const closePopup = () => {
