@@ -188,7 +188,20 @@
   }
 
   .leaflet-popup-tip {
-    @apply bg-white border-black;
+    display: none !important;
+  }
+
+  .leaflet-popup-content-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .leaflet-popup-content {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
 
