@@ -63,6 +63,7 @@ export default function TopMenu({ onToggleView, onToggleFilters, currentView, se
             value={searchQuery}
             onChange={(e) => {
               console.log('TopMenu input onChange:', e.target.value);
+              console.log('onSearchChange function:', typeof onSearchChange);
               onSearchChange(e.target.value);
             }}
             onInput={(e) => {
