@@ -8,6 +8,7 @@ import SpaceCard from "../components/space-card";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
 import FilterPanel from "../components/filter-panel";
+import Marquee from "../components/marquee";
 import type { FilterState, TimeSelection } from "@/types/index";
 import type { Space } from "@shared/schema";
 
@@ -342,6 +343,7 @@ export default function CombinedView() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
+      <Marquee />
       <TopMenu 
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}

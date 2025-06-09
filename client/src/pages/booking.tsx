@@ -7,6 +7,7 @@ import { z } from "zod";
 import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import Marquee from "../components/marquee";
 import { spacesApi, bookingsApi } from "../lib/api";
 import { useToast } from "@/hooks/use-toast";
 
