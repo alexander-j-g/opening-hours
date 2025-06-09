@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import Marquee from "../components/marquee";
 import { spacesApi } from "../lib/api";
 import type { FilterState } from "../types";
 import type { Space } from "@shared/schema";
@@ -337,6 +338,7 @@ export default function MapView() {
 
   return (
     <div className="page-container">
+      <Marquee />
       <TopMenu 
         currentView="map"
         onToggleView={handleToggleView}

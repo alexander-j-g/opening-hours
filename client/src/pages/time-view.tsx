@@ -5,8 +5,9 @@ import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import SpaceCard from "../components/space-card";
+import Marquee from "../components/marquee";
 import { spacesApi } from "../lib/api";
-import type { FilterState } from "../types";
+import type { FilterState, TimeSelection } from "../types";
 import type { Space } from "@shared/schema";
 
 export default function TimeView() {
@@ -103,6 +104,7 @@ export default function TimeView() {
 
   return (
     <div className="page-container">
+      <Marquee />
       <TopMenu 
         currentView="time"
         onToggleView={handleToggleView}

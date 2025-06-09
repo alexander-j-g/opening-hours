@@ -7,6 +7,7 @@ import { LogOut, User, Mail } from "lucide-react";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import Marquee from "../components/marquee";
+import type { User as UserType } from "@shared/schema";
 
 export default function Profile() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -41,31 +42,33 @@ export default function Profile() {
   }
 
   const getInitials = () => {
-    const firstName = user.firstName || '';
-    const lastName = user.lastName || '';
+    const typedUser = user as UserType;
+    const firstName = typedUser.firstName || '';
+    const lastName = typedUser.lastName || '';
     if (firstName && lastName) {
       return `${firstName[0]}${lastName[0]}`.toUpperCase();
     }
     if (firstName) {
       return firstName[0].toUpperCase();
     }
-    if (user.email) {
-      return user.email[0].toUpperCase();
+    if (typedUser.email) {
+      return typedUser.email[0].toUpperCase();
     }
     return 'U';
   };
 
   const getDisplayName = () => {
-    if (user.firstName && user.lastName) {
-      return `${user.firstName} ${user.lastName}`;
+    const typedUser = user as UserType;
+    if (typedUser.firstName && typedUser.lastName) {
+      return `${typedUser.firstName} ${typedUser.lastName}`;
     }
-    if (user.firstName) {
-      return user.firstName;
+    if (typedUser.firstName) {
+      return typedUser.firstName;
     }
-    if (user.lastName) {
-      return user.lastName;
+    if (typedUser.lastName) {
+      return typedUser.lastName;
     }
-    return user.email?.split('@')[0] || 'User';
+    return typedUser.email?.split('@')[0] || 'User';
   };
 
   return (
