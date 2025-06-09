@@ -337,38 +337,36 @@ export default function CombinedView() {
       </div>
       {/* Desktop view - side by side layout */}
       <div className="hidden md:block">
-        <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)] z-0">
-          {/* Time View - Left Side */}
-          <div className="w-1/2 border-r border-black overflow-y-auto">
-            <div className="space-y-0 pb-32">
-              {isLoading ? (
-                <div className="text-center py-8">
-                  <p className="text-lg">Loading spaces...</p>
-                </div>
-              ) : error ? (
-                <div className="text-center py-8">
-                  <p className="text-lg text-red-500">Error loading spaces</p>
-                </div>
-              ) : filteredSpaces.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-lg">No spaces found matching your criteria.</p>
-                </div>
-              ) : (
-                filteredSpaces.map((space: Space) => (
-                  <SpaceCard key={space.id} space={space} />
-                ))
-              )}
-            </div>
+        {/* Time View - Left Side */}
+        <div className="w-1/2 border-r border-black overflow-y-auto pt-20 pb-32 fixed left-0 top-0 h-full">
+          <div className="space-y-0">
+            {isLoading ? (
+              <div className="text-center py-8">
+                <p className="text-lg">Loading spaces...</p>
+              </div>
+            ) : error ? (
+              <div className="text-center py-8">
+                <p className="text-lg text-red-500">Error loading spaces</p>
+              </div>
+            ) : filteredSpaces.length === 0 ? (
+              <div className="text-center py-8">
+                <p className="text-lg">No spaces found matching your criteria.</p>
+              </div>
+            ) : (
+              filteredSpaces.map((space: Space) => (
+                <SpaceCard key={space.id} space={space} />
+              ))
+            )}
           </div>
+        </div>
 
-          {/* Map View - Right Side */}
-          <div className="w-1/2">
-            <div 
-              ref={setMapRef}
-              className="w-full h-[calc(100vh-5rem)] z-0"
-              style={{ minHeight: '400px' }}
-            />
-          </div>
+        {/* Map View - Right Side */}
+        <div className="w-1/2 fixed right-0 top-0 h-full">
+          <div 
+            ref={setMapRef}
+            className="w-full h-full pt-20"
+            style={{ minHeight: '400px' }}
+          />
         </div>
       </div>
       {/* Time Selection Menu - only show on mobile time view or always on desktop */}
