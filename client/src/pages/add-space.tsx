@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import Marquee from "../components/marquee";
 
 // Extend the space schema for the form
 const addSpaceSchema = insertSpaceSchema.extend({
@@ -212,7 +213,8 @@ export default function AddSpace() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      <div className="container mx-auto px-4 py-8">
+      <Marquee />
+      <div className="container mx-auto px-4 py-8" style={{paddingTop: '40px'}}>
         <div className="max-w-2xl mx-auto">
           <div className="mb-6">
             <h1 className="text-3xl font-bold text-center mb-2">Add Space</h1>

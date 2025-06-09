@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import Marquee from "../components/marquee";
 import { spacesApi } from "../lib/api";
-import type { Booking } from "@shared/schema";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Clock, Users, MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 
-interface Booking {
+interface BookingWithSpace {
   id: number;
   spaceId: number;
   date: string;
@@ -31,7 +31,7 @@ interface Booking {
 export default function Bookings() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
-  const { data: bookings, isLoading } = useQuery({
+  const { data: bookings = [], isLoading } = useQuery({
     queryKey: ["/api/bookings/user"],
     enabled: isAuthenticated,
   });
@@ -113,7 +113,8 @@ export default function Bookings() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      <div className="container mx-auto px-4 py-8">
+      <Marquee />
+      <div className="container mx-auto px-4 py-8" style={{paddingTop: '40px'}}>
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-2xl font-bold">My Bookings</h1>
