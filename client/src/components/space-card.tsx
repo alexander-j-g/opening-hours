@@ -96,9 +96,15 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             </p>
 
             {/* Description */}
-            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2 mb-2 flex-1 pr-14" style={{ lineHeight: '1.2' }}>
+            <div className="text-gray-800 dark:text-gray-200 text-sm mb-2 flex-1 pr-14" style={{ 
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              lineHeight: '1.2'
+            }}>
               {space.description}
-            </p>
+            </div>
 
             {/* Details at bottom - single line */}
             <div className="flex items-center gap-2 mt-auto text-xs text-gray-600 dark:text-gray-400 truncate">
