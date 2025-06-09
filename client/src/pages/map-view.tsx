@@ -97,10 +97,13 @@ export default function MapView() {
     return featuresMatch && permissionsMatch;
   });
 
-  // Debug logging
-  console.log('Search query:', searchQuery);
-  console.log('Total spaces:', spaces?.length || 0);
-  console.log('Filtered spaces:', filteredSpaces.length);
+  // Debug logging for search functionality
+  useEffect(() => {
+    console.log('Search query changed:', searchQuery);
+    console.log('Total spaces:', spaces?.length || 0);
+    console.log('Filtered spaces:', filteredSpaces.length);
+    console.log('Spaces that match search:', filteredSpaces.map(s => s.name));
+  }, [searchQuery, filteredSpaces.length]);
 
   useEffect(() => {
     // Load Leaflet dynamically
