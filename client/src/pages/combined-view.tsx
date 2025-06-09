@@ -365,7 +365,7 @@ export default function CombinedView() {
           <div className="w-1/2">
             <div 
               ref={setMapRef}
-              className="w-full h-[calc(100vh-5rem)] z-10"
+              className="w-full h-[calc(100vh-5rem)] z-0"
               style={{ minHeight: '400px' }}
             />
           </div>
