@@ -117,10 +117,7 @@ export class DatabaseStorage implements IStorage {
   async updateBooking(id: number, updateBooking: Partial<InsertBooking>): Promise<Booking | undefined> {
     const [booking] = await db
       .update(bookings)
-      .set({
-        ...updateBooking,
-        updatedAt: new Date(),
-      })
+      .set(updateBooking)
       .where(eq(bookings.id, id))
       .returning();
     return booking || undefined;

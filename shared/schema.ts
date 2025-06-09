@@ -75,8 +75,11 @@ export const bookings = pgTable("bookings", {
   numberOfPeople: integer("number_of_people").notNull(),
   description: text("description").notNull(),
   personalMessage: text("personal_message"),
+  equipment: text("equipment"),
   status: text("status").default("pending").notNull(),
+  totalPrice: decimal("total_price", { precision: 8, scale: 2 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const spacesRelations = relations(spaces, ({ many }) => ({

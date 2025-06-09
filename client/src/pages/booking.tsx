@@ -87,7 +87,13 @@ export default function Booking() {
   const totalPrice = space ? hours * parseFloat(space.pricePerHour) : 0;
 
   const onSubmit = (data: BookingFormData) => {
-    createBookingMutation.mutate(data);
+    // Calculate total price and include it in the booking data
+    const bookingData = {
+      ...data,
+      spaceId,
+      totalPrice: totalPrice.toFixed(2)
+    };
+    createBookingMutation.mutate(bookingData);
   };
 
   if (isLoading) {

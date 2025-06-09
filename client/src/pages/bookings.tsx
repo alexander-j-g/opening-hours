@@ -2,12 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import Marquee from "../components/marquee";
-import { spacesApi } from "../lib/api";
+import BookingTimeline from "../components/booking-timeline";
 import { useAuth } from "@/hooks/useAuth";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Clock, Users, MessageSquare } from "lucide-react";
 import { Link } from "wouter";
 
 interface BookingWithSpace {
