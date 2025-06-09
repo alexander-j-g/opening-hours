@@ -7,6 +7,7 @@ import BeeLogoButton from "../components/bee-logo-button";
 import SpaceCard from "../components/space-card";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
+import FilterPanel from "../components/filter-panel";
 import type { FilterState, TimeSelection } from "@/types/index";
 import type { Space } from "@shared/schema";
 
@@ -250,7 +251,8 @@ export default function CombinedView() {
             </div>
             <div style="width: 100%; height: 100%; overflow: hidden;">
               <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
-                   onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};&quot;>${nameInitials}</span>';" />
+                   onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};&quot;>${nameInitials}</span>';" 
+                   onload="console.log('Image loaded for space ${space.id}: ' + this.src);" />
             </div>
             <div style="position: absolute; bottom: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
               ${safeName}
@@ -312,6 +314,12 @@ export default function CombinedView() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         showFilters={showFilters}
+        filters={filters}
+        onFilterChange={handleFilterChange}
+        onApplyFilters={handleApplyFilters}
+      />
+      <FilterPanel 
+        isVisible={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
         onApplyFilters={handleApplyFilters}
