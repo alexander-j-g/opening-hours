@@ -142,22 +142,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/bookings", async (req, res) => {
+  app.get("/api/bookings/user", isAuthenticated, async (req: any, res) => {
     try {
+      const userId = req.user.claims.sub;
+      const bookings = await storage.getBookingsByUser(userId);
+      res.json(bookings);
+    } catch (error) {
+      console.error("Error fetching user bookings:", error);
+      res.status(500).json({ error: "Failed to fetch user bookings" });
+    }
+  });
+
+  app.post("/api/bookings", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
       const validatedData = insertBookingSchema.parse(req.body);
       
-      // Create a default user if none exists
-      let user = await storage.getUserByEmail("guest@citybee.com");
-      if (!user) {
-        user = await storage.createUser({
-          name: "Guest User",
-          email: "guest@citybee.com"
-        });
-      }
-
       const booking = await storage.createBooking({
         ...validatedData,
-        userId: user.id
+        userId: userId
       });
       
       res.status(201).json(booking);

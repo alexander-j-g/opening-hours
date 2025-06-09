@@ -17,7 +17,7 @@ export interface IStorage {
   // Bookings
   getBookings(): Promise<Booking[]>;
   getBookingsBySpace(spaceId: number): Promise<Booking[]>;
-  getBookingsByUser(userId: string): Promise<Booking[]>;
+  getBookingsByUser(userId: string): Promise<any[]>;
   getBooking(id: number): Promise<Booking | undefined>;
   createBooking(booking: InsertBooking): Promise<Booking>;
   updateBooking(id: number, booking: Partial<InsertBooking>): Promise<Booking | undefined>;
@@ -97,8 +97,33 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(bookings).where(eq(bookings.spaceId, spaceId));
   }
 
-  async getBookingsByUser(userId: string): Promise<Booking[]> {
-    return await db.select().from(bookings).where(eq(bookings.userId, userId));
+  async getBookingsByUser(userId: string): Promise<any[]> {
+    return await db
+      .select({
+        id: bookings.id,
+        spaceId: bookings.spaceId,
+        date: bookings.date,
+        startTime: bookings.startTime,
+        endTime: bookings.endTime,
+        numberOfPeople: bookings.numberOfPeople,
+        description: bookings.description,
+        personalMessage: bookings.personalMessage,
+        equipment: bookings.equipment,
+        status: bookings.status,
+        totalPrice: bookings.totalPrice,
+        createdAt: bookings.createdAt,
+        updatedAt: bookings.updatedAt,
+        space: {
+          id: spaces.id,
+          name: spaces.name,
+          address: spaces.address,
+          pricePerHour: spaces.pricePerHour,
+        },
+      })
+      .from(bookings)
+      .innerJoin(spaces, eq(bookings.spaceId, spaces.id))
+      .where(eq(bookings.userId, userId))
+      .orderBy(bookings.createdAt);
   }
 
   async getBooking(id: number): Promise<Booking | undefined> {
