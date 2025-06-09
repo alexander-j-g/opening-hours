@@ -246,7 +246,14 @@ export default function MapView() {
           width: ${popupWidth}px;
           height: ${popupHeight}px;
           background: transparent;
+          cursor: pointer;
         `;
+
+        // Add click handler to navigate to space detail
+        customPopup.addEventListener('click', (e) => {
+          e.stopPropagation();
+          window.location.href = `/space/${space.id}`;
+        });
 
         // Create popup content
         customPopup.innerHTML = `
