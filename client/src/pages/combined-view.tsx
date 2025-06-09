@@ -26,6 +26,7 @@ export default function CombinedView() {
   const [searchQuery, setSearchQuery] = useState("");
   const [mapRef, setMapRef] = useState<HTMLDivElement | null>(null);
   const [map, setMap] = useState<any>(null);
+  const [markers, setMarkers] = useState<any[]>([]);
   const [timeSelection, setTimeSelection] = useState<TimeSelection>({
     date: new Date().toISOString().split('T')[0],
     startTime: "09:00",
@@ -144,149 +145,163 @@ export default function CombinedView() {
           attribution: '© OpenStreetMap contributors'
         }).addTo(leafletMap);
 
-        // Create custom icon
-        const customIcon = window.L.icon({
-          iconUrl: '/location-img03.png',
-          iconSize: [32, 32],
-          iconAnchor: [16, 32],
-          popupAnchor: [0, -32]
-        });
-
-        // Add markers for spaces
-        if (filteredSpaces && filteredSpaces.length > 0) {
-          console.log(`Adding ${filteredSpaces.length} markers to map`);
-          filteredSpaces.forEach((space: Space) => {
-            if (space.lat && space.lng) {
-              // Generate image URL for popup
-              const imageFormats = ["png", "jpg", "jpeg"];
-              const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
-              const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
-
-              const safeName = space.name.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-              const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
-              const nameInitials = space.name.substring(0, 3).toUpperCase();
-
-              const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
-                icon: customIcon
-              }).addTo(leafletMap);
-
-              // Add click handler for custom popup
-              marker.on('click', (e: any) => {
-                // Remove any existing custom popups
-                const existingPopups = document.querySelectorAll('.custom-popup');
-                const existingLines = document.querySelectorAll('.custom-popup-line');
-                existingPopups.forEach(popup => popup.remove());
-                existingLines.forEach(line => line.remove());
-
-                // Get marker position on screen
-                const markerLatLng = e.latlng;
-                const markerPoint = leafletMap.latLngToContainerPoint(markerLatLng);
-                
-                // Detect dark mode
-                const isDarkMode = document.documentElement.classList.contains('dark');
-                const borderColor = isDarkMode ? 'black' : 'white';
-                const textColor = isDarkMode ? 'white' : 'black';
-
-                // Calculate popup position to keep it within map bounds
-                const mapContainerEl = leafletMap.getContainer();
-                const mapRect = mapContainerEl.getBoundingClientRect();
-                const popupWidth = 180;
-                const popupHeight = 180;
-                const offset = 60;
-                
-                let popupX = markerPoint.x - (popupWidth / 2);
-                let popupY = markerPoint.y - popupHeight - offset;
-                
-                // Keep popup within map bounds
-                if (popupX < 10) popupX = 10;
-                if (popupX + popupWidth > mapRect.width - 10) popupX = mapRect.width - popupWidth - 10;
-                if (popupY < 10) popupY = markerPoint.y + offset;
-
-                // Create custom popup element
-                const customPopup = document.createElement('div');
-                customPopup.setAttribute('class', 'custom-popup');
-                customPopup.style.cssText = `
-                  position: absolute;
-                  left: ${popupX}px;
-                  top: ${popupY}px;
-                  z-index: 1000;
-                  font-family: 'Times New Roman', serif;
-                  border: 6px solid ${borderColor};
-                  width: ${popupWidth}px;
-                  height: ${popupHeight}px;
-                  background: transparent;
-                  cursor: pointer;
-                `;
-
-                // Add click handler to navigate to space detail
-                customPopup.addEventListener('click', (e) => {
-                  e.stopPropagation();
-                  window.location.href = `/space/${space.id}`;
-                });
-
-                // Create popup content
-                customPopup.innerHTML = `
-                  <div style="position: absolute; top: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
-                    ${safeAddress}
-                  </div>
-                  <div style="width: 100%; height: 100%; overflow: hidden;">
-                    <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
-                         onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};&quot;>${nameInitials}</span>';" />
-                  </div>
-                  <div style="position: absolute; bottom: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
-                    ${safeName}
-                  </div>
-                `;
-
-                // Create connecting line (SVG)
-                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                svg.setAttribute('class', 'custom-popup-line');
-                svg.style.cssText = `
-                  position: absolute;
-                  left: 0;
-                  top: 0;
-                  width: 100%;
-                  height: 100%;
-                  z-index: 999;
-                  pointer-events: none;
-                `;
-                
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', markerPoint.x.toString());
-                line.setAttribute('y1', markerPoint.y.toString());
-                line.setAttribute('x2', (popupX + popupWidth / 2).toString());
-                line.setAttribute('y2', (popupY + popupHeight).toString());
-                line.setAttribute('stroke', borderColor);
-                line.setAttribute('stroke-width', '2');
-                
-                svg.appendChild(line);
-
-                // Add to map container
-                mapContainerEl.appendChild(svg);
-                mapContainerEl.appendChild(customPopup);
-
-                // Close popup when clicking elsewhere
-                const closePopup = () => {
-                  customPopup.remove();
-                  svg.remove();
-                  leafletMap.off('click', closePopup);
-                };
-                
-                setTimeout(() => {
-                  leafletMap.on('click', closePopup);
-                }, 100);
-              });
-            }
-          });
-        }
-
         setMap(leafletMap);
         console.log('Map initialized successfully');
       } catch (error) {
         console.error('Error initializing map:', error);
       }
     }
-  }, [isMobile, mapRef, filteredSpaces, map, spaces, currentView]);
+  }, [mapRef, map, spaces, isMobile, currentView]);
+
+  // Update markers when filtered spaces change
+  useEffect(() => {
+    if (!map || !window.L || !filteredSpaces) return;
+
+    console.log(`Updating map with ${filteredSpaces.length} filtered spaces`);
+
+    // Clear existing markers
+    markers.forEach(marker => {
+      map.removeLayer(marker);
+    });
+
+    // Create custom icon
+    const customIcon = window.L.icon({
+      iconUrl: '/location-img03.png',
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+
+    // Add new markers for filtered spaces
+    const newMarkers: any[] = [];
+    filteredSpaces.forEach((space: Space) => {
+      if (space.lat && space.lng) {
+        // Generate image URL for popup
+        const imageFormats = ["png", "jpg", "jpeg"];
+        const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
+        const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
+
+        const safeName = space.name.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+        const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+        const nameInitials = space.name.substring(0, 3).toUpperCase();
+
+        const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
+          icon: customIcon
+        }).addTo(map);
+
+        // Add click handler for custom popup
+        marker.on('click', (e: any) => {
+          // Remove any existing custom popups
+          const existingPopups = document.querySelectorAll('.custom-popup');
+          const existingLines = document.querySelectorAll('.custom-popup-line');
+          existingPopups.forEach(popup => popup.remove());
+          existingLines.forEach(line => line.remove());
+
+          // Get marker position on screen
+          const markerLatLng = e.latlng;
+          const markerPoint = map.latLngToContainerPoint(markerLatLng);
+          
+          // Detect dark mode
+          const isDarkMode = document.documentElement.classList.contains('dark');
+          const borderColor = isDarkMode ? 'black' : 'white';
+          const textColor = isDarkMode ? 'white' : 'black';
+
+          // Calculate popup position to keep it within map bounds
+          const mapContainerEl = map.getContainer();
+          const mapRect = mapContainerEl.getBoundingClientRect();
+          const popupWidth = 180;
+          const popupHeight = 180;
+          const offset = 60;
+          
+          let popupX = markerPoint.x - (popupWidth / 2);
+          let popupY = markerPoint.y - popupHeight - offset;
+          
+          // Keep popup within map bounds
+          if (popupX < 10) popupX = 10;
+          if (popupX + popupWidth > mapRect.width - 10) popupX = mapRect.width - popupWidth - 10;
+          if (popupY < 10) popupY = markerPoint.y + offset;
+
+          // Create custom popup element
+          const customPopup = document.createElement('div');
+          customPopup.setAttribute('class', 'custom-popup');
+          customPopup.style.cssText = `
+            position: absolute;
+            left: ${popupX}px;
+            top: ${popupY}px;
+            z-index: 1000;
+            font-family: 'Times New Roman', serif;
+            border: 6px solid ${borderColor};
+            width: ${popupWidth}px;
+            height: ${popupHeight}px;
+            background: transparent;
+            cursor: pointer;
+          `;
+
+          // Add click handler to navigate to space detail
+          customPopup.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.location.href = `/space/${space.id}`;
+          });
+
+          // Create popup content
+          customPopup.innerHTML = `
+            <div style="position: absolute; top: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+              ${safeAddress}
+            </div>
+            <div style="width: 100%; height: 100%; overflow: hidden;">
+              <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
+                   onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};&quot;>${nameInitials}</span>';" />
+            </div>
+            <div style="position: absolute; bottom: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+              ${safeName}
+            </div>
+          `;
+
+          // Create connecting line (SVG)
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('class', 'custom-popup-line');
+          svg.style.cssText = `
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 999;
+            pointer-events: none;
+          `;
+          
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', markerPoint.x.toString());
+          line.setAttribute('y1', markerPoint.y.toString());
+          line.setAttribute('x2', (popupX + popupWidth / 2).toString());
+          line.setAttribute('y2', (popupY + popupHeight).toString());
+          line.setAttribute('stroke', borderColor);
+          line.setAttribute('stroke-width', '2');
+          
+          svg.appendChild(line);
+
+          // Add to map container
+          mapContainerEl.appendChild(svg);
+          mapContainerEl.appendChild(customPopup);
+
+          // Close popup when clicking elsewhere
+          const closePopup = () => {
+            customPopup.remove();
+            svg.remove();
+            map.off('click', closePopup);
+          };
+          
+          setTimeout(() => {
+            map.on('click', closePopup);
+          }, 100);
+        });
+
+        newMarkers.push(marker);
+      }
+    });
+
+    setMarkers(newMarkers);
+  }, [map, filteredSpaces]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
