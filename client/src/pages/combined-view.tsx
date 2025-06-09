@@ -337,7 +337,7 @@ export default function CombinedView() {
       </div>
       {/* Desktop view - side by side layout */}
       <div className="hidden md:block">
-        <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)]">
+        <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)] z-0">
           {/* Time View - Left Side */}
           <div className="w-1/2 border-r border-black overflow-y-auto">
             <div className="space-y-0 pb-32">
