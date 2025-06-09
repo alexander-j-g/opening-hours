@@ -187,47 +187,30 @@
     border-radius: 0 !important;
   }
 
+  /* Hide all default Leaflet popup elements completely */
+  .leaflet-popup,
+  .leaflet-popup-pane,
   .leaflet-popup-tip,
-  .leaflet-popup-tip-container {
-    display: none !important;
-  }
-
-  .leaflet-popup-content-wrapper {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    overflow: visible !important;
-  }
-
-  .leaflet-popup-content {
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    width: auto !important;
-    height: auto !important;
-  }
-
-  .leaflet-popup {
-    margin-bottom: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-  }
-
+  .leaflet-popup-tip-container,
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-content,
   .leaflet-popup-close-button {
     display: none !important;
+    visibility: hidden !important;
   }
 
-  /* Remove any default styling and borders */
-  .leaflet-popup-content-wrapper,
-  .leaflet-popup-content {
-    outline: none !important;
+  /* Custom popup styles */
+  .custom-popup {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: auto;
+  }
+
+  .custom-popup-line {
+    position: absolute;
+    z-index: 999;
+    pointer-events: none;
+    stroke-width: 2px;
   }
 
 

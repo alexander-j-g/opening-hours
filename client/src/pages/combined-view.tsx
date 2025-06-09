@@ -166,30 +166,95 @@ export default function CombinedView() {
               const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
               const nameInitials = space.name.substring(0, 3).toUpperCase();
 
-              // Detect dark mode
-              const isDarkMode = document.documentElement.classList.contains('dark');
-              const borderColor = isDarkMode ? 'black' : 'white';
-              const textColor = isDarkMode ? 'white' : 'black';
-
-              const popupContent = 
-                '<div style="font-family: \'Times New Roman\', serif; border: 8px solid ' + borderColor + '; width: 240px; height: 240px; position: relative; background: transparent;">' +
-                  '<div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ' + borderColor + '; color: ' + textColor + '; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">' +
-                    safeAddress +
-                  '</div>' +
-                  '<div style="width: 100%; height: 100%; overflow: hidden;">' +
-                    '<img src="' + spaceImageUrl + '" alt="' + safeName + '" style="width: 100%; height: 100%; object-fit: cover;" ' +
-                         'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: ' + textColor + '; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ' + backgroundColor + ';\\\'>' + nameInitials + '</span>\';" />' +
-                  '</div>' +
-                  '<div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ' + borderColor + '; color: ' + textColor + '; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">' +
-                    safeName +
-                  '</div>' +
-                '</div>';
-
               const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
                 icon: customIcon
-              })
-                .addTo(leafletMap)
-                .bindPopup(popupContent);
+              }).addTo(leafletMap);
+
+              // Add click handler for custom popup
+              marker.on('click', (e) => {
+                // Remove any existing custom popups
+                const existingPopups = document.querySelectorAll('.custom-popup');
+                const existingLines = document.querySelectorAll('.custom-popup-line');
+                existingPopups.forEach(popup => popup.remove());
+                existingLines.forEach(line => line.remove());
+
+                // Get marker position on screen
+                const markerLatLng = e.latlng;
+                const markerPoint = leafletMap.latLngToContainerPoint(markerLatLng);
+                
+                // Detect dark mode
+                const isDarkMode = document.documentElement.classList.contains('dark');
+                const borderColor = isDarkMode ? 'black' : 'white';
+                const textColor = isDarkMode ? 'white' : 'black';
+
+                // Create custom popup element
+                const customPopup = document.createElement('div');
+                customPopup.className = 'custom-popup';
+                customPopup.style.cssText = `
+                  position: absolute;
+                  left: ${markerPoint.x - 120}px;
+                  top: ${markerPoint.y - 350}px;
+                  z-index: 1000;
+                  font-family: 'Times New Roman', serif;
+                  border: 8px solid ${borderColor};
+                  width: 240px;
+                  height: 240px;
+                  background: transparent;
+                `;
+
+                // Create popup content
+                customPopup.innerHTML = `
+                  <div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ${borderColor}; color: ${textColor}; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+                    ${safeAddress}
+                  </div>
+                  <div style="width: 100%; height: 100%; overflow: hidden;">
+                    <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};\\>'>${nameInitials}</span>';" />
+                  </div>
+                  <div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ${borderColor}; color: ${textColor}; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+                    ${safeName}
+                  </div>
+                `;
+
+                // Create connecting line (SVG)
+                const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.className = 'custom-popup-line';
+                svg.style.cssText = `
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  width: 100%;
+                  height: 100%;
+                  z-index: 999;
+                  pointer-events: none;
+                `;
+                
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', markerPoint.x);
+                line.setAttribute('y1', markerPoint.y);
+                line.setAttribute('x2', markerPoint.x);
+                line.setAttribute('y2', markerPoint.y - 110);
+                line.setAttribute('stroke', borderColor);
+                line.setAttribute('stroke-width', '2');
+                
+                svg.appendChild(line);
+
+                // Add to map container
+                const mapContainer = leafletMap.getContainer();
+                mapContainer.appendChild(svg);
+                mapContainer.appendChild(customPopup);
+
+                // Close popup when clicking elsewhere
+                const closePopup = () => {
+                  customPopup.remove();
+                  svg.remove();
+                  leafletMap.off('click', closePopup);
+                };
+                
+                setTimeout(() => {
+                  leafletMap.on('click', closePopup);
+                }, 100);
+              });
             }
           });
         }
