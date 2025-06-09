@@ -148,6 +148,23 @@ export default function CombinedView() {
     function initializeMap() {
       try {
         console.log('Creating Leaflet map...');
+        
+        if (!mapRef) {
+          console.error('Map container ref is null');
+          return;
+        }
+        
+        if (!window.L) {
+          console.error('Leaflet library not loaded');
+          return;
+        }
+
+        // Clear any existing map instance
+        if ((mapRef as any)._leaflet_id) {
+          console.log('Removing existing map instance');
+          delete (mapRef as any)._leaflet_id;
+        }
+
         const leafletMap = window.L.map(mapRef).setView([48.2082, 16.3738], 12);
 
         window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -158,6 +175,9 @@ export default function CombinedView() {
         console.log('Map initialized successfully');
       } catch (error) {
         console.error('Error initializing map:', error);
+        if (error instanceof Error) {
+          console.error('Error details:', error.message);
+        }
       }
     }
   }, [mapRef, map, spaces, isMobile, currentView]);
