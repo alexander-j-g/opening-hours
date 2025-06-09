@@ -67,33 +67,35 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           </div>
 
           {/* Text content on the right */}
-          <div className="flex-1 min-w-0 flex flex-col justify-start py-1">
+          <div className="flex-1 min-w-0 flex flex-col justify-start py-1 pr-2">
             {/* Name and size in header */}
             <div className="flex items-start justify-between mb-1">
-              <h3 className="text-lg text-black dark:text-white font-normal">
-                {space.name}
-              </h3>
-              <div className="flex flex-col items-end gap-1">
+              <div className="flex-1 pr-4">
+                <h3 className="text-lg text-black dark:text-white font-normal">
+                  {space.name}
+                </h3>
+              </div>
+              <div className="flex flex-col items-end gap-1 flex-shrink-0">
                 {space.features?.size && (
-                  <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
+                  <span className="text-xs font-medium px-2 py-1 rounded-full whitespace-nowrap bg-[#000000] text-[#ffffff]">
                     {space.features.size} m²
                   </span>
                 )}
                 {/* Price circle */}
                 <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white bg-transparent flex flex-col items-center justify-center text-black dark:text-white">
-                  <span className="font-medium text-[12px]">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
+                  <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
                   <span className="text-[8px] leading-none">/hour</span>
                 </div>
               </div>
             </div>
 
             {/* Address */}
-            <p className="dark:text-gray-300 text-sm text-[#000000] font-normal mb-1">
+            <p className="dark:text-gray-300 text-sm text-[#000000] font-normal mb-1 pr-16">
               {space.address}
             </p>
 
             {/* Description */}
-            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2  mb-2 flex-1" style={{ lineHeight: '1' }}>
+            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2 mb-2 flex-1 pr-16" style={{ lineHeight: '1.2' }}>
               {space.description}
             </p>
 
