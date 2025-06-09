@@ -74,7 +74,7 @@ export default function MapView() {
     setShowFilters(false);
   };
 
-  const filteredSpaces = spaces.filter((space: Space) => {
+  const filteredSpaces = (spaces || []).filter((space: Space) => {
     // First apply search filter
     const matchesSearch = searchQuery === "" || 
       space.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
