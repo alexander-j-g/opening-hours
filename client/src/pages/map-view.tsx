@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import TopMenu from "../components/top-menu";
@@ -74,12 +74,10 @@ export default function MapView() {
     setShowFilters(false);
   };
 
-  const handleSearchChange = (query: string) => {
+  const handleSearchChange = useCallback((query: string) => {
     console.log('handleSearchChange called with:', query);
-    console.log('Current searchQuery before update:', searchQuery);
     setSearchQuery(query);
-    console.log('setSearchQuery called with:', query);
-  };
+  }, []);
 
   const filteredSpaces = (spaces || []).filter((space: Space) => {
     // First apply search filter
@@ -344,10 +342,7 @@ export default function MapView() {
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
         searchQuery={searchQuery}
-        onSearchChange={(query) => {
-          console.log('Direct onSearchChange called with:', query);
-          setSearchQuery(query);
-        }}
+        onSearchChange={handleSearchChange}
         showFilters={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
