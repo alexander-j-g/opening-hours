@@ -165,8 +165,6 @@ export default function CombinedView() {
   // Update markers when filtered spaces change
   useEffect(() => {
     if (!map || !window.L) return;
-    
-    console.log(`Map marker update triggered - Map: ${!!map}, Leaflet: ${!!window.L}, Spaces: ${spaces?.length || 0}, Filtered: ${filteredSpaces?.length || 0}, Search: "${searchQuery}"`);
 
     // Clear existing markers
     markers.forEach(marker => {
@@ -174,19 +172,14 @@ export default function CombinedView() {
     });
 
     if (!filteredSpaces || filteredSpaces.length === 0) {
-      console.log('No filtered spaces to display');
       setMarkers([]);
       return;
     }
-
-    console.log(`Adding ${filteredSpaces.length} markers to map`);
 
     // Add new markers for filtered spaces
     const newMarkers: any[] = [];
     filteredSpaces.forEach((space: Space) => {
       if (space.lat && space.lng) {
-        console.log(`Creating marker for space ${space.name} at coordinates: ${space.lat}, ${space.lng}`);
-        
         // Generate image URL for popup
         const imageFormats = ["png", "jpg", "jpeg"];
         const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
@@ -196,10 +189,21 @@ export default function CombinedView() {
         const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
         const nameInitials = space.name.substring(0, 3).toUpperCase();
 
-        // Try default marker first to see if it's visible
-        const marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)]).addTo(map);
-        
-        console.log(`Marker created and added to map for space ${space.name}`);
+        // Create custom icon with fallback to default
+        let marker;
+        try {
+          const customIcon = window.L.icon({
+            iconUrl: '/location-img03.png',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
+          });
+          marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)], {
+            icon: customIcon
+          }).addTo(map);
+        } catch (error) {
+          marker = window.L.marker([parseFloat(space.lat), parseFloat(space.lng)]).addTo(map);
+        }
 
         // Add click handler for custom popup
         marker.on('click', (e: any) => {
