@@ -183,8 +183,8 @@ export default function MapView() {
     const locationIcon = window.L.icon({
       iconUrl: '/location-img03.png',
       iconSize: [40, 40],
-      iconAnchor: [20, 40],
-      popupAnchor: [0, -40]
+      iconAnchor: [20, 20],
+      popupAnchor: [0, -20]
     });
 
     // Add new markers for filtered spaces
