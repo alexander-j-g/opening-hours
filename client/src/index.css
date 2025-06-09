@@ -197,11 +197,21 @@
     box-shadow: none !important;
     padding: 0 !important;
     margin: 0 !important;
+    border-radius: 0 !important;
   }
 
   .leaflet-popup-content {
     margin: 0 !important;
     padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .leaflet-popup {
+    margin-bottom: 0 !important;
+  }
+
+  .leaflet-popup-close-button {
+    display: none !important;
   }
 
 
