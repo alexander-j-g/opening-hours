@@ -326,10 +326,10 @@ export default function CombinedView() {
             </div>
           </div>
         ) : (
-          <div className="flex-1 mb-20 pt-20">
+          <div className="flex-1 pt-20">
             <div 
               ref={setMapRef}
-              className="w-full h-[calc(100vh-12rem)] border border-black z-10"
+              className="w-full h-[calc(100vh-5rem)] border border-black z-10"
               style={{ minHeight: '400px' }}
             />
           </div>
@@ -365,7 +365,7 @@ export default function CombinedView() {
           <div className="w-1/2">
             <div 
               ref={setMapRef}
-              className="w-full h-full z-10"
+              className="w-full h-[calc(100vh-5rem)] z-10"
               style={{ minHeight: '400px' }}
             />
           </div>
