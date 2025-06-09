@@ -68,7 +68,7 @@ export default function SpaceDetail() {
             {/* Image Container */}
             <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
               <div
-                className="h-48 md:h-80 flex items-center justify-center overflow-hidden border border-black"
+                className="aspect-square w-full flex items-center justify-center overflow-hidden border border-black"
                 style={{ backgroundColor }}
               >
                 <img
