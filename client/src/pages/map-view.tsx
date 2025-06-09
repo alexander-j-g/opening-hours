@@ -297,14 +297,18 @@ export default function MapView() {
         mapContainerEl.appendChild(customPopup);
 
         // Close popup when clicking elsewhere
-        const closePopup = () => {
-          customPopup.remove();
-          svg.remove();
-          mapInstanceRef.current.off('click', closePopup);
+        const closePopup = (event: any) => {
+          // Check if the click is outside the popup
+          if (!customPopup.contains(event.target)) {
+            customPopup.remove();
+            svg.remove();
+            document.removeEventListener('click', closePopup);
+          }
         };
         
+        // Add event listener to document with a small delay to prevent immediate closure
         setTimeout(() => {
-          mapInstanceRef.current.on('click', closePopup);
+          document.addEventListener('click', closePopup);
         }, 100);
       });
     });
