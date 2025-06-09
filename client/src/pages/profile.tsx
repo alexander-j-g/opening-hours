@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { LogOut, User, Mail } from "lucide-react";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import Marquee from "../components/marquee";
 
 export default function Profile() {
   const { user, isAuthenticated, isLoading } = useAuth();
@@ -69,7 +70,8 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      <div className="container mx-auto px-4 py-8">
+      <Marquee />
+      <div className="container mx-auto px-4 py-8" style={{paddingTop: '40px'}}>
         <div className="max-w-2xl mx-auto">
           <Card>
             <CardHeader className="text-center">

@@ -31,7 +31,7 @@ interface BookingWithSpace {
 export default function Bookings() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
-  const { data: bookings = [], isLoading } = useQuery({
+  const { data: bookings = [], isLoading } = useQuery<BookingWithSpace[]>({
     queryKey: ["/api/bookings/user"],
     enabled: isAuthenticated,
   });
@@ -138,7 +138,7 @@ export default function Bookings() {
             </Card>
           ) : (
             <div className="space-y-6">
-              {(bookings as Booking[]).map((booking) => (
+              {bookings.map((booking) => (
                 <Card key={booking.id} className="overflow-hidden">
                   <CardHeader>
                     <div className="flex justify-between items-start">
