@@ -72,6 +72,20 @@ export default function Booking() {
     },
   });
 
+  // Calculate hours between start and end time
+  const calculateHours = (startTime: string, endTime: string): number => {
+    const start = new Date(`2000-01-01T${startTime}:00`);
+    const end = new Date(`2000-01-01T${endTime}:00`);
+    const diffMs = end.getTime() - start.getTime();
+    return Math.max(0, diffMs / (1000 * 60 * 60));
+  };
+
+  // Watch form values to calculate total price
+  const startTime = form.watch("startTime");
+  const endTime = form.watch("endTime");
+  const hours = calculateHours(startTime, endTime);
+  const totalPrice = space ? hours * parseFloat(space.pricePerHour) : 0;
+
   const onSubmit = (data: BookingFormData) => {
     createBookingMutation.mutate(data);
   };
@@ -157,6 +171,24 @@ export default function Booking() {
                     </p>
                   )}
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Price Display */}
+          <div className="border-b border-black p-4 bg-white">
+            <div className="flex justify-between items-center">
+              <div>
+                <h3 className="font-medium text-lg text-black dark:text-white underline italic">Total Price</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {hours > 0 ? `${hours.toFixed(1)} hours × €${parseFloat(space.pricePerHour).toFixed(2)}/hour` : 'Select time to calculate price'}
+                </p>
+              </div>
+              <div className="w-16 h-16 rounded-full border-2 border-black dark:border-white flex flex-col items-center justify-center">
+                <span className="text-sm font-medium leading-none text-black dark:text-white">
+                  €{totalPrice.toFixed(2)}
+                </span>
+                <span className="text-xs leading-none text-black dark:text-white">total</span>
               </div>
             </div>
           </div>

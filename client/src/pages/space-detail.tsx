@@ -61,8 +61,17 @@ export default function SpaceDetail() {
       <div className="flex-1 overflow-y-auto pb-20 pt-20">
         <div className="space-y-0 pb-20">
           <div className="border-b border-black p-4 bg-white">
-            <h2 className="text-2xl mb-2 font-normal">{space.name}</h2>
-            <p className="text-lg">{space.address}</p>
+            <div className="flex justify-between items-start">
+              <div>
+                <h2 className="text-2xl mb-2 font-normal">{space.name}</h2>
+                <p className="text-lg">{space.address}</p>
+              </div>
+              {/* Price circle */}
+              <div className="w-16 h-16 rounded-full border-2 border-black dark:border-white flex flex-col items-center justify-center">
+                <span className="text-sm font-medium leading-none text-black dark:text-white">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
+                <span className="text-xs leading-none text-black dark:text-white">/hour</span>
+              </div>
+            </div>
           </div>
 
           {/* Desktop: Image and Content Side by Side, Mobile: Stacked */}
