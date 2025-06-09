@@ -42,33 +42,33 @@ export default function Profile() {
   }
 
   const getInitials = () => {
-    const typedUser = user as UserType;
-    const firstName = typedUser.firstName || '';
-    const lastName = typedUser.lastName || '';
+    if (!user) return 'U';
+    const firstName = user.firstName || '';
+    const lastName = user.lastName || '';
     if (firstName && lastName) {
       return `${firstName[0]}${lastName[0]}`.toUpperCase();
     }
     if (firstName) {
       return firstName[0].toUpperCase();
     }
-    if (typedUser.email) {
-      return typedUser.email[0].toUpperCase();
+    if (user.email) {
+      return user.email[0].toUpperCase();
     }
     return 'U';
   };
 
   const getDisplayName = () => {
-    const typedUser = user as UserType;
-    if (typedUser.firstName && typedUser.lastName) {
-      return `${typedUser.firstName} ${typedUser.lastName}`;
+    if (!user) return 'User';
+    if (user.firstName && user.lastName) {
+      return `${user.firstName} ${user.lastName}`;
     }
-    if (typedUser.firstName) {
-      return typedUser.firstName;
+    if (user.firstName) {
+      return user.firstName;
     }
-    if (typedUser.lastName) {
-      return typedUser.lastName;
+    if (user.lastName) {
+      return user.lastName;
     }
-    return typedUser.email?.split('@')[0] || 'User';
+    return user.email?.split('@')[0] || 'User';
   };
 
   return (
@@ -80,7 +80,7 @@ export default function Profile() {
             <CardHeader className="text-center">
               <div className="flex flex-col items-center space-y-4">
                 <Avatar className="w-20 h-20">
-                  <AvatarImage src={user.profileImageUrl || undefined} alt={getDisplayName()} />
+                  <AvatarImage src={user?.profileImageUrl || undefined} alt={getDisplayName()} />
                   <AvatarFallback className="text-lg">{getInitials()}</AvatarFallback>
                 </Avatar>
                 <div>
@@ -103,7 +103,7 @@ export default function Profile() {
                   </div>
                 </div>
 
-                {user.email && (
+                {user?.email && (
                   <div className="flex items-center space-x-3">
                     <Mail className="w-5 h-5 text-gray-500" />
                     <div>
@@ -118,7 +118,7 @@ export default function Profile() {
                   <div>
                     <p className="text-sm font-medium">Member Since</p>
                     <p className="text-sm text-gray-600">
-                      {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Recently'}
+                      {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'Recently'}
                     </p>
                   </div>
                 </div>
