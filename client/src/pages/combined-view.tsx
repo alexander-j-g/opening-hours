@@ -92,16 +92,24 @@ export default function CombinedView() {
   };
 
   const filteredSpaces = (spaces || []).filter((space: Space) => {
-    if (searchQuery && !space.name.toLowerCase().includes(searchQuery.toLowerCase()) && 
-        !space.address.toLowerCase().includes(searchQuery.toLowerCase())) {
-      return false;
+    // Search query filter
+    if (searchQuery) {
+      const searchLower = searchQuery.toLowerCase();
+      const nameMatch = space.name.toLowerCase().includes(searchLower);
+      const addressMatch = space.address.toLowerCase().includes(searchLower);
+      if (!nameMatch && !addressMatch) {
+        console.log(`Space ${space.name} filtered out by search: "${searchQuery}"`);
+        return false;
+      }
     }
 
+    // Feature filters
     for (const [category, categoryFilters] of Object.entries(filters)) {
       for (const [field, value] of Object.entries(categoryFilters)) {
         if (value && value !== "any") {
           const spaceValue = (space as any)[category]?.[field];
           if (spaceValue !== value) {
+            console.log(`Space ${space.name} filtered out by ${category}.${field}: expected ${value}, got ${spaceValue}`);
             return false;
           }
         }
@@ -110,6 +118,8 @@ export default function CombinedView() {
 
     return true;
   });
+
+  console.log(`Filtering: ${spaces?.length || 0} total spaces, ${filteredSpaces.length} after filters, search: "${searchQuery}"`);
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
@@ -156,14 +166,22 @@ export default function CombinedView() {
 
   // Update markers when filtered spaces change
   useEffect(() => {
-    if (!map || !window.L || !filteredSpaces) return;
-
-    console.log(`Updating map with ${filteredSpaces.length} filtered spaces`);
+    if (!map || !window.L) return;
+    
+    console.log(`Map marker update triggered - Map: ${!!map}, Leaflet: ${!!window.L}, Spaces: ${spaces?.length || 0}, Filtered: ${filteredSpaces?.length || 0}, Search: "${searchQuery}"`);
 
     // Clear existing markers
     markers.forEach(marker => {
       map.removeLayer(marker);
     });
+
+    if (!filteredSpaces || filteredSpaces.length === 0) {
+      console.log('No filtered spaces to display');
+      setMarkers([]);
+      return;
+    }
+
+    console.log(`Adding ${filteredSpaces.length} markers to map`);
 
     // Create custom icon
     const customIcon = window.L.icon({
@@ -303,7 +321,7 @@ export default function CombinedView() {
     });
 
     setMarkers(newMarkers);
-  }, [map, filteredSpaces]);
+  }, [map, filteredSpaces, searchQuery, spaces]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
