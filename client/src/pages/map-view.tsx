@@ -310,19 +310,28 @@ export default function MapView() {
         mapContainerEl.appendChild(svg);
         mapContainerEl.appendChild(customPopup);
 
-        // Close popup when clicking elsewhere
+        // Close popup when clicking elsewhere or dragging map
         const closePopup = (event: any) => {
           // Check if the click is outside the popup
           if (!customPopup.contains(event.target)) {
             customPopup.remove();
             svg.remove();
             document.removeEventListener('click', closePopup);
+            mapInstanceRef.current.off('dragstart', closePopupOnDrag);
           }
         };
         
-        // Add event listener to document with a small delay to prevent immediate closure
+        const closePopupOnDrag = () => {
+          customPopup.remove();
+          svg.remove();
+          document.removeEventListener('click', closePopup);
+          mapInstanceRef.current.off('dragstart', closePopupOnDrag);
+        };
+        
+        // Add event listeners with a small delay to prevent immediate closure
         setTimeout(() => {
           document.addEventListener('click', closePopup);
+          mapInstanceRef.current.on('dragstart', closePopupOnDrag);
         }, 100);
       });
     });
