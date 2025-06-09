@@ -204,20 +204,18 @@ export default function MapView() {
       // Detect dark mode
       const isDarkMode = document.documentElement.classList.contains('dark');
       const borderColor = isDarkMode ? 'white' : 'black';
-      const bgColor = isDarkMode ? 'black' : 'white';
-      const textBgColor = isDarkMode ? 'white' : 'black';
-      const textColor = isDarkMode ? 'black' : 'white';
+      const textColor = isDarkMode ? 'white' : 'black';
 
       const popupContent = 
-        '<div style="font-family: \'Times New Roman\', serif; background: ' + bgColor + '; border: 8px solid ' + borderColor + '; width: 280px; position: relative;">' +
-          '<div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ' + textBgColor + '; color: ' + textColor + '; padding: 8px 16px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">' +
+        '<div style="font-family: \'Times New Roman\', serif; border: 8px solid ' + borderColor + '; width: 240px; height: 240px; position: relative; background: transparent;">' +
+          '<div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ' + borderColor + '; color: ' + textColor + '; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">' +
             safeAddress +
           '</div>' +
-          '<div style="width: 100%; height: 200px; margin-top: 30px; overflow: hidden;">' +
+          '<div style="width: 100%; height: 100%; overflow: hidden;">' +
             '<img src="' + spaceImageUrl + '" alt="' + safeName + '" style="width: 100%; height: 100%; object-fit: cover;" ' +
-                 'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: ' + (isDarkMode ? 'white' : 'black') + '; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ' + backgroundColor + ';\\\'>' + nameInitials + '</span>\';" />' +
+                 'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: ' + textColor + '; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ' + backgroundColor + ';\\\'>' + nameInitials + '</span>\';" />' +
           '</div>' +
-          '<div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ' + textBgColor + '; color: ' + textColor + '; padding: 8px 16px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">' +
+          '<div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ' + borderColor + '; color: ' + textColor + '; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">' +
             safeName +
           '</div>' +
         '</div>';
