@@ -67,7 +67,7 @@ export default function SpaceDetail() {
                 <p className="text-lg">{space.address}</p>
               </div>
               {/* Price circle */}
-              <div className="w-16 h-16 rounded-full border-2 border-black dark:border-white flex flex-col items-center justify-center">
+              <div className="w-16 h-16 rounded-full flex flex-col items-center justify-center">
                 <span className="text-sm font-medium leading-none text-black dark:text-white">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
                 <span className="text-xs leading-none text-black dark:text-white">/hour</span>
               </div>
