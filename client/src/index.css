@@ -282,11 +282,6 @@
     background: none !important;
     border: none !important;
   }
-
-  /* Force circular border radius for price circles */
-  .price-circle {
-    border-radius: 50% !important;
-  }
 }
 
 @layer components {
