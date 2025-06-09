@@ -29,10 +29,16 @@ export default function Landing() {
             <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
               {/* Main text - large and cursive */}
               <h1 className="text-lg md:text-5xl font-serif mb-8 text-black dark:text-white leading-tight">
+                <br />
+                <br />
                 There's palaces everywhere for those with eyes to see.
   
                 <br />
                 What are you going to do?
+                <br />
+                <br />
+                <br />
+
               </h1>
 
               {/* Explore button */}
