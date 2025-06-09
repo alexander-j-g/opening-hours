@@ -219,14 +219,14 @@ export default function CombinedView() {
 
                 // Create popup content
                 customPopup.innerHTML = `
-                  <div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ${borderColor}; color: ${textColor}; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+                  <div style="position: absolute; top: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
                     ${safeAddress}
                   </div>
                   <div style="width: 100%; height: 100%; overflow: hidden;">
                     <img src="${spaceImageUrl}" alt="${safeName}" style="width: 100%; height: 100%; object-fit: cover;" 
-                         onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\\'color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};\\>'>${nameInitials}</span>';" />
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color: ${textColor}; font-weight: normal; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ${backgroundColor};&quot;>${nameInitials}</span>';" />
                   </div>
-                  <div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ${borderColor}; color: ${textColor}; padding: 4px 8px; font-size: 11px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
+                  <div style="position: absolute; bottom: -6px; left: -6px; right: -6px; background: ${borderColor}; color: ${textColor}; padding: 3px 6px; font-size: 10px; font-weight: normal; text-transform: uppercase; letter-spacing: 0.5px;">
                     ${safeName}
                   </div>
                 `;
