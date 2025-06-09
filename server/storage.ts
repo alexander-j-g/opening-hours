@@ -58,7 +58,7 @@ export class DatabaseStorage implements IStorage {
 
   // Spaces
   async getSpaces(): Promise<Space[]> {
-    return await db.select().from(spaces);
+    return await db.select().from(spaces).where(eq(spaces.isVisible, true));
   }
 
   async getSpace(id: number): Promise<Space | undefined> {
@@ -74,7 +74,7 @@ export class DatabaseStorage implements IStorage {
     return space;
   }
 
-  async updateSpace(id: number, data: Partial<InsertSpace & { images?: string[] }>): Promise<Space | undefined> {
+  async updateSpace(id: number, data: Partial<InsertSpace & { images?: string[]; isVisible?: boolean }>): Promise<Space | undefined> {
     const updateData: any = {
       ...data,
       updatedAt: new Date()
@@ -191,6 +191,7 @@ export async function seedDatabase() {
           dates: ["2024-01-15", "2024-01-16", "2024-01-17"],
           hours: "9:00-18:00"
         },
+        isVisible: true,
         categories: {
           powerSupply: "standard",
           waterAccess: "basic-tap",

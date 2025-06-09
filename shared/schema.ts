@@ -60,6 +60,7 @@ export const spaces = pgTable("spaces", {
     assemblyWork: string;
   }>().notNull(),
   description: text("description").notNull(),
+  isVisible: boolean("is_visible").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
