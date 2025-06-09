@@ -28,15 +28,16 @@ export default function Landing() {
             {/* Bottom half with content */}
             <div className="flex-1 flex flex-col items-center justify-center text-center px-6">
               {/* Main text - large and cursive */}
-              <h1 className="text-4xl md:text-5xl font-serif italic mb-8 text-black dark:text-white leading-tight">
-                Breaking things open,
+              <h1 className="text-lg md:text-5xl font-serif mb-8 text-black dark:text-white leading-tight">
+                There's palaces everywhere for those with eyes to see.
+  
                 <br />
-                breaking worlds open.
+                What are you going to do?
               </h1>
 
               {/* Explore button */}
               <Link href="/time">
-                <button className="citybee-button px-8 py-4 text-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                <button className="citybee-button px-8 py-4 text-lg hover:bg-black-100 dark:hover:bg-gray-800 transition-colors duration-200">
                   Explore Spaces
                 </button>
               </Link>
@@ -46,8 +47,8 @@ export default function Landing() {
       </div>
       {/* Small descriptive text fixed at bottom */}
       <div className="absolute bottom-0 left-0 right-0 text-center px-6 pb-4 z-10">
-        <div className="text-sm md:text-base text-gray-600 dark:text-gray-300 leading-relaxed max-w-md mx-auto">
-          <p>Turn Empty Spaces Into Opportunities</p>
+        <div className="text-sm md:text-base text-black dark:text-white leading-relaxed max-w-md mx-auto">
+          <p>Building a machinic infrastructure of the common.</p>
           <p>Rent by the hour, not the year.</p>
           <p>Transform your unused property into income.</p>
           <p>Making space work for everyone.</p>
