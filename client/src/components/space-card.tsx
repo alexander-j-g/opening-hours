@@ -101,7 +101,8 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
               overflow: 'hidden',
-              lineHeight: '1.2'
+              lineHeight: '1.3',
+              maxHeight: '2.6em'
             }}>
               {space.description}
             </div>
