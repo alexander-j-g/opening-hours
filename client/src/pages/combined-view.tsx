@@ -304,7 +304,7 @@ export default function CombinedView() {
       {/* Mobile view - stacked layout */}
       <div className="md:hidden">
         {currentView === "time" ? (
-          <div className="flex-1 overflow-y-auto pt-20 pb-32">
+          <div className="flex-1 overflow-y-auto pt-20 pb-40">
             <div className="space-y-0">
               {isLoading ? (
                 <div className="text-center py-8">
@@ -340,7 +340,7 @@ export default function CombinedView() {
         <div className="flex-1 overflow-y-auto pb-20 pt-20 flex h-[calc(100vh-5rem)]">
           {/* Time View - Left Side */}
           <div className="w-1/2 border-r border-black overflow-y-auto">
-            <div className="space-y-0 pb-24">
+            <div className="space-y-0 pb-32">
               {isLoading ? (
                 <div className="text-center py-8">
                   <p className="text-lg">Loading spaces...</p>
