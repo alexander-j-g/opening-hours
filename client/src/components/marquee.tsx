@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 const quotes = [
@@ -9,22 +10,14 @@ const quotes = [
 ];
 
 export default function Marquee() {
-  const [currentQuote, setCurrentQuote] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentQuote((prev) => (prev + 1) % quotes.length);
-    }, 12000); // Change quote every 12 seconds
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <div className="w-full bg-black text-white overflow-hidden whitespace-nowrap relative z-10">
       <div className="animate-marquee inline-block py-2 text-sm font-normal">
-        <span className="px-4">
-          {quotes[currentQuote]}
-        </span>
+        {quotes.map((quote, index) => (
+          <span key={index} className="px-8">
+            {quote}
+          </span>
+        ))}
       </div>
     </div>
   );
