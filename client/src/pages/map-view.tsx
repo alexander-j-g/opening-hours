@@ -220,7 +220,7 @@ export default function MapView() {
 
         // Create custom popup element
         const customPopup = document.createElement('div');
-        customPopup.className = 'custom-popup';
+        customPopup.setAttribute('class', 'custom-popup');
         customPopup.style.cssText = `
           position: absolute;
           left: ${markerPoint.x - 120}px;
@@ -249,7 +249,7 @@ export default function MapView() {
 
         // Create connecting line (SVG)
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.className = 'custom-popup-line';
+        svg.setAttribute('class', 'custom-popup-line');
         svg.style.cssText = `
           position: absolute;
           left: 0;
@@ -261,10 +261,10 @@ export default function MapView() {
         `;
         
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', markerPoint.x);
-        line.setAttribute('y1', markerPoint.y);
-        line.setAttribute('x2', markerPoint.x);
-        line.setAttribute('y2', markerPoint.y - 110);
+        line.setAttribute('x1', markerPoint.x.toString());
+        line.setAttribute('y1', markerPoint.y.toString());
+        line.setAttribute('x2', markerPoint.x.toString());
+        line.setAttribute('y2', (markerPoint.y - 110).toString());
         line.setAttribute('stroke', borderColor);
         line.setAttribute('stroke-width', '2');
         
