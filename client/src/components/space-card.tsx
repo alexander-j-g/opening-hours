@@ -69,7 +69,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
           {/* Text content on the right */}
           <div className="flex-1 min-w-0 flex flex-col justify-start py-1 relative">
             {/* Price circle - positioned absolutely in top right */}
-            <div className="absolute top-0 right-0 w-12 h-12 rounded-full border-2 border-black dark:border-white bg-transparent flex flex-col items-center justify-center text-black dark:text-white z-5">
+            <div className="absolute top-0 right-0 w-12 h-12 rounded-full bg-transparent flex flex-col items-center justify-center text-black dark:text-white z-5">
               <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
               <span className="text-[8px] leading-none">/hour</span>
             </div>
