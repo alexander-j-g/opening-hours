@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -91,35 +91,33 @@ export default function CombinedView() {
     setShowFilters(false);
   };
 
-  const filteredSpaces = (spaces || []).filter((space: Space) => {
-    // Search query filter
-    if (searchQuery) {
-      const searchLower = searchQuery.toLowerCase();
-      const nameMatch = space.name.toLowerCase().includes(searchLower);
-      const addressMatch = space.address.toLowerCase().includes(searchLower);
-      if (!nameMatch && !addressMatch) {
-        console.log(`Space ${space.name} filtered out by search: "${searchQuery}"`);
-        return false;
+  const filteredSpaces = useMemo(() => {
+    return (spaces || []).filter((space: Space) => {
+      // Search query filter
+      if (searchQuery) {
+        const searchLower = searchQuery.toLowerCase();
+        const nameMatch = space.name.toLowerCase().includes(searchLower);
+        const addressMatch = space.address.toLowerCase().includes(searchLower);
+        if (!nameMatch && !addressMatch) {
+          return false;
+        }
       }
-    }
 
-    // Feature filters
-    for (const [category, categoryFilters] of Object.entries(filters)) {
-      for (const [field, value] of Object.entries(categoryFilters)) {
-        if (value && value !== "any") {
-          const spaceValue = (space as any)[category]?.[field];
-          if (spaceValue !== value) {
-            console.log(`Space ${space.name} filtered out by ${category}.${field}: expected ${value}, got ${spaceValue}`);
-            return false;
+      // Feature filters
+      for (const [category, categoryFilters] of Object.entries(filters)) {
+        for (const [field, value] of Object.entries(categoryFilters)) {
+          if (value && value !== "any") {
+            const spaceValue = (space as any)[category]?.[field];
+            if (spaceValue !== value) {
+              return false;
+            }
           }
         }
       }
-    }
 
-    return true;
-  });
-
-  console.log(`Filtering: ${spaces?.length || 0} total spaces, ${filteredSpaces.length} after filters, search: "${searchQuery}"`);
+      return true;
+    });
+  }, [spaces, searchQuery, filters]);
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
@@ -321,7 +319,7 @@ export default function CombinedView() {
     });
 
     setMarkers(newMarkers);
-  }, [map, filteredSpaces, searchQuery, spaces]);
+  }, [map, filteredSpaces]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
