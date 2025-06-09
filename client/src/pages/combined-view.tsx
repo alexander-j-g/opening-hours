@@ -169,7 +169,7 @@ export default function CombinedView() {
               // Detect dark mode
               const isDarkMode = document.documentElement.classList.contains('dark');
               const borderColor = isDarkMode ? 'black' : 'white';
-              const textColor = isDarkMode ? 'black' : 'white';
+              const textColor = isDarkMode ? 'white' : 'black';
 
               const popupContent = 
                 '<div style="font-family: \'Times New Roman\', serif; border: 8px solid ' + borderColor + '; width: 240px; height: 240px; position: relative; background: transparent;">' +
