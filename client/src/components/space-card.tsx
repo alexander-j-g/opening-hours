@@ -68,14 +68,9 @@ export default function SpaceCard({ space }: SpaceCardProps) {
 
           {/* Text content on the right */}
           <div className="flex-1 min-w-0 flex flex-col justify-start py-1 relative">
-            {/* Price circle - positioned absolutely in top right */}
-            <div className="absolute top-0 right-0 w-12 h-12 rounded-full bg-transparent flex flex-col items-center justify-center text-black dark:text-white z-5">
-              <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
-              <span className="text-[8px] leading-none">/hour</span>
-            </div>
 
             {/* Name and size in header */}
-            <div className="flex items-start justify-between mb-1 pr-14">
+            <div className="flex items-start justify-between mb-1">
               <div className="flex-1">
                 <h3 className="text-lg text-black dark:text-white font-normal">
                   {space.name}
@@ -87,16 +82,20 @@ export default function SpaceCard({ space }: SpaceCardProps) {
                     {space.features.size} m²
                   </span>
                 )}
+                <div className="w-12 h-12 rounded-full bg-transparent flex flex-col items-center justify-center text-black dark:text-white z-5">
+                  <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
+                  <span className="text-[8px] leading-none">/hour</span>
+                </div>
               </div>
             </div>
 
             {/* Address */}
-            <p className="dark:text-gray-300 text-sm text-[#000000] font-normal mb-1 pr-14">
+            <p className="dark:text-gray-300 text-sm text-[#000000] font-normal mb-1">
               {space.address}
             </p>
 
             {/* Description */}
-            <div className="text-gray-800 dark:text-gray-200 text-sm mb-2 flex-1 pr-14" style={{ 
+            <div className="text-gray-800 dark:text-gray-200 text-sm mb-2 flex-1" style={{ 
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
