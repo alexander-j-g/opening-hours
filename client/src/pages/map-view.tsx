@@ -201,17 +201,25 @@ export default function MapView() {
       const safeAddress = space.address.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
       const nameInitials = space.name.substring(0, 3).toUpperCase();
 
+      // Detect dark mode
+      const isDarkMode = document.documentElement.classList.contains('dark');
+      const borderColor = isDarkMode ? 'white' : 'black';
+      const bgColor = isDarkMode ? 'black' : 'white';
+      const textBgColor = isDarkMode ? 'white' : 'black';
+      const textColor = isDarkMode ? 'black' : 'white';
+
       const popupContent = 
-        '<div style="font-family: \'Times New Roman\', serif; background: white; padding: 2px; width: 200px;">' +
-          '<div style="width: 100%; height: 80px; background-color: ' + backgroundColor + '; margin-bottom: 2px; overflow: hidden;">' +
-            '<img src="' + spaceImageUrl + '" alt="' + safeName + '" style="width: 100%; height: 100%; object-fit: cover;" ' +
-                 'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%;\\\'>' + nameInitials + '</span>\';" />' +
+        '<div style="font-family: \'Times New Roman\', serif; background: ' + bgColor + '; border: 8px solid ' + borderColor + '; width: 280px; position: relative;">' +
+          '<div style="position: absolute; top: -8px; left: -8px; right: -8px; background: ' + textBgColor + '; color: ' + textColor + '; padding: 8px 16px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">' +
+            safeAddress +
           '</div>' +
-          '<h4 style="font-weight: bold; margin: 0 0 1px 0; font-size: 14px; padding: 0 2px;">' + safeName + '</h4>' +
-          '<p style="font-size: 11px; margin: 0 0 2px 0; color: #666; padding: 0 2px;">' + safeAddress + '</p>' +
-          '<button onclick="window.location.href=\'/space/' + space.id + '\'" style="background: white; color: black; padding: 2px 4px; font-size: 12px; cursor: pointer; width: 100%; border: none;">' +
-            'View Details' +
-          '</button>' +
+          '<div style="width: 100%; height: 200px; margin-top: 30px; overflow: hidden;">' +
+            '<img src="' + spaceImageUrl + '" alt="' + safeName + '" style="width: 100%; height: 100%; object-fit: cover;" ' +
+                 'onerror="this.style.display=\'none\'; this.parentElement.innerHTML=\'<span style=\\\'color: ' + (isDarkMode ? 'white' : 'black') + '; font-weight: bold; display: flex; align-items: center; justify-content: center; height: 100%; background-color: ' + backgroundColor + ';\\\'>' + nameInitials + '</span>\';" />' +
+          '</div>' +
+          '<div style="position: absolute; bottom: -8px; left: -8px; right: -8px; background: ' + textBgColor + '; color: ' + textColor + '; padding: 8px 16px; font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">' +
+            safeName +
+          '</div>' +
         '</div>';
 
       marker.bindPopup(popupContent);
