@@ -60,6 +60,7 @@ export const spaces = pgTable("spaces", {
     assemblyWork: string;
   }>().notNull(),
   description: text("description").notNull(),
+  pricePerHour: decimal("price_per_hour", { precision: 8, scale: 3 }).notNull().default("4.333"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });

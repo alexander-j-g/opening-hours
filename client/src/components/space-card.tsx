@@ -73,11 +73,18 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               <h3 className="text-lg text-black dark:text-white font-normal">
                 {space.name}
               </h3>
-              {space.features?.size && (
-                <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
-                  {space.features.size} m²
-                </span>
-              )}
+              <div className="flex flex-col items-end gap-1">
+                {space.features?.size && (
+                  <span className="text-xs font-medium px-2 py-1 rounded-full ml-2 whitespace-nowrap bg-[#000000] text-[#ffffff]">
+                    {space.features.size} m²
+                  </span>
+                )}
+                {/* Price circle */}
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex flex-col items-center justify-center text-white">
+                  <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
+                  <span className="text-[8px] leading-none">/hour</span>
+                </div>
+              </div>
             </div>
 
             {/* Address */}
