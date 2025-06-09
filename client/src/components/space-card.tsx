@@ -86,7 +86,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             </p>
 
             {/* Description */}
-            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-1  mb-2 flex-1" style={{ lineHeight: '1' }}>
+            <p className="text-gray-800 dark:text-gray-200 text-sm line-clamp-2  mb-2 flex-1" style={{ lineHeight: '1' }}>
               {space.description}
             </p>
 
