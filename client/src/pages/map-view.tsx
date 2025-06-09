@@ -75,8 +75,10 @@ export default function MapView() {
   };
 
   const handleSearchChange = (query: string) => {
-    console.log('Search input changed to:', query);
+    console.log('handleSearchChange called with:', query);
+    console.log('Current searchQuery before update:', searchQuery);
     setSearchQuery(query);
+    console.log('setSearchQuery called with:', query);
   };
 
   const filteredSpaces = (spaces || []).filter((space: Space) => {
