@@ -344,7 +344,10 @@ export default function MapView() {
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
         searchQuery={searchQuery}
-        onSearchChange={handleSearchChange}
+        onSearchChange={(query) => {
+          console.log('Direct onSearchChange called with:', query);
+          setSearchQuery(query);
+        }}
         showFilters={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
