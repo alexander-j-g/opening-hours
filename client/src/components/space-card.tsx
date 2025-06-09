@@ -80,7 +80,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
                   </span>
                 )}
                 {/* Price circle */}
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex flex-col items-center justify-center text-white">
+                <div className="w-12 h-12 rounded-full border-2 border-black dark:border-white bg-transparent flex flex-col items-center justify-center text-black dark:text-white">
                   <span className="text-[10px] font-medium leading-none">€{parseFloat(space.pricePerHour).toFixed(2)}</span>
                   <span className="text-[8px] leading-none">/hour</span>
                 </div>
