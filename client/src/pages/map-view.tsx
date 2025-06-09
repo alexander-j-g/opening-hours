@@ -74,6 +74,11 @@ export default function MapView() {
     setShowFilters(false);
   };
 
+  const handleSearchChange = (query: string) => {
+    console.log('Search input changed to:', query);
+    setSearchQuery(query);
+  };
+
   const filteredSpaces = (spaces || []).filter((space: Space) => {
     // First apply search filter
     const matchesSearch = searchQuery === "" || 
@@ -337,7 +342,7 @@ export default function MapView() {
         onToggleView={handleToggleView}
         onToggleFilters={handleToggleFilters}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         showFilters={showFilters}
         filters={filters}
         onFilterChange={handleFilterChange}
