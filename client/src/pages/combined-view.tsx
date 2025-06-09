@@ -89,7 +89,7 @@ export default function CombinedView() {
     setShowFilters(false);
   };
 
-  const filteredSpaces = spaces?.filter((space: Space) => {
+  const filteredSpaces = (spaces || []).filter((space: Space) => {
     if (searchQuery && !space.name.toLowerCase().includes(searchQuery.toLowerCase()) && 
         !space.address.toLowerCase().includes(searchQuery.toLowerCase())) {
       return false;
@@ -107,7 +107,7 @@ export default function CombinedView() {
     }
 
     return true;
-  }) || [];
+  });
 
   // Initialize map for desktop view or mobile map view
   useEffect(() => {
