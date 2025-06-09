@@ -132,10 +132,10 @@ export default function MapView() {
   }, []);
 
   useEffect(() => {
-    if (mapInstanceRef.current && filteredSpaces.length > 0) {
+    if (mapInstanceRef.current && spaces.length > 0) {
       updateMapMarkers();
     }
-  }, [filteredSpaces]);
+  }, [filteredSpaces, searchQuery]);
 
   const initializeMap = () => {
     if (!window.L || !mapRef.current || mapInstanceRef.current) return;
