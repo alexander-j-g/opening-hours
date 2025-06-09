@@ -20,7 +20,7 @@ export default function Marquee() {
   }, []);
 
   return (
-    <div className="w-full bg-black text-white overflow-hidden whitespace-nowrap relative z-50">
+    <div className="w-full bg-black text-white overflow-hidden whitespace-nowrap relative z-10">
       <div className="animate-marquee inline-block py-2 text-sm font-normal">
         <span className="px-4">
           {quotes[currentQuote]}

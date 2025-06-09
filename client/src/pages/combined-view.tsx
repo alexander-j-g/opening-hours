@@ -364,7 +364,7 @@ export default function CombinedView() {
       {/* Mobile view - stacked layout */}
       <div className="md:hidden">
         {currentView === "time" ? (
-          <div className="flex-1 overflow-y-auto pt-20 pb-40">
+          <div className="flex-1 overflow-y-auto pt-28 pb-40">
             <div className="space-y-0">
               {isLoading ? (
                 <div className="text-center py-8">
@@ -386,7 +386,7 @@ export default function CombinedView() {
             </div>
           </div>
         ) : (
-          <div className="flex-1 pt-20">
+          <div className="flex-1 pt-28">
             <div 
               ref={setMapRef}
               className="w-full h-[calc(100vh-5rem)] border border-black z-10"
@@ -398,7 +398,7 @@ export default function CombinedView() {
       {/* Desktop view - side by side layout */}
       <div className="hidden md:block">
         {/* Time View - Left Side */}
-        <div className="w-1/2 border-r border-black overflow-y-auto pt-20 pb-32 fixed left-0 top-0 h-full">
+        <div className="w-1/2 border-r border-black overflow-y-auto pt-28 pb-32 fixed left-0 top-0 h-full">
           <div className="space-y-0">
             {isLoading ? (
               <div className="text-center py-8">
@@ -424,7 +424,7 @@ export default function CombinedView() {
         <div className="w-1/2 fixed right-0 top-0 h-full">
           <div 
             ref={setMapRef}
-            className="w-full h-full pt-20"
+            className="w-full h-full pt-28"
             style={{ minHeight: '400px' }}
           />
         </div>
