@@ -150,7 +150,7 @@ export default function SpaceDetail() {
                       onClick={() => setCurrentImageIndex((prev) => 
                         prev === 0 ? availableImages.length - 1 : prev - 1
                       )}
-                      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90"
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white p-2 rounded-full hover:bg-black/90 bg-[#00000000]"
                     >
                       ←
                     </button>
