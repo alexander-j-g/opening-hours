@@ -23,6 +23,43 @@ export default function SpaceDetail() {
     enabled: !!spaceId,
   });
 
+  // Define possible images for slideshow including floorplans - moved before early returns
+  const baseUrl = window.location.protocol + "//" + window.location.host;
+  const imageOptions = space ? [
+    `${baseUrl}/images/spaces/space-${space.id}.png`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpg`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
+  ] : [];
+
+  // Test which images are available - always called
+  useEffect(() => {
+    if (!space) return;
+    
+    const testImages = async () => {
+      const results = await Promise.all(
+        imageOptions.map(async (url) => {
+          try {
+            const response = await fetch(url, { method: 'HEAD' });
+            return response.ok;
+          } catch {
+            return false;
+          }
+        })
+      );
+      setImagesLoaded(results);
+    };
+    
+    testImages();
+  }, [space?.id, imageOptions.length]);
+
+  // Get available images
+  const availableImages = imageOptions.filter((_, index) => imagesLoaded[index]);
+  const currentImageUrl = availableImages[currentImageIndex] || (imageOptions[0] || '');
+  const backgroundColor = space ? `hsl(${(space.id * 137.5) % 360}, 70%, 85%)` : '#f5f5f5';
+
   if (isLoading) {
     return (
       <div className="page-container justify-center items-center">
@@ -43,41 +80,6 @@ export default function SpaceDetail() {
       </div>
     );
   }
-
-  // Define possible images for slideshow including floorplans
-  const baseUrl = window.location.protocol + "//" + window.location.host;
-  const imageOptions = [
-    `${baseUrl}/images/spaces/space-${space.id}.png`,
-    `${baseUrl}/images/spaces/space-${space.id}.jpg`,
-    `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
-    `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
-    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
-    `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
-  ];
-
-  // Test which images are available
-  useEffect(() => {
-    const testImages = async () => {
-      const results = await Promise.all(
-        imageOptions.map(async (url) => {
-          try {
-            const response = await fetch(url, { method: 'HEAD' });
-            return response.ok;
-          } catch {
-            return false;
-          }
-        })
-      );
-      setImagesLoaded(results);
-    };
-    
-    testImages();
-  }, [space.id]);
-
-  // Get available images
-  const availableImages = imageOptions.filter((_, index) => imagesLoaded[index]);
-  const currentImageUrl = availableImages[currentImageIndex] || imageOptions[0];
-  const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white">
