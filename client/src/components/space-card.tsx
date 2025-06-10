@@ -48,16 +48,16 @@ export default function SpaceCard({ space }: SpaceCardProps) {
   const availableImages = imageOptions.filter((_, index) => imagesLoaded[index]);
   const currentImageUrl = availableImages[currentImageIndex] || imageOptions[0];
 
-  // Auto-advance slideshow every 3 seconds if multiple images
-  useEffect(() => {
-    if (availableImages.length > 1) {
-      const interval = setInterval(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % availableImages.length);
-      }, 3000);
-      
-      return () => clearInterval(interval);
-    }
-  }, [availableImages.length]);
+  // Auto-advance slideshow disabled
+  // useEffect(() => {
+  //   if (availableImages.length > 1) {
+  //     const interval = setInterval(() => {
+  //       setCurrentImageIndex((prev) => (prev + 1) % availableImages.length);
+  //     }, 3000);
+  //     
+  //     return () => clearInterval(interval);
+  //   }
+  // }, [availableImages.length]);
 
   return (
     <Link href={`/space/${space.id}`}>
