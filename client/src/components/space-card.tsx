@@ -30,12 +30,12 @@ export default function SpaceCard({ space }: SpaceCardProps) {
     const testImages = async () => {
       const results = await Promise.all(
         imageOptions.map(async (url) => {
-          try {
-            const response = await fetch(url, { method: 'HEAD' });
-            return response.ok;
-          } catch {
-            return false;
-          }
+          return new Promise<boolean>((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = url;
+          });
         })
       );
       setImagesLoaded(results);
