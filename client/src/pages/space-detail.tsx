@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useParams } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
@@ -9,6 +10,8 @@ import { spacesApi } from "../lib/api";
 export default function SpaceDetail() {
   const { id } = useParams();
   const spaceId = parseInt(id || "0");
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [imagesLoaded, setImagesLoaded] = useState<boolean[]>([]);
 
   const {
     data: space,
@@ -41,9 +44,39 @@ export default function SpaceDetail() {
     );
   }
 
-  // Generate image URL for this space
-  const imageFormats = ["png", "jpg", "jpeg"];
-  const spaceImageUrl = `/images/spaces/space-${space.id}.${imageFormats[0]}`;
+  // Define possible images for slideshow including floorplans
+  const baseUrl = window.location.protocol + "//" + window.location.host;
+  const imageOptions = [
+    `${baseUrl}/images/spaces/space-${space.id}.png`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpg`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
+  ];
+
+  // Test which images are available
+  useEffect(() => {
+    const testImages = async () => {
+      const results = await Promise.all(
+        imageOptions.map(async (url) => {
+          try {
+            const response = await fetch(url, { method: 'HEAD' });
+            return response.ok;
+          } catch {
+            return false;
+          }
+        })
+      );
+      setImagesLoaded(results);
+    };
+    
+    testImages();
+  }, [space.id]);
+
+  // Get available images
+  const availableImages = imageOptions.filter((_, index) => imagesLoaded[index]);
+  const currentImageUrl = availableImages[currentImageIndex] || imageOptions[0];
   const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
   return (

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import type { Space } from "@shared/schema";
 
@@ -6,64 +7,114 @@ interface SpaceCardProps {
 }
 
 export default function SpaceCard({ space }: SpaceCardProps) {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [imagesLoaded, setImagesLoaded] = useState<boolean[]>([]);
+
   // Generate a unique color for each space as fallback
   const backgroundColor = `hsl(${(space.id * 137.5) % 360}, 70%, 85%)`;
 
-  // Try multiple image formats - will fallback through these options
-  const imageFormats = ["png", "jpg", "jpeg"];
   const baseUrl = window.location.protocol + "//" + window.location.host;
-  // Always try local files first - ignore database image URLs
-  const spaceImageUrl = `${baseUrl}/images/spaces/space-${space.id}.${imageFormats[0]}`;
+  
+  // Define possible images for slideshow
+  const imageOptions = [
+    `${baseUrl}/images/spaces/space-${space.id}.png`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpg`,
+    `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
+    `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
+  ];
+
+  // Test which images are available
+  useEffect(() => {
+    const testImages = async () => {
+      const results = await Promise.all(
+        imageOptions.map(async (url) => {
+          try {
+            const response = await fetch(url, { method: 'HEAD' });
+            return response.ok;
+          } catch {
+            return false;
+          }
+        })
+      );
+      setImagesLoaded(results);
+    };
+    
+    testImages();
+  }, [space.id]);
+
+  // Get available images
+  const availableImages = imageOptions.filter((_, index) => imagesLoaded[index]);
+  const currentImageUrl = availableImages[currentImageIndex] || imageOptions[0];
+
+  // Auto-advance slideshow every 3 seconds if multiple images
+  useEffect(() => {
+    if (availableImages.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentImageIndex((prev) => (prev + 1) % availableImages.length);
+      }, 3000);
+      
+      return () => clearInterval(interval);
+    }
+  }, [availableImages.length]);
 
   return (
     <Link href={`/space/${space.id}`}>
       <div className="border-b border-black dark:border-white p-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-black">
         <div className="flex gap-4 h-32 md:h-40">
-          {/* Full height image on the left */}
+          {/* Full height image on the left with slideshow */}
           <div
-            className="w-32 md:w-40 h-full flex-shrink-0 flex items-center justify-center overflow-hidden border border-black"
+            className="w-32 md:w-40 h-full flex-shrink-0 flex items-center justify-center overflow-hidden border border-black relative"
             style={{ backgroundColor }}
           >
             <img
-              src={spaceImageUrl}
+              src={currentImageUrl}
               alt={space.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-opacity duration-300"
               onLoad={() => {
                 console.log(
-                  `Image loaded for space ${space.id}: ${spaceImageUrl}`,
+                  `Image loaded for space ${space.id}: ${currentImageUrl}`,
                 );
               }}
               onError={(e) => {
                 console.log(
                   `Image failed for space ${space.id}: ${e.currentTarget.src}`,
                 );
-                // Try next image format
-                const currentSrc = e.currentTarget.src;
-                const currentFormat = currentSrc.split(".").pop();
-                const currentFormatIndex = imageFormats.indexOf(
-                  currentFormat || "",
-                );
-
-                if (currentFormatIndex < imageFormats.length - 1) {
-                  // Try next format
-                  const nextFormat = imageFormats[currentFormatIndex + 1];
-                  console.log(
-                    `Trying next format for space ${space.id}: ${nextFormat}`,
-                  );
-                  e.currentTarget.src = `${baseUrl}/images/spaces/space-${space.id}.${nextFormat}`;
-                } else {
-                  // All formats failed, show colored background with initials
-                  console.log(
-                    `All formats failed for space ${space.id}, showing fallback`,
-                  );
-                  e.currentTarget.style.display = "none";
-                  const parent = e.currentTarget.parentElement;
-                  if (parent) {
-                    parent.innerHTML = `<span class="text-white font-bold text-sm">${space.name.substring(0, 3).toUpperCase()}</span>`;
-                  }
+                // Show colored background with initials as fallback
+                e.currentTarget.style.display = "none";
+                const parent = e.currentTarget.parentElement;
+                if (parent && !parent.querySelector('.fallback-text')) {
+                  const fallback = document.createElement('span');
+                  fallback.className = 'text-white font-bold text-sm fallback-text';
+                  fallback.textContent = space.name.substring(0, 3).toUpperCase();
+                  parent.appendChild(fallback);
                 }
               }}
             />
+            
+            {/* Slideshow indicators */}
+            {availableImages.length > 1 && (
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 flex gap-1">
+                {availableImages.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      index === currentImageIndex 
+                        ? 'bg-white' 
+                        : 'bg-white/50'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+            
+            {/* Image type indicator */}
+            {availableImages[currentImageIndex]?.includes('floorplan') && (
+              <div className="absolute top-1 right-1 bg-black/70 text-white text-xs px-1 py-0.5 rounded">
+                Plan
+              </div>
+            )}
           </div>
 
           {/* Text content on the right */}
