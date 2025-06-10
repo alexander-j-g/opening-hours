@@ -109,52 +109,84 @@ export default function SpaceDetail() {
 
           {/* Desktop: Image and Content Side by Side, Mobile: Stacked */}
           <div className="md:flex md:border-b md:border-black">
-            {/* Image Container */}
+            {/* Image Container with Slideshow */}
             <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-black p-4 bg-white">
               <div
-                className="aspect-square w-full flex items-center justify-center overflow-hidden border border-black"
+                className="aspect-square w-full flex items-center justify-center overflow-hidden border border-black relative"
                 style={{ backgroundColor }}
               >
                 <img
-                  src={spaceImageUrl}
+                  src={currentImageUrl}
                   alt={space.name}
                   className="w-full h-full object-cover"
                   onLoad={() => {
                     console.log(
-                      `Image loaded for space ${space.id}: ${spaceImageUrl}`,
+                      `Image loaded for space ${space.id}: ${currentImageUrl}`,
                     );
                   }}
                   onError={(e) => {
                     console.log(
                       `Image failed for space ${space.id}: ${e.currentTarget.src}`,
                     );
-                    // Try next image format
-                    const currentSrc = e.currentTarget.src;
-                    const currentFormat = currentSrc.split(".").pop();
-                    const currentFormatIndex = imageFormats.indexOf(
-                      currentFormat || "",
-                    );
-
-                    if (currentFormatIndex < imageFormats.length - 1) {
-                      // Try next format
-                      const nextFormat = imageFormats[currentFormatIndex + 1];
-                      console.log(
-                        `Trying next format for space ${space.id}: ${nextFormat}`,
-                      );
-                      e.currentTarget.src = `/images/spaces/space-${space.id}.${nextFormat}`;
-                    } else {
-                      // All formats failed, show colored background with initials
-                      console.log(
-                        `All formats failed for space ${space.id}, showing fallback`,
-                      );
-                      e.currentTarget.style.display = "none";
-                      const parent = e.currentTarget.parentElement;
-                      if (parent) {
-                        parent.innerHTML = `<span class="text-white font-bold text-lg">${space.name.substring(0, 3).toUpperCase()}</span>`;
-                      }
+                    // Show colored background with initials as fallback
+                    e.currentTarget.style.display = "none";
+                    const parent = e.currentTarget.parentElement;
+                    if (parent && !parent.querySelector('.fallback-text')) {
+                      const fallback = document.createElement('span');
+                      fallback.className = 'text-white font-bold text-lg fallback-text';
+                      fallback.textContent = space.name.substring(0, 3).toUpperCase();
+                      parent.appendChild(fallback);
                     }
                   }}
                 />
+                
+                {/* Navigation Controls */}
+                {availableImages.length > 1 && (
+                  <>
+                    {/* Previous Button */}
+                    <button
+                      onClick={() => setCurrentImageIndex((prev) => 
+                        prev === 0 ? availableImages.length - 1 : prev - 1
+                      )}
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90"
+                    >
+                      ←
+                    </button>
+                    
+                    {/* Next Button */}
+                    <button
+                      onClick={() => setCurrentImageIndex((prev) => 
+                        (prev + 1) % availableImages.length
+                      )}
+                      className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black/70 text-white p-2 rounded-full hover:bg-black/90"
+                    >
+                      →
+                    </button>
+                    
+                    {/* Image Indicators */}
+                    <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2">
+                      {availableImages.map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => setCurrentImageIndex(index)}
+                          className={`w-3 h-3 rounded-full ${
+                            index === currentImageIndex 
+                              ? 'bg-white' 
+                              : 'bg-white/50'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    
+                    {/* Image Type Indicator */}
+                    <div className="absolute top-2 right-2 bg-black/70 text-white text-sm px-2 py-1 rounded">
+                      {availableImages[currentImageIndex]?.includes('floorplan') ? 'Floorplan' : 'Photo'}
+                      <span className="ml-1 text-xs">
+                        {currentImageIndex + 1}/{availableImages.length}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
