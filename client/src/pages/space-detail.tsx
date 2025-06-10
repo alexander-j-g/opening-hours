@@ -165,20 +165,7 @@ export default function SpaceDetail() {
                       →
                     </button>
                     
-                    {/* Image Indicators */}
-                    <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2">
-                      {availableImages.map((_, index) => (
-                        <button
-                          key={index}
-                          onClick={() => setCurrentImageIndex(index)}
-                          className={`w-3 h-3 rounded-full ${
-                            index === currentImageIndex 
-                              ? 'bg-white' 
-                              : 'bg-white/50'
-                          }`}
-                        />
-                      ))}
-                    </div>
+                    
                     
                     {/* Image Type Indicator */}
                     <div className="absolute top-2 right-2 text-white px-2 py-1 rounded bg-[#00000000] text-[12px]">
