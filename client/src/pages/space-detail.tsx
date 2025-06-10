@@ -23,14 +23,13 @@ export default function SpaceDetail() {
     enabled: !!spaceId,
   });
 
-  // Define possible images for slideshow including floorplans - moved before early returns
+  // Define possible images for slideshow including floorplans - prioritize PNG floorplans
   const baseUrl = window.location.protocol + "//" + window.location.host;
   const imageOptions = space ? [
     `${baseUrl}/images/spaces/space-${space.id}.png`,
     `${baseUrl}/images/spaces/space-${space.id}.jpg`,
     `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
     `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
-    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
     `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
   ] : [];
 

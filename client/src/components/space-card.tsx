@@ -15,13 +15,12 @@ export default function SpaceCard({ space }: SpaceCardProps) {
 
   const baseUrl = window.location.protocol + "//" + window.location.host;
   
-  // Define possible images for slideshow
+  // Define possible images for slideshow - prioritize PNG floorplans
   const imageOptions = [
     `${baseUrl}/images/spaces/space-${space.id}.png`,
     `${baseUrl}/images/spaces/space-${space.id}.jpg`,
     `${baseUrl}/images/spaces/space-${space.id}.jpeg`,
     `${baseUrl}/images/spaces/space-${space.id}-floorplan.png`,
-    `${baseUrl}/images/spaces/space-${space.id}-floorplan.svg`,
     `${baseUrl}/images/spaces/space-${space.id}-floorplan.jpg`,
   ];
 
