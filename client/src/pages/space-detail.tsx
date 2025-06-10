@@ -181,7 +181,7 @@ export default function SpaceDetail() {
                     </div>
                     
                     {/* Image Type Indicator */}
-                    <div className="absolute top-2 right-2 bg-black/70 text-white text-sm px-2 py-1 rounded">
+                    <div className="absolute top-2 right-2 text-white px-2 py-1 rounded bg-[#00000000] text-[12px]">
                       {availableImages[currentImageIndex]?.includes('floorplan') ? 'Floorplan' : 'Photo'}
                       <span className="ml-1 text-xs">
                         {currentImageIndex + 1}/{availableImages.length}
