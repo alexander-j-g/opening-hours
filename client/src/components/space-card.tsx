@@ -93,25 +93,9 @@ export default function SpaceCard({ space }: SpaceCardProps) {
               }}
             />
             
-            {/* Slideshow indicators */}
-            {availableImages.length > 1 && (
-              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 flex gap-1">
-                {availableImages.map((_, index) => (
-                  <div
-                    key={index}
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      index === currentImageIndex 
-                        ? 'bg-white' 
-                        : 'bg-white/50'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-            
             {/* Image type indicator */}
             {availableImages[currentImageIndex]?.includes('floorplan') && (
-              <div className="absolute top-1 right-1 bg-black/70 text-white text-xs px-1 py-0.5 rounded">
+              <div className="absolute top-1 right-1 text-white text-xs px-1 py-0.5 rounded bg-[#00000000]">
                 Plan
               </div>
             )}
