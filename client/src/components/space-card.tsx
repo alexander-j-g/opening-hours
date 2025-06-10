@@ -71,7 +71,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
             <img
               src={currentImageUrl}
               alt={space.name}
-              className="w-full h-full object-cover transition-opacity duration-300"
+              className="w-full h-full object-cover"
               onLoad={() => {
                 console.log(
                   `Image loaded for space ${space.id}: ${currentImageUrl}`,
