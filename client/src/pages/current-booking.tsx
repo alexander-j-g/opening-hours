@@ -165,7 +165,7 @@ export default function CurrentBooking() {
         {/* Countdown */}
         <div className="text-center mb-8">
           <div className="text-xl md:text-2xl font-medium">
-            {timeLeft} until your booking {isOngoing ? "ends" : "begins"}
+            {timeLeft}
           </div>
         </div>
 
