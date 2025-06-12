@@ -21,7 +21,7 @@ export default function CurrentBooking() {
 
   // Calculate countdown
   useEffect(() => {
-    if (!booking) return;
+    if (!booking || !booking.date || !booking.startTime || !booking.endTime) return;
 
     const updateCountdown = () => {
       const now = new Date();
