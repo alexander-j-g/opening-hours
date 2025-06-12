@@ -25,21 +25,33 @@ export default function CurrentBooking() {
 
     const updateCountdown = () => {
       const now = new Date();
-      const bookingDate = new Date(`${booking.date}T${booking.startTime}`);
-      const endDate = new Date(`${booking.date}T${booking.endTime}`);
       
-      if (now < bookingDate) {
+      // Parse booking date and times properly
+      const [year, month, day] = booking.date.split('-').map(Number);
+      const [startHour, startMinute] = booking.startTime.split(':').map(Number);
+      const [endHour, endMinute] = booking.endTime.split(':').map(Number);
+      
+      const bookingStart = new Date(year, month - 1, day, startHour, startMinute);
+      const bookingEnd = new Date(year, month - 1, day, endHour, endMinute);
+      
+      console.log('Current time:', now);
+      console.log('Booking start:', bookingStart);
+      console.log('Booking end:', bookingEnd);
+      
+      if (now < bookingStart) {
         // Before booking starts
-        const diff = bookingDate.getTime() - now.getTime();
-        const hours = Math.floor(diff / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const diff = bookingStart.getTime() - now.getTime();
+        const totalMinutes = Math.floor(diff / (1000 * 60));
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
         setTimeLeft(`${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`);
         setIsOngoing(false);
-      } else if (now >= bookingDate && now < endDate) {
+      } else if (now >= bookingStart && now < bookingEnd) {
         // Booking is ongoing
-        const diff = endDate.getTime() - now.getTime();
-        const hours = Math.floor(diff / (1000 * 60 * 60));
-        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const diff = bookingEnd.getTime() - now.getTime();
+        const totalMinutes = Math.floor(diff / (1000 * 60));
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
         setTimeLeft(`${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`);
         setIsOngoing(true);
       } else {
@@ -50,7 +62,7 @@ export default function CurrentBooking() {
     };
 
     updateCountdown();
-    const interval = setInterval(updateCountdown, 60000); // Update every minute
+    const interval = setInterval(updateCountdown, 1000); // Update every second
 
     return () => clearInterval(interval);
   }, [booking]);
