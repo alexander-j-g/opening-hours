@@ -15,6 +15,7 @@ import AddSpace from "@/pages/add-space";
 import Success from "@/pages/success";
 import Profile from "@/pages/profile";
 import About from "@/pages/about";
+import CurrentBooking from "@/pages/current-booking";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/space/:id" component={SpaceDetail} />
       <Route path="/book/:id" component={Booking} />
       <Route path="/bookings" component={Bookings} />
+      <Route path="/current-booking/:id" component={CurrentBooking} />
       <Route path="/add-space" component={AddSpace} />
       <Route path="/profile" component={Profile} />
       <Route path="/about" component={About} />
