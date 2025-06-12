@@ -78,7 +78,12 @@ export default function CurrentBooking() {
         const totalMinutes = Math.floor(diff / (1000 * 60));
         const hours = Math.floor(totalMinutes / 60);
         const minutes = totalMinutes % 60;
-        setTimeLeft(`${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`);
+        
+        if (hours > 0) {
+          setTimeLeft(`${hours} hours ${minutes} minutes until your booking begins`);
+        } else {
+          setTimeLeft(`${minutes} minutes until your booking begins`);
+        }
         setIsOngoing(false);
       } else if (now >= bookingStart && now < bookingEnd) {
         // Booking is ongoing
@@ -86,11 +91,16 @@ export default function CurrentBooking() {
         const totalMinutes = Math.floor(diff / (1000 * 60));
         const hours = Math.floor(totalMinutes / 60);
         const minutes = totalMinutes % 60;
-        setTimeLeft(`${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`);
+        
+        if (hours > 0) {
+          setTimeLeft(`${hours} hours ${minutes} minutes remaining in your booking`);
+        } else {
+          setTimeLeft(`${minutes} minutes remaining in your booking`);
+        }
         setIsOngoing(true);
       } else {
         // Booking has ended
-        setTimeLeft("00:00");
+        setTimeLeft("Your booking has ended");
         setIsOngoing(false);
       }
     };
