@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import SpacesIconButton from "../components/spaces-icon-button";
 import Marquee from "../components/marquee";
 
 export default function Success() {
@@ -17,8 +18,9 @@ export default function Success() {
         </Link>
       </div>
 
-      <BottomNavigation />
+      <SpacesIconButton />
       <BeeLogoButton />
+      <BottomNavigation />
     </div>
   );
 }
