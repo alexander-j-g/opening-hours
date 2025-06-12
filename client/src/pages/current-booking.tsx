@@ -22,6 +22,12 @@ export default function CurrentBooking() {
     enabled: !!id,
   });
 
+  // Fetch space details to get the correct space info
+  const { data: space } = useQuery({
+    queryKey: [`/api/spaces/${booking?.spaceId}`],
+    enabled: !!booking?.spaceId,
+  });
+
   console.log('Query state:', { isLoading, error, hasData: !!booking });
   console.log('Booking ID from params:', id);
   console.log('Expected booking ID for Beautiful Cellar:', '5');
@@ -151,17 +157,20 @@ export default function CurrentBooking() {
         </div>
 
         {/* GIF Display */}
-        <div className="mb-8 flex justify-center">
-          <img 
-            src="/images/spaces/floorplan-gifs/floorplangif-bw-space-2.gif" 
-            alt="Floorplan Animation"
-            className="max-w-full max-h-96 object-contain"
-            onError={(e) => {
-              console.log("GIF failed to load");
-              e.currentTarget.style.display = "none";
-            }}
-          />
-        </div>
+        {booking && (
+          <div className="mb-8 flex justify-center">
+            <img 
+              src={`/images/spaces/floorplan-gifs/floorplangif-bw-space-${booking.spaceId}.gif`}
+              alt="Floorplan Animation"
+              className="max-w-full max-h-96 object-contain"
+              onError={(e) => {
+                console.log(`GIF failed to load for space ${booking.spaceId}`);
+                e.currentTarget.style.display = "none";
+              }}
+              onLoad={() => console.log(`GIF loaded successfully for space ${booking.spaceId}`)}
+            />
+          </div>
+        )}
 
         {/* Countdown */}
         <div className="text-center mb-8">
