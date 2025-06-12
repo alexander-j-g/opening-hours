@@ -21,7 +21,21 @@ export default function CurrentBooking() {
 
   // Calculate countdown
   useEffect(() => {
-    if (!booking || !booking.date || !booking.startTime || !booking.endTime) return;
+    console.log('Booking data in effect:', booking);
+    
+    if (!booking) {
+      console.log('No booking data');
+      return;
+    }
+    
+    if (!booking.date || !booking.startTime || !booking.endTime) {
+      console.log('Missing booking fields:', {
+        date: booking.date,
+        startTime: booking.startTime,
+        endTime: booking.endTime
+      });
+      return;
+    }
 
     const updateCountdown = () => {
       const now = new Date();
