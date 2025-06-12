@@ -219,7 +219,7 @@ export default function AddSpace() {
         <div className="max-w-2xl mx-auto">
           <div className="mb-6">
             <h1 className="text-3xl font-bold text-center mb-2">Add Space</h1>
-            <p className="text-gray-600 text-center">Share your space with the CityBee community</p>
+            <p className="text-gray-600 text-center">Share your space with the Current Dynamics community</p>
           </div>
 
           <Form {...form}>
