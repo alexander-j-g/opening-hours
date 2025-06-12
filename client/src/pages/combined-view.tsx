@@ -93,7 +93,8 @@ export default function CombinedView() {
   };
 
   const filteredSpaces = useMemo(() => {
-    return (spaces || []).filter((space: Space) => {
+    if (!spaces || !Array.isArray(spaces)) return [];
+    return spaces.filter((space: Space) => {
       // Search query filter
       if (searchQuery) {
         const searchLower = searchQuery.toLowerCase();

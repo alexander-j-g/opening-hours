@@ -80,7 +80,7 @@ export default function MapView() {
     setSearchQuery(query);
   }, []);
 
-  const filteredSpaces = (spaces || []).filter((space: Space) => {
+  const filteredSpaces = (!spaces || !Array.isArray(spaces)) ? [] : spaces.filter((space: Space) => {
     // First apply search filter
     const matchesSearch = searchQuery === "" || 
       space.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
