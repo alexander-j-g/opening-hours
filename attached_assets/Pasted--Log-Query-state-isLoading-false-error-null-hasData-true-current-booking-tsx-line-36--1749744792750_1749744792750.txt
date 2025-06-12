@@ -1,0 +1,87 @@
+[Log] Query state: – {isLoading: false, error: null, hasData: true} (current-booking.tsx, line 36)
+[Log] Full booking object: – "[↵  {↵    \"id\": 1,↵    \"spaceId\": 4,↵    \"userId\": \"38124663\",↵    \"date\": \"2025-01-15\",↵    \"startTime\": \"09:00\",↵    \"endTime\": \"12:00\",…" (current-booking.tsx, line 38)
+"[
+  {
+    \"id\": 1,
+    \"spaceId\": 4,
+    \"userId\": \"38124663\",
+    \"date\": \"2025-01-15\",
+    \"startTime\": \"09:00\",
+    \"endTime\": \"12:00\",
+    \"numberOfPeople\": 4,
+    \"description\": \"Team meeting and presentation\",
+    \"personalMessage\": \"Please ensure projector is available\",
+    \"equipment\": \"Projector, whiteboard\",
+    \"status\": \"confirmed\",
+    \"totalPrice\": \"16.50\",
+    \"createdAt\": \"2025-06-09T19:21:41.233Z\",
+    \"updatedAt\": \"2025-06-09T19:21:41.233Z\"
+  },
+  {
+    \"id\": 2,
+    \"spaceId\": 6,
+    \"userId\": \"38124663\",
+    \"date\": \"2025-01-20\",
+    \"startTime\": \"14:00\",
+    \"endTime\": \"18:00\",
+    \"numberOfPeople\": 8,
+    \"description\": \"Workshop on digital transformation\",
+    \"personalMessage\": \"Looking forward to using this space\",
+    \"equipment\": \"Tables, chairs\",
+    \"status\": \"pending\",
+    \"totalPrice\": \"17.33\",
+    \"createdAt\": \"2025-06-09T19:21:41.233Z\",
+    \"updatedAt\": \"2025-06-09T19:21:41.233Z\"
+  },
+  {
+    \"id\": 3,
+    \"spaceId\": 5,
+    \"userId\": \"38124663\",
+    \"date\": \"2024-12-28\",
+    \"startTime\": \"10:00\",
+    \"endTime\": \"15:00\",
+    \"numberOfPeople\": 6,
+    \"description\": \"Year-end planning session\",
+    \"personalMessage\": \"Thanks for accommodating our request\",
+    \"equipment\": \"Flip chart\",
+    \"status\": \"confirmed\",
+    \"totalPrice\": \"21.67\",
+    \"createdAt\": \"2025-06-09T19:21:41.233Z\",
+    \"updatedAt\": \"2025-06-09T19:21:41.233Z\"
+  },
+  {
+    \"id\": 4,
+    \"spaceId\": 8,
+    \"userId\": \"38124663\",
+    \"date\": \"2024-12-15\",
+    \"startTime\": \"16:00\",
+    \"endTime\": \"19:00\",
+    \"numberOfPeople\": 3,
+    \"description\": \"Client presentation\",
+    \"personalMessage\": null,
+    \"equipment\": null,
+    \"status\": \"cancelled\",
+    \"totalPrice\": \"13.00\",
+    \"createdAt\": \"2025-06-09T19:21:41.233Z\",
+    \"updatedAt\": \"2025-06-09T19:21:41.233Z\"
+  },
+  {
+    \"id\": 5,
+    \"spaceId\": 12,
+    \"userId\": \"38124663\",
+    \"date\": \"2025-06-13\",
+    \"startTime\": \"18:00\",
+    \"endTime\": \"22:00\",
+    \"numberOfPeople\": 8,
+    \"description\": \"campari bar\",
+    \"personalMessage\": \"Setting up an intimate Campari bar experience in the beautiful cellar atmosphere\",
+    \"equipment\": null,
+    \"status\": \"confirmed\",
+    \"totalPrice\": \"17.33\",
+    \"createdAt\": \"2025-06-12T15:51:47.635Z\",
+    \"updatedAt\": \"2025-06-12T15:51:47.635Z\"
+  }
+]"
+[Log] Field check: – {date: undefined, startTime: undefined, endTime: undefined, …} (current-booking.tsx, line 46)
+{date: undefined, startTime: undefined, endTime: undefined, allKeys: ["0", "1", "2", "3", "4"]}Object
+[Log] Missing booking fields after check (current-booking.tsx, line 53)

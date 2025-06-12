@@ -17,11 +17,13 @@ export default function CurrentBooking() {
 
   // Fetch booking details
   const { data: booking, isLoading, error } = useQuery<Booking>({
-    queryKey: ["/api/bookings", id],
+    queryKey: [`/api/bookings/${id}`],
     enabled: !!id,
   });
 
   console.log('Query state:', { isLoading, error, hasData: !!booking });
+  console.log('Booking ID from params:', id);
+  console.log('Expected booking ID for Beautiful Cellar:', '5');
 
   // Calculate countdown
   useEffect(() => {
@@ -29,6 +31,12 @@ export default function CurrentBooking() {
     
     if (!booking) {
       console.log('No booking data');
+      return;
+    }
+    
+    // Check if booking is an array (API returned wrong data)
+    if (Array.isArray(booking)) {
+      console.log('Booking is array, this should not happen');
       return;
     }
     
