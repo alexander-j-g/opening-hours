@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import SpacesIconButton from "../components/spaces-icon-button";
 import Marquee from "../components/marquee";
 import { spacesApi } from "../lib/api";
 import type { FilterState } from "../types";
@@ -368,8 +369,9 @@ export default function MapView() {
         />
       </div>
 
-      <BottomNavigation />
+      <SpacesIconButton />
       <BeeLogoButton />
+      <BottomNavigation />
     </div>
   );
 }

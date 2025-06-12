@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { spacesApi } from "../lib/api";
 import BeeLogoButton from "../components/bee-logo-button";
+import SpacesIconButton from "../components/spaces-icon-button";
 import SpaceCard from "../components/space-card";
 import TopMenu from "../components/top-menu";
 import BottomNavigation from "../components/bottom-navigation";
@@ -458,6 +459,7 @@ export default function CombinedView() {
           </div>
         </div>
       )}
+      <SpacesIconButton />
       <BeeLogoButton />
       <BottomNavigation />
     </div>
