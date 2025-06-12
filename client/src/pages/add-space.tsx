@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
+import SpacesIconButton from "../components/spaces-icon-button";
 import Marquee from "../components/marquee";
 
 // Extend the space schema for the form
@@ -825,8 +826,9 @@ export default function AddSpace() {
           </Form>
         </div>
       </div>
-      <BottomNavigation />
+      <SpacesIconButton />
       <BeeLogoButton />
+      <BottomNavigation />
     </div>
   );
 }
