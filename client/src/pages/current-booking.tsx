@@ -13,37 +13,49 @@ export default function CurrentBooking() {
   const [timeLeft, setTimeLeft] = useState("");
   const [isOngoing, setIsOngoing] = useState(false);
 
+  console.log('Current booking ID from URL:', id);
+
   // Fetch booking details
-  const { data: booking, isLoading } = useQuery<Booking>({
+  const { data: booking, isLoading, error } = useQuery<Booking>({
     queryKey: ["/api/bookings", id],
     enabled: !!id,
   });
 
+  console.log('Query state:', { isLoading, error, hasData: !!booking });
+
   // Calculate countdown
   useEffect(() => {
-    console.log('Booking data in effect:', booking);
+    console.log('Full booking object:', JSON.stringify(booking, null, 2));
     
     if (!booking) {
       console.log('No booking data');
       return;
     }
     
-    if (!booking.date || !booking.startTime || !booking.endTime) {
-      console.log('Missing booking fields:', {
-        date: booking.date,
-        startTime: booking.startTime,
-        endTime: booking.endTime
-      });
+    // Use the correct field names from schema
+    const dateField = booking.date;
+    const startField = booking.startTime;
+    const endField = booking.endTime;
+    
+    console.log('Field check:', {
+      date: dateField,
+      startTime: startField,
+      endTime: endField,
+      allKeys: Object.keys(booking)
+    });
+    
+    if (!dateField || !startField || !endField) {
+      console.log('Missing booking fields after check');
       return;
     }
 
     const updateCountdown = () => {
       const now = new Date();
       
-      // Parse booking date and times properly
-      const [year, month, day] = booking.date.split('-').map(Number);
-      const [startHour, startMinute] = booking.startTime.split(':').map(Number);
-      const [endHour, endMinute] = booking.endTime.split(':').map(Number);
+      // Parse booking date and times properly using the correct field names
+      const [year, month, day] = dateField.split('-').map(Number);
+      const [startHour, startMinute] = startField.split(':').map(Number);
+      const [endHour, endMinute] = endField.split(':').map(Number);
       
       const bookingStart = new Date(year, month - 1, day, startHour, startMinute);
       const bookingEnd = new Date(year, month - 1, day, endHour, endMinute);
