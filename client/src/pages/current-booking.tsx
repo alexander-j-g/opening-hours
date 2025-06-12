@@ -25,8 +25,8 @@ export default function CurrentBooking() {
 
     const updateCountdown = () => {
       const now = new Date();
-      const bookingDate = new Date(`${booking.date} ${booking.startTime}`);
-      const endDate = new Date(`${booking.date} ${booking.endTime}`);
+      const bookingDate = new Date(`${booking.date}T${booking.startTime}`);
+      const endDate = new Date(`${booking.date}T${booking.endTime}`);
       
       if (now < bookingDate) {
         // Before booking starts

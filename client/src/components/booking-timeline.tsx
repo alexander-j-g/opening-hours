@@ -104,11 +104,19 @@ export default function BookingTimeline({ bookings }: BookingTimelineProps) {
 
         {/* Main content */}
         <div className="pr-24">
-          <Link href={`/space/${booking.spaceId}`}>
-            <h3 className="text-lg font-medium text-black dark:text-white hover:underline cursor-pointer">
-              {booking.space.name}
-            </h3>
-          </Link>
+          {isUpcoming ? (
+            <Link href={`/current-booking/${booking.id}`}>
+              <h3 className="text-lg font-medium text-black dark:text-white hover:underline cursor-pointer">
+                {booking.space.name}
+              </h3>
+            </Link>
+          ) : (
+            <Link href={`/space/${booking.spaceId}`}>
+              <h3 className="text-lg font-medium text-black dark:text-white hover:underline cursor-pointer">
+                {booking.space.name}
+              </h3>
+            </Link>
+          )}
           
           <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 mt-1">
             <MapPin className="w-4 h-4" />
