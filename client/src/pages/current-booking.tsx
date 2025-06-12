@@ -5,6 +5,7 @@ import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import SpacesIconButton from "../components/spaces-icon-button";
 import Marquee from "../components/marquee";
+import ThemeToggle from "../components/theme-toggle";
 import { Link } from "wouter";
 import type { Booking } from "@shared/schema";
 
@@ -80,9 +81,9 @@ export default function CurrentBooking() {
         const minutes = totalMinutes % 60;
         
         if (hours > 0) {
-          setTimeLeft(`${hours} hours ${minutes} minutes until your booking begins`);
+          setTimeLeft(`${hours} hours ${minutes} minutes until your booking begins.`);
         } else {
-          setTimeLeft(`${minutes} minutes until your booking begins`);
+          setTimeLeft(`${minutes} minutes until your booking begins.`);
         }
         setIsOngoing(false);
       } else if (now >= bookingStart && now < bookingEnd) {
@@ -93,14 +94,14 @@ export default function CurrentBooking() {
         const minutes = totalMinutes % 60;
         
         if (hours > 0) {
-          setTimeLeft(`${hours} hours ${minutes} minutes remaining in your booking`);
+          setTimeLeft(`${hours} hours ${minutes} minutes remaining in your booking.`);
         } else {
-          setTimeLeft(`${minutes} minutes remaining in your booking`);
+          setTimeLeft(`${minutes} minutes remaining in your booking.`);
         }
         setIsOngoing(true);
       } else {
         // Booking has ended
-        setTimeLeft("Your booking has ended");
+        setTimeLeft("Your booking has ended.");
         setIsOngoing(false);
       }
     };
@@ -137,7 +138,7 @@ export default function CurrentBooking() {
           <button className="citybee-button px-4 py-2">←</button>
         </Link>
         <h1 className="text-xl font-medium">Current Booking</h1>
-        <div className="w-16"></div>
+        <ThemeToggle />
       </div>
 
       {/* Content */}
