@@ -15,8 +15,15 @@ export default function Landing() {
   // Select a random space when spaces data loads
   useEffect(() => {
     if (spaces && spaces.length > 0) {
-      const randomIndex = Math.floor(Math.random() * spaces.length);
-      setRandomSpace(spaces[randomIndex]);
+      // Only select from spaces that have GIF files (2-10, 12)
+      const spacesWithGifs = spaces.filter(space => 
+        [2, 3, 4, 5, 6, 7, 8, 9, 10, 12].includes(space.id)
+      );
+      
+      if (spacesWithGifs.length > 0) {
+        const randomIndex = Math.floor(Math.random() * spacesWithGifs.length);
+        setRandomSpace(spacesWithGifs[randomIndex]);
+      }
     }
   }, [spaces]);
 
@@ -76,14 +83,9 @@ export default function Landing() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-xl font-medium text-center mb-3 text-black dark:text-white">
+                  <h2 className="text-xl font-medium text-center mb-4 text-black dark:text-white">
                     {randomSpace.name}
                   </h2>
-
-                  {/* Description */}
-                  <p className="text-sm text-center mb-4 text-black dark:text-white">
-                    {randomSpace.description || randomSpace.address}
-                  </p>
 
                   {/* Book Button */}
                   <div className="text-center">
