@@ -56,7 +56,7 @@ export default function Landing() {
               <h1 className="text-lg md:text-5xl font-serif text-black dark:text-white leading-tight mt-[-20px] mb-[-20px]">
                 <br />
                 <br />
-                There's palaces everywhere for those with eyes to see.
+                There are palaces everywhere for those with eyes to see.
   
                 <br />
                 What are you going to do?
