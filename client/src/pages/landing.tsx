@@ -42,6 +42,12 @@ export default function Landing() {
           <div className="flex-1 flex flex-col min-h-full">
             {/* Top half */}
             <div className="flex-1 flex items-center justify-center">
+              <img
+                src="/bee-logo.png"
+                alt="Logo"
+                className="h-8 w-8 object-contain"
+                onLoad={() => console.log("Image loaded successfully")}
+              />
             </div>
 
             {/* Bottom half with content */}
