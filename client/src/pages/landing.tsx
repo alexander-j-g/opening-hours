@@ -101,7 +101,7 @@ export default function Landing() {
               {/* Explore button */}
               <div className="flex items-center justify-center">
                 <Link href="/time">
-                  <button className="citybee-button px-8 py-4 text-lg hover:bg-black-100 dark:hover:bg-gray-800 transition-colors duration-200 pt-[16px] pb-[16px] mt-[10px] mb-[10px]">
+                  <button className="citybee-button px-8 py-4 text-lg hover:bg-black-100 dark:hover:bg-gray-800 transition-colors duration-200 mt-[10px] mb-[10px] pt-[10px] pb-[10px]">
                     Explore Spaces
                   </button>
                 </Link>
