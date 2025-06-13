@@ -1,7 +1,25 @@
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
+import type { Space } from "@shared/schema";
 
 export default function Landing() {
+  const [randomSpace, setRandomSpace] = useState<Space | null>(null);
+
+  // Fetch spaces data
+  const { data: spaces } = useQuery<Space[]>({
+    queryKey: ["/api/spaces"],
+  });
+
+  // Select a random space when spaces data loads
+  useEffect(() => {
+    if (spaces && spaces.length > 0) {
+      const randomIndex = Math.floor(Math.random() * spaces.length);
+      setRandomSpace(spaces[randomIndex]);
+    }
+  }, [spaces]);
+
   return (
     <div className="min-h-screen relative">
       {/* Background GIF */}
@@ -40,6 +58,43 @@ export default function Landing() {
                 <br />
 
               </h1>
+
+              {/* Random Space Container */}
+              {randomSpace && (
+                <div className="citybee-element bg-white dark:bg-black border border-black dark:border-white p-6 mb-8 max-w-md mx-auto">
+                  {/* Floorplan GIF */}
+                  <div className="mb-4 flex justify-center">
+                    <img 
+                      src={`/images/spaces/floorplan-gifs/floorplangif-bw-space-${randomSpace.id}.gif`}
+                      alt={`${randomSpace.name} floorplan`}
+                      className="max-w-full max-h-48 object-contain"
+                      onError={(e) => {
+                        console.log(`GIF failed to load for space ${randomSpace.id}`);
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </div>
+
+                  {/* Title */}
+                  <h2 className="text-xl font-medium text-center mb-3 text-black dark:text-white">
+                    {randomSpace.name}
+                  </h2>
+
+                  {/* Description */}
+                  <p className="text-sm text-center mb-4 text-black dark:text-white">
+                    {randomSpace.description || randomSpace.address}
+                  </p>
+
+                  {/* Book Button */}
+                  <div className="text-center">
+                    <Link href={`/space/${randomSpace.id}`}>
+                      <button className="citybee-button px-6 py-3 text-base w-full">
+                        Book This Space
+                      </button>
+                    </Link>
+                  </div>
+                </div>
+              )}
 
               {/* Explore button */}
               <div className="flex items-center justify-center">
