@@ -1,4 +1,4 @@
-import { users, spaces, bookings, type User, type UpsertUser, type Space, type InsertSpace, type Booking, type InsertBooking } from "@shared/schema";
+import { users, spaces, bookings, newsletters, type User, type UpsertUser, type Space, type InsertSpace, type Booking, type InsertBooking, type Newsletter, type InsertNewsletter } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -22,6 +22,9 @@ export interface IStorage {
   createBooking(booking: InsertBooking): Promise<Booking>;
   updateBooking(id: number, booking: Partial<InsertBooking>): Promise<Booking | undefined>;
   deleteBooking(id: number): Promise<boolean>;
+
+  // Newsletter
+  createNewsletterSubscription(email: string): Promise<Newsletter>;
 }
 
 export class DatabaseStorage implements IStorage {

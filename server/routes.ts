@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, seedDatabase } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertSpaceSchema, insertBookingSchema } from "@shared/schema";
+import { insertSpaceSchema, insertBookingSchema, insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
