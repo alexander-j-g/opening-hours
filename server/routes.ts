@@ -276,6 +276,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Newsletter subscription
+  app.post("/api/newsletter", async (req, res) => {
+    try {
+      const validatedData = insertNewsletterSchema.parse(req.body);
+      const newsletter = await storage.createNewsletterSubscription(validatedData.email);
+      res.status(201).json({ message: "Successfully subscribed to newsletter" });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid email format", details: error.errors });
+      }
+      if (error?.code === '23505') { // PostgreSQL unique constraint error
+        return res.status(409).json({ error: "Email already subscribed" });
+      }
+      console.error("Error creating newsletter subscription:", error);
+      res.status(500).json({ error: "Failed to subscribe to newsletter" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

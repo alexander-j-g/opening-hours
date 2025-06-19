@@ -2,10 +2,12 @@ import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import backgroundGif from "@assets/20250607170820_2-ezgif.com-optimize.gif";
+import NewsletterPopup from "../components/newsletter-popup";
 import type { Space } from "@shared/schema";
 
 export default function Landing() {
   const [randomSpace, setRandomSpace] = useState<Space | null>(null);
+  const [showNewsletterPopup, setShowNewsletterPopup] = useState(false);
 
   // Fetch spaces data
   const { data: spaces } = useQuery<Space[]>({
@@ -26,6 +28,15 @@ export default function Landing() {
       }
     }
   }, [spaces]);
+
+  // Show newsletter popup after 3 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowNewsletterPopup(true);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div className="min-h-screen relative">
@@ -119,6 +130,12 @@ export default function Landing() {
           <p>Making space work for everyone.</p>
         </div>
       </div>
+
+      {/* Newsletter Popup */}
+      <NewsletterPopup 
+        isOpen={showNewsletterPopup} 
+        onClose={() => setShowNewsletterPopup(false)} 
+      />
     </div>
   );
 }

@@ -155,6 +155,14 @@ export class DatabaseStorage implements IStorage {
     const result = await db.delete(bookings).where(eq(bookings.id, id));
     return result.rowCount !== null && result.rowCount > 0;
   }
+
+  async createNewsletterSubscription(email: string): Promise<Newsletter> {
+    const [newsletter] = await db
+      .insert(newsletters)
+      .values({ email })
+      .returning();
+    return newsletter;
+  }
 }
 
 export const storage = new DatabaseStorage();
