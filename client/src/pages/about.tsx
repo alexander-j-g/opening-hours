@@ -1,10 +1,8 @@
 import BottomNavigation from "../components/bottom-navigation";
-import Marquee from "../components/marquee";
 
 export default function About() {
   return (
     <div className="page-container">
-      <Marquee />
       <div className="content-scroll px-4 pt-8 pb-24">
         <div className="max-w-4xl mx-auto">
           {/* Hero Section */}

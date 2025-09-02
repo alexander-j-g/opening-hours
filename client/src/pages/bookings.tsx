@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import SpacesIconButton from "../components/spaces-icon-button";
-import Marquee from "../components/marquee";
 import BookingTimeline from "../components/booking-timeline";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "wouter";

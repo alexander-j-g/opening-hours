@@ -7,7 +7,6 @@ import { LogOut, User, Mail } from "lucide-react";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import SpacesIconButton from "../components/spaces-icon-button";
-import Marquee from "../components/marquee";
 import type { User as UserType } from "@shared/schema";
 
 export default function Profile() {
