@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import BottomNavigation from "../components/bottom-navigation";
 import BeeLogoButton from "../components/bee-logo-button";
 import SpacesIconButton from "../components/spaces-icon-button";
+import Marquee from "../components/marquee";
 import ThemeToggle from "../components/theme-toggle";
 import { Link } from "wouter";
 import type { Booking } from "@shared/schema";
