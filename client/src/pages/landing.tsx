@@ -1,7 +1,6 @@
 import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import backgroundGif from "@assets/10001_6-ezgif.com-optimize_1756984241859.gif";
-import NewsletterPopup from "../components/newsletter-popup";
 import ThemeToggle from "../components/theme-toggle";
 import {
   Building2,
@@ -15,16 +14,6 @@ import {
 } from "lucide-react";
 
 export default function Landing() {
-  const [showNewsletterPopup, setShowNewsletterPopup] = useState(false);
-
-  // Show newsletter popup after 3 seconds
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowNewsletterPopup(true);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
@@ -32,7 +21,7 @@ export default function Landing() {
       <div className="absolute top-4 right-4 z-50">
         <ThemeToggle />
       </div>
-      
+
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         {/* Background GIF */}
@@ -56,8 +45,8 @@ export default function Landing() {
           </div>
 
           {/* Hero Title */}
-          <h1 className="text-4xl md:text-10xl lg:text-7xl font-serif text-white leading-tight mb-8">
-            Every empty space is an opportunity
+          <h1 className="text-4xl md:text-12xl lg:text-9xl font-serif text-white leading-tight mb-8">
+            Every empty Space is an Opportunity
           </h1>
 
           {/* Hero Subtitle */}
@@ -379,12 +368,6 @@ export default function Landing() {
           </p>
         </div>
       </footer>
-
-      {/* Newsletter Popup */}
-      <NewsletterPopup
-        isOpen={showNewsletterPopup}
-        onClose={() => setShowNewsletterPopup(false)}
-      />
     </div>
   );
 }
