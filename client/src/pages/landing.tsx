@@ -3,7 +3,16 @@ import { useState, useEffect } from "react";
 import backgroundGif from "@assets/10001_6-ezgif.com-optimize_1756984241859.gif";
 import NewsletterPopup from "../components/newsletter-popup";
 import ThemeToggle from "../components/theme-toggle";
-import { Building2, TrendingUp, Users, BarChart3, Shield, Clock, MapPin, DollarSign } from "lucide-react";
+import {
+  Building2,
+  TrendingUp,
+  Users,
+  BarChart3,
+  Shield,
+  Clock,
+  MapPin,
+  DollarSign,
+} from "lucide-react";
 
 export default function Landing() {
   const [showNewsletterPopup, setShowNewsletterPopup] = useState(false);
@@ -19,6 +28,11 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
+      {/* Theme Toggle at top */}
+      <div className="absolute top-4 right-4 z-50">
+        <ThemeToggle />
+      </div>
+      
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         {/* Background GIF */}
@@ -30,13 +44,8 @@ export default function Landing() {
           />
           <div className="absolute inset-0 bg-black bg-opacity-40"></div>
         </div>
-        
+
         <div className="relative z-10 text-center px-6 max-w-4xl">
-          {/* Theme toggle - positioned at top right */}
-          <div className="absolute top-6 right-6">
-            <ThemeToggle />
-          </div>
-          
           {/* Logo */}
           <div className="mb-8">
             <img
@@ -47,7 +56,7 @@ export default function Landing() {
           </div>
 
           {/* Hero Title */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white leading-tight mb-8">
+          <h1 className="text-4xl md:text-10xl lg:text-7xl font-serif text-white leading-tight mb-8">
             Every empty space is an opportunity
           </h1>
 
@@ -73,19 +82,22 @@ export default function Landing() {
           <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
             Built for Three Audiences
           </h2>
-          
+
           <div className="grid lg:grid-cols-3 gap-12">
             {/* For Cities */}
             <div className="group">
               <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
                 <div className="text-center mb-8">
                   <Building2 className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">For Cities</h3>
+                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
+                    For Cities
+                  </h3>
                   <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Optimize urban density and generate revenue through data-driven space management
+                    Optimize urban density and generate revenue through
+                    data-driven space management
                   </p>
                 </div>
-                
+
                 <div className="flex-1">
                   <ul className="space-y-4 text-black dark:text-white mb-8">
                     <li className="flex items-start">
@@ -122,12 +134,15 @@ export default function Landing() {
               <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
                 <div className="text-center mb-8">
                   <TrendingUp className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">For Landlords</h3>
+                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
+                    For Landlords
+                  </h3>
                   <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Maximize ROI with flexible rental strategies and comprehensive property tools
+                    Maximize ROI with flexible rental strategies and
+                    comprehensive property tools
                   </p>
                 </div>
-                
+
                 <div className="flex-1">
                   <ul className="space-y-4 text-black dark:text-white mb-8">
                     <li className="flex items-start">
@@ -166,12 +181,15 @@ export default function Landing() {
               <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
                 <div className="text-center mb-8">
                   <Users className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">For Everyone</h3>
+                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
+                    For Everyone
+                  </h3>
                   <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Access flexible, affordable spaces with community-focused features
+                    Access flexible, affordable spaces with community-focused
+                    features
                   </p>
                 </div>
-                
+
                 <div className="flex-1">
                   <ul className="space-y-4 text-black dark:text-white mb-8">
                     <li className="flex items-start">
@@ -214,31 +232,55 @@ export default function Landing() {
           <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
             Solving Universal Housing Challenges
           </h2>
-          
+
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="text-center lg:text-left">
-              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">The Problem</h3>
+              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">
+                The Problem
+              </h3>
               <div className="space-y-4 text-lg text-black dark:text-white">
-                <p>Cities struggle with underutilized properties while housing costs soar</p>
-                <p>Landlords face vacancy losses and inflexible long-term commitments</p>
-                <p>Renters need affordable, flexible solutions for temporary needs</p>
-                <p>Market inefficiencies waste valuable urban space and economic potential</p>
+                <p>
+                  Cities struggle with underutilized properties while housing
+                  costs soar
+                </p>
+                <p>
+                  Landlords face vacancy losses and inflexible long-term
+                  commitments
+                </p>
+                <p>
+                  Renters need affordable, flexible solutions for temporary
+                  needs
+                </p>
+                <p>
+                  Market inefficiencies waste valuable urban space and economic
+                  potential
+                </p>
               </div>
             </div>
-            
+
             <div className="text-center lg:text-left">
-              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">Our Solution</h3>
+              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">
+                Our Solution
+              </h3>
               <div className="space-y-4 text-lg text-black dark:text-white">
-                <p>Dynamic platform connecting space owners with short-term renters</p>
-                <p>Hourly and daily rental flexibility maximizing property utilization</p>
+                <p>
+                  Dynamic platform connecting space owners with short-term
+                  renters
+                </p>
+                <p>
+                  Hourly and daily rental flexibility maximizing property
+                  utilization
+                </p>
                 <p>Data-driven insights for optimal pricing and availability</p>
-                <p>Seamless booking system with built-in trust and safety features</p>
+                <p>
+                  Seamless booking system with built-in trust and safety
+                  features
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
 
       {/* Features & Benefits */}
       <section className="py-20 px-6 bg-gray-50 dark:bg-gray-900">
@@ -246,43 +288,60 @@ export default function Landing() {
           <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
             Platform Capabilities
           </h2>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
                 <Clock className="w-8 h-8 text-white dark:text-black" />
               </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">Instant Booking</h3>
-              <p className="text-black dark:text-white">Book spaces in real-time with immediate confirmation and automated workflows</p>
+              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
+                Instant Booking
+              </h3>
+              <p className="text-black dark:text-white">
+                Book spaces in real-time with immediate confirmation and
+                automated workflows
+              </p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
                 <Shield className="w-8 h-8 text-white dark:text-black" />
               </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">Secure Platform</h3>
-              <p className="text-black dark:text-white">Enterprise-grade security with compliance standards and verified users</p>
+              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
+                Secure Platform
+              </h3>
+              <p className="text-black dark:text-white">
+                Enterprise-grade security with compliance standards and verified
+                users
+              </p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
                 <BarChart3 className="w-8 h-8 text-white dark:text-black" />
               </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">Analytics Dashboard</h3>
-              <p className="text-black dark:text-white">Comprehensive insights and performance metrics for optimization</p>
+              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
+                Analytics Dashboard
+              </h3>
+              <p className="text-black dark:text-white">
+                Comprehensive insights and performance metrics for optimization
+              </p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
                 <MapPin className="w-8 h-8 text-white dark:text-black" />
               </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">Location Intelligence</h3>
-              <p className="text-black dark:text-white">Advanced mapping and location-based search with market analysis</p>
+              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
+                Location Intelligence
+              </h3>
+              <p className="text-black dark:text-white">
+                Advanced mapping and location-based search with market analysis
+              </p>
             </div>
           </div>
         </div>
       </section>
-
 
       {/* Final CTA Section */}
       <section className="py-20 px-6 bg-black dark:bg-white">
@@ -291,7 +350,8 @@ export default function Landing() {
             Ready to Transform Your Space Strategy?
           </h2>
           <p className="text-xl text-white dark:text-black mb-12 max-w-3xl mx-auto">
-            Join thousands of cities, landlords, and users who are optimizing their space utilization with Current Dynamics.
+            Join thousands of cities, landlords, and users who are optimizing
+            their space utilization with Current Dynamics.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/time">
@@ -321,9 +381,9 @@ export default function Landing() {
       </footer>
 
       {/* Newsletter Popup */}
-      <NewsletterPopup 
-        isOpen={showNewsletterPopup} 
-        onClose={() => setShowNewsletterPopup(false)} 
+      <NewsletterPopup
+        isOpen={showNewsletterPopup}
+        onClose={() => setShowNewsletterPopup(false)}
       />
     </div>
   );
