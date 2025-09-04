@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { useState, useEffect } from "react";
 import backgroundGif from "@assets/10001_6-ezgif.com-optimize_1756984241859.gif";
 import NewsletterPopup from "../components/newsletter-popup";
+import ThemeToggle from "../components/theme-toggle";
 import { Building2, TrendingUp, Users, BarChart3, Shield, Clock, MapPin, DollarSign } from "lucide-react";
 
 export default function Landing() {
@@ -31,6 +32,11 @@ export default function Landing() {
         </div>
         
         <div className="relative z-10 text-center px-6 max-w-4xl">
+          {/* Theme toggle - positioned at top right */}
+          <div className="absolute top-6 right-6">
+            <ThemeToggle />
+          </div>
+          
           {/* Logo */}
           <div className="mb-8">
             <img
@@ -53,11 +59,11 @@ export default function Landing() {
           </div>
 
           {/* Primary CTA */}
-          <Link href="/time">
+          <a href="/api/login">
             <button className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-xl font-medium border-2 border-black transition-all duration-200">
               Get Started
             </button>
-          </Link>
+          </a>
         </div>
       </section>
 
