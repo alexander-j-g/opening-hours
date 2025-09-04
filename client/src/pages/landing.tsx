@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 export default function Landing() {
-
   return (
     <div className="min-h-screen bg-white dark:bg-black">
       {/* Theme Toggle at top */}
@@ -31,7 +30,7 @@ export default function Landing() {
             alt=""
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black bg-opacity-20"></div>
+          <div className="absolute inset-0 bg-black bg-opacity-0"></div>
         </div>
 
         <div className="relative z-10 text-center px-6 max-w-4xl">
@@ -45,12 +44,24 @@ export default function Landing() {
           </div>
 
           {/* Hero Title */}
-          <h1 className="text-4xl md:text-12xl lg:text-9xl font-serif text-white leading-tight mb-8" style={{textShadow: '2px 2px 0px black, -2px -2px 0px black, 2px -2px 0px black, -2px 2px 0px black'}}>
+          <h1
+            className="text-4xl md:text-12xl lg:text-9xl font-serif text-white leading-tight mb-8"
+            style={{
+              textShadow:
+                "1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black",
+            }}
+          >
             Every empty Space is an Opportunity
           </h1>
 
           {/* Hero Subtitle */}
-          <div className="text-xl md:text-2xl text-white mb-12 space-y-3 max-w-3xl mx-auto" style={{textShadow: '1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black'}}>
+          <div
+            className="text-xl md:text-2xl text-white mb-12 space-y-3 max-w-3xl mx-auto"
+            style={{
+              textShadow:
+                "1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black",
+            }}
+          >
             <p>Rent by the day not by the year</p>
             <p>Transform your unused property into income</p>
             <p>Make space work for everyone</p>
