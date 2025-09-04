@@ -233,78 +233,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Social Proof & Trust Signals */}
-      <section className="py-20 px-6 bg-white dark:bg-black">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
-            Trusted by Communities Worldwide
-          </h2>
-          
-          {/* Usage Statistics */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-black dark:text-white mb-4">10,000+</div>
-              <p className="text-xl text-black dark:text-white">Spaces Listed</p>
-            </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-black dark:text-white mb-4">50+</div>
-              <p className="text-xl text-black dark:text-white">Partner Cities</p>
-            </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-black dark:text-white mb-4">98%</div>
-              <p className="text-xl text-black dark:text-white">User Satisfaction</p>
-            </div>
-          </div>
-
-          {/* Testimonials by Audience */}
-          <div className="grid lg:grid-cols-3 gap-8">
-            <div className="bg-gray-50 dark:bg-gray-900 border-2 border-black dark:border-white p-8">
-              <p className="text-lg text-black dark:text-white italic mb-6">
-                "Current Dynamics helped us increase property utilization by 40% and generate $2M in additional tax revenue."
-              </p>
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
-                  <Building2 className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-black dark:text-white font-semibold">Maria Rodriguez</p>
-                  <p className="text-gray-600 dark:text-gray-300">City Planning Director</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-gray-50 dark:bg-gray-900 border-2 border-black dark:border-white p-8">
-              <p className="text-lg text-black dark:text-white italic mb-6">
-                "I've doubled my property income with flexible hourly rentals. The platform handles everything seamlessly."
-              </p>
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-4">
-                  <TrendingUp className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-black dark:text-white font-semibold">James Chen</p>
-                  <p className="text-gray-600 dark:text-gray-300">Property Owner</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-gray-50 dark:bg-gray-900 border-2 border-black dark:border-white p-8">
-              <p className="text-lg text-black dark:text-white italic mb-6">
-                "Perfect for my freelance work. I can book professional spaces by the hour whenever I need them."
-              </p>
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-4">
-                  <Users className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-black dark:text-white font-semibold">Sarah Kim</p>
-                  <p className="text-gray-600 dark:text-gray-300">Creative Professional</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Features & Benefits */}
       <section className="py-20 px-6 bg-gray-50 dark:bg-gray-900">
@@ -349,52 +277,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Case Studies/Success Stories */}
-      <section className="py-20 px-6 bg-white dark:bg-black">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
-            Success Stories
-          </h2>
-          
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* City Partnership */}
-            <div className="bg-blue-50 dark:bg-blue-900 border-2 border-blue-600 p-8">
-              <Building2 className="w-12 h-12 text-blue-600 mb-6" />
-              <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Portland Partnership</h3>
-              <p className="text-black dark:text-white mb-6">
-                Downtown office optimization resulted in 35% increased utilization and $1.8M additional tax revenue in year one.
-              </p>
-              <div className="text-blue-600 font-bold text-xl">
-                +35% Space Utilization
-              </div>
-            </div>
-
-            {/* Landlord Success */}
-            <div className="bg-green-50 dark:bg-green-900 border-2 border-green-600 p-8">
-              <TrendingUp className="w-12 h-12 text-green-600 mb-6" />
-              <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Revenue Transformation</h3>
-              <p className="text-black dark:text-white mb-6">
-                Commercial property owner increased building revenue by 60% through strategic hourly rentals alongside traditional leases.
-              </p>
-              <div className="text-green-600 font-bold text-xl">
-                +60% Revenue Growth
-              </div>
-            </div>
-
-            {/* Community Impact */}
-            <div className="bg-purple-50 dark:bg-purple-900 border-2 border-purple-600 p-8">
-              <Users className="w-12 h-12 text-purple-600 mb-6" />
-              <h3 className="text-2xl font-semibold text-black dark:text-white mb-4">Community Empowerment</h3>
-              <p className="text-black dark:text-white mb-6">
-                Small businesses and creatives found affordable workspace solutions, with 94% reporting increased productivity.
-              </p>
-              <div className="text-purple-600 font-bold text-xl">
-                94% Satisfaction Rate
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Final CTA Section */}
       <section className="py-20 px-6 bg-black dark:bg-white">
