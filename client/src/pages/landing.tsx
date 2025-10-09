@@ -68,11 +68,11 @@ export default function Landing() {
           </div>
 
           {/* Primary CTA */}
-          <a href="/api/login">
+          <Link href="/time">
             <button className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-xl font-medium border-2 border-black transition-all duration-200">
               Get Started
             </button>
-          </a>
+          </Link>
         </div>
       </section>
 
