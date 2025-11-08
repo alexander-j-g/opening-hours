@@ -39,7 +39,7 @@ export default function LanguageChooser() {
             className={`cursor-pointer ${
               language === lang.code
                 ? 'bg-black dark:bg-white text-white dark:text-black font-bold'
-                : 'text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800'
+                : 'text-black dark:text-white hover:underline hover:bg-transparent focus:bg-transparent'
             }`}
             data-testid={`language-${lang.code}`}
           >
