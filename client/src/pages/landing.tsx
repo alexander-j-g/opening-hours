@@ -1,384 +1,117 @@
 import { Link } from "wouter";
-import { useState, useEffect } from "react";
-import backgroundGif from "@assets/10001_6-ezgif.com-optimize_1756984241859.gif";
 import ThemeToggle from "../components/theme-toggle";
-import {
-  Building2,
-  TrendingUp,
-  Users,
-  BarChart3,
-  Shield,
-  Clock,
-  MapPin,
-  DollarSign,
-} from "lucide-react";
 
 export default function Landing() {
   return (
     <div className="min-h-screen bg-white dark:bg-black">
-      {/* Theme Toggle at top */}
-      <div className="absolute top-4 right-4 z-50">
-        <ThemeToggle />
-      </div>
-
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center">
-        {/* Background GIF */}
-        <div className="absolute inset-0 w-full h-full">
-          <img
-            src={backgroundGif}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-0"></div>
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-4xl">
+      {/* Top Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-black border-b border-black dark:border-white">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           {/* Logo */}
-          <div className="mb-8">
+          <div className="flex items-center">
             <img
               src="/bee-logo.png"
               alt="Current Dynamics"
-              className="h-12 w-12 object-contain mx-auto"
+              className="h-8 w-8 object-contain"
             />
           </div>
 
+          {/* Navigation Links */}
+          <div className="flex items-center space-x-12">
+            <Link href="/about">
+              <a className="text-black dark:text-white hover:underline">About</a>
+            </Link>
+            <Link href="/time">
+              <a className="text-black dark:text-white hover:underline">Find a Space</a>
+            </Link>
+            <Link href="/add-space">
+              <a className="text-black dark:text-white hover:underline">Offer a Space</a>
+            </Link>
+            <span className="text-black dark:text-white">English</span>
+            <ThemeToggle />
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main className="pt-32 pb-20 px-6">
+        <div className="max-w-4xl mx-auto">
           {/* Hero Title */}
-          <h1
-            className="text-4xl md:text-12xl lg:text-9xl font-serif text-white leading-tight mb-8"
-            style={{
-              textShadow:
-                "1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black",
-            }}
-          >
+          <h1 className="text-5xl md:text-6xl font-normal text-black dark:text-white mb-16 leading-tight">
             Every empty Space is an Opportunity
           </h1>
 
-          {/* Hero Subtitle */}
-          <div
-            className="text-xl md:text-2xl text-white mb-12 space-y-3 max-w-3xl mx-auto"
-            style={{
-              textShadow:
-                "1px 1px 0px black, -1px -1px 0px black, 1px -1px 0px black, -1px 1px 0px black",
-            }}
-          >
-            <p>Rent by the day not by the year</p>
-            <p>Transform your unused property into income</p>
-            <p>Make space work for everyone</p>
+          {/* Main Text Content */}
+          <div className="space-y-8 text-lg md:text-xl text-black dark:text-white leading-relaxed mb-16">
+            <p>
+              Current dynamics is a platform that makes it possible to purchase a little
+              time in spaces that are currently vacant.
+            </p>
+
+            <p>
+              By keeping the minimum timeframe of a rental as small as an hour, the
+              consumer can try out a space at extremely small cost.
+            </p>
+
+            <p>
+              By taking care of all legal and logistical work, the landlord can enjoy
+              additional income without any additional efforts.
+            </p>
+
+            <p>
+              By making it possible to use spaces that were previously inaccessible, cities
+              reduce vacancies, become more vibrant and offer more to their citizens.
+            </p>
+
+            <p>
+              Having a beautiful dedicated space for a few hours, at ones free disposal, to
+              serve a drink, exhibit work or play a game should be a quick and gratifying
+              process in a contemporary city, and current dynamics will make it as easy
+              as we deserve.
+            </p>
+
+            <p>
+              We are currently looking for partners that{" "}
+              <a href="#" className="underline">
+                own buildings they want to make accessible
+              </a>{" "}
+              and{" "}
+              <a href="#" className="underline">
+                municipalities that want to counter urban vacancies
+              </a>{" "}
+              to develop pilot projects.
+            </p>
           </div>
 
-          {/* Primary CTA */}
-          <Link href="/time">
-            <button className="bg-white text-black hover:bg-gray-100 px-10 py-4 text-xl font-medium border-2 border-black transition-all duration-200">
-              Get Started
-            </button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Audience Split Section */}
-      <section className="py-20 px-6 bg-white dark:bg-black">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
-            Built for Three Audiences
-          </h2>
-
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* For Cities */}
-            <div className="group">
-              <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
-                <div className="text-center mb-8">
-                  <Building2 className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
-                    For Cities
-                  </h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Optimize urban density and generate revenue through
-                    data-driven space management
-                  </p>
-                </div>
-
-                <div className="flex-1">
-                  <ul className="space-y-4 text-black dark:text-white mb-8">
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Urban density optimization</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Tax revenue generation</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Housing crisis solutions</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Regulatory compliance</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Economic impact metrics</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-6 text-lg font-medium border-2 border-blue-600 transition-all duration-200">
-                  Request Policy Brief
-                </button>
-              </div>
+          {/* Call to Action Links */}
+          <div className="space-y-6 text-lg md:text-xl">
+            <div className="flex items-baseline">
+              <span className="font-normal text-black dark:text-white mr-2">For Cities:</span>
+              <a href="#" className="italic text-black dark:text-white hover:underline">
+                Get in Touch
+              </a>
             </div>
 
-            {/* For Landlords */}
-            <div className="group">
-              <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
-                <div className="text-center mb-8">
-                  <TrendingUp className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
-                    For Landlords
-                  </h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Maximize ROI with flexible rental strategies and
-                    comprehensive property tools
-                  </p>
-                </div>
-
-                <div className="flex-1">
-                  <ul className="space-y-4 text-black dark:text-white mb-8">
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Revenue optimization</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Property management tools</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Market analytics</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Tenant screening</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Maintenance coordination</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <Link href="/add-space" className="block">
-                  <button className="w-full bg-green-600 hover:bg-green-700 text-white py-4 px-6 text-lg font-medium border-2 border-green-600 transition-all duration-200">
-                    Calculate Earnings
-                  </button>
-                </Link>
-              </div>
+            <div className="flex items-baseline">
+              <span className="font-normal text-black dark:text-white mr-2">For Landlords:</span>
+              <Link href="/add-space">
+                <a className="italic text-black dark:text-white hover:underline">
+                  Calculate your Earnings
+                </a>
+              </Link>
             </div>
 
-            {/* For Everyone */}
-            <div className="group">
-              <div className="bg-white dark:bg-black border-2 border-black dark:border-white p-8 h-full flex flex-col hover:shadow-xl transition-all duration-300">
-                <div className="text-center mb-8">
-                  <Users className="w-20 h-20 mx-auto text-black dark:text-white mb-6" />
-                  <h3 className="text-3xl font-serif text-black dark:text-white mb-6">
-                    For Everyone
-                  </h3>
-                  <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                    Access flexible, affordable spaces with community-focused
-                    features
-                  </p>
-                </div>
-
-                <div className="flex-1">
-                  <ul className="space-y-4 text-black dark:text-white mb-8">
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Flexible rental options</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Community features</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Affordability</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Easy booking process</span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-2xl mr-3">•</span>
-                      <span>Location diversity</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <Link href="/time" className="block">
-                  <button className="w-full bg-purple-600 hover:bg-purple-700 text-white py-4 px-6 text-lg font-medium border-2 border-purple-600 transition-all duration-200">
-                    Find Space
-                  </button>
-                </Link>
-              </div>
+            <div className="flex items-baseline">
+              <span className="font-normal text-black dark:text-white mr-2">For Everyone:</span>
+              <Link href="/time">
+                <a className="italic text-black dark:text-white hover:underline">
+                  Find a Space
+                </a>
+              </Link>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Problem/Solution Narrative */}
-      <section className="py-20 px-6 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
-            Solving Universal Housing Challenges
-          </h2>
-
-          <div className="grid lg:grid-cols-2 gap-16">
-            <div className="text-center lg:text-left">
-              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">
-                The Problem
-              </h3>
-              <div className="space-y-4 text-lg text-black dark:text-white">
-                <p>
-                  Cities struggle with underutilized properties while housing
-                  costs soar
-                </p>
-                <p>
-                  Landlords face vacancy losses and inflexible long-term
-                  commitments
-                </p>
-                <p>
-                  Renters need affordable, flexible solutions for temporary
-                  needs
-                </p>
-                <p>
-                  Market inefficiencies waste valuable urban space and economic
-                  potential
-                </p>
-              </div>
-            </div>
-
-            <div className="text-center lg:text-left">
-              <h3 className="text-2xl font-serif text-black dark:text-white mb-6">
-                Our Solution
-              </h3>
-              <div className="space-y-4 text-lg text-black dark:text-white">
-                <p>
-                  Dynamic platform connecting space owners with short-term
-                  renters
-                </p>
-                <p>
-                  Hourly and daily rental flexibility maximizing property
-                  utilization
-                </p>
-                <p>Data-driven insights for optimal pricing and availability</p>
-                <p>
-                  Seamless booking system with built-in trust and safety
-                  features
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features & Benefits */}
-      <section className="py-20 px-6 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-serif text-center text-black dark:text-white mb-16">
-            Platform Capabilities
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
-                <Clock className="w-8 h-8 text-white dark:text-black" />
-              </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
-                Instant Booking
-              </h3>
-              <p className="text-black dark:text-white">
-                Book spaces in real-time with immediate confirmation and
-                automated workflows
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
-                <Shield className="w-8 h-8 text-white dark:text-black" />
-              </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
-                Secure Platform
-              </h3>
-              <p className="text-black dark:text-white">
-                Enterprise-grade security with compliance standards and verified
-                users
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
-                <BarChart3 className="w-8 h-8 text-white dark:text-black" />
-              </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
-                Analytics Dashboard
-              </h3>
-              <p className="text-black dark:text-white">
-                Comprehensive insights and performance metrics for optimization
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 bg-black dark:bg-white rounded-full flex items-center justify-center mx-auto mb-6">
-                <MapPin className="w-8 h-8 text-white dark:text-black" />
-              </div>
-              <h3 className="text-xl font-semibold text-black dark:text-white mb-4">
-                Location Intelligence
-              </h3>
-              <p className="text-black dark:text-white">
-                Advanced mapping and location-based search with market analysis
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA Section */}
-      <section className="py-20 px-6 bg-black dark:bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-serif text-white dark:text-black mb-8">
-            Ready to Transform Your Space Strategy?
-          </h2>
-          <p className="text-xl text-white dark:text-black mb-12 max-w-3xl mx-auto">
-            Join thousands of cities, landlords, and users who are optimizing
-            their space utilization with Current Dynamics.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link href="/time">
-              <button className="bg-white dark:bg-black text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 px-10 py-4 text-lg font-medium border-2 border-white dark:border-black transition-all duration-200">
-                Explore Spaces
-              </button>
-            </Link>
-            <Link href="/add-space">
-              <button className="bg-transparent text-white dark:text-black hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-white px-10 py-4 text-lg font-medium border-2 border-white dark:border-black transition-all duration-200">
-                List Your Space
-              </button>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-white dark:bg-black py-12 px-6 border-t-2 border-black dark:border-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-black dark:text-white text-lg font-serif mb-2">
-            Building a machinic infrastructure of the common.
-          </p>
-          <p className="text-gray-600 dark:text-gray-300">
-            Current Dynamics - Making space work for everyone
-          </p>
-        </div>
-      </footer>
+      </main>
     </div>
   );
 }
