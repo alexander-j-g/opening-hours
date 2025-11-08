@@ -2,9 +2,12 @@ import { Link } from "wouter";
 import ThemeToggle from "../components/theme-toggle";
 import LanguageChooser from "../components/language-chooser";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 export default function Landing() {
   const { t } = useLanguage();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-white dark:bg-black">
@@ -21,7 +24,7 @@ export default function Landing() {
           </div>
 
           {/* Navigation Links */}
-          <div className="flex items-center space-x-12">
+          <div className="hidden md:flex items-center space-x-12">
             <Link href="/about" className="text-black dark:text-white hover:underline">
               {t.nav.about}
             </Link>
@@ -34,7 +37,37 @@ export default function Landing() {
             <LanguageChooser />
             <ThemeToggle />
           </div>
+
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
+            <LanguageChooser />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="ml-4 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+              aria-label="Toggle mobile menu"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden px-6 py-4 border-t border-black dark:border-white">
+            <div className="flex flex-col space-y-4">
+              <Link href="/about" className="text-black dark:text-white hover:underline" onClick={() => setMobileMenuOpen(false)}>
+                {t.nav.about}
+              </Link>
+              <Link href="/time" className="text-black dark:text-white hover:underline" onClick={() => setMobileMenuOpen(false)}>
+                {t.nav.findSpace}
+              </Link>
+              <Link href="/add-space" className="text-black dark:text-white hover:underline" onClick={() => setMobileMenuOpen(false)}>
+                {t.nav.offerSpace}
+              </Link>
+              <ThemeToggle />
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Main Content */}
