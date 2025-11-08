@@ -1,7 +1,11 @@
 import { Link } from "wouter";
 import ThemeToggle from "../components/theme-toggle";
+import LanguageChooser from "../components/language-chooser";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Landing() {
+  const { t } = useLanguage();
+
   return (
     <div className="min-h-screen bg-white dark:bg-black">
       {/* Top Navigation */}
@@ -18,16 +22,16 @@ export default function Landing() {
 
           {/* Navigation Links */}
           <div className="flex items-center space-x-12">
-            <Link href="/about">
-              <a className="text-black dark:text-white hover:underline">About</a>
+            <Link href="/about" className="text-black dark:text-white hover:underline">
+              {t.nav.about}
             </Link>
-            <Link href="/time">
-              <a className="text-black dark:text-white hover:underline">Find a Space</a>
+            <Link href="/time" className="text-black dark:text-white hover:underline">
+              {t.nav.findSpace}
             </Link>
-            <Link href="/add-space">
-              <a className="text-black dark:text-white hover:underline">Offer a Space</a>
+            <Link href="/add-space" className="text-black dark:text-white hover:underline">
+              {t.nav.offerSpace}
             </Link>
-            <span className="text-black dark:text-white">English</span>
+            <LanguageChooser />
             <ThemeToggle />
           </div>
         </div>
@@ -38,75 +42,64 @@ export default function Landing() {
         <div className="max-w-4xl mx-auto">
           {/* Hero Title */}
           <h1 className="text-5xl md:text-6xl font-normal text-black dark:text-white mb-16 leading-tight">
-            Every empty Space is an Opportunity
+            {t.hero.title}
           </h1>
 
           {/* Main Text Content */}
           <div className="space-y-8 text-lg md:text-xl text-black dark:text-white leading-relaxed mb-16">
             <p>
-              Current dynamics is a platform that makes it possible to purchase a little
-              time in spaces that are currently vacant.
+              {t.content.paragraph1}
             </p>
 
             <p>
-              By keeping the minimum timeframe of a rental as small as an hour, the
-              consumer can try out a space at extremely small cost.
+              {t.content.paragraph2}
             </p>
 
             <p>
-              By taking care of all legal and logistical work, the landlord can enjoy
-              additional income without any additional efforts.
+              {t.content.paragraph3}
             </p>
 
             <p>
-              By making it possible to use spaces that were previously inaccessible, cities
-              reduce vacancies, become more vibrant and offer more to their citizens.
+              {t.content.paragraph4}
             </p>
 
             <p>
-              Having a beautiful dedicated space for a few hours, at ones free disposal, to
-              serve a drink, exhibit work or play a game should be a quick and gratifying
-              process in a contemporary city, and current dynamics will make it as easy
-              as we deserve.
+              {t.content.paragraph5}
             </p>
 
             <p>
-              We are currently looking for partners that{" "}
+              {t.content.paragraph6.text}{" "}
               <a href="#" className="underline">
-                own buildings they want to make accessible
+                {t.content.paragraph6.ownBuildings}
               </a>{" "}
-              and{" "}
+              {t.content.paragraph6.and}{" "}
               <a href="#" className="underline">
-                municipalities that want to counter urban vacancies
+                {t.content.paragraph6.municipalities}
               </a>{" "}
-              to develop pilot projects.
+              {t.content.paragraph6.develop}
             </p>
           </div>
 
           {/* Call to Action Links */}
           <div className="space-y-6 text-lg md:text-xl">
             <div className="flex items-baseline">
-              <span className="font-normal text-black dark:text-white mr-2">For Cities:</span>
+              <span className="font-normal text-black dark:text-white mr-2">{t.cta.cities}</span>
               <a href="#" className="italic text-black dark:text-white hover:underline">
-                Get in Touch
+                {t.cta.citiesLink}
               </a>
             </div>
 
             <div className="flex items-baseline">
-              <span className="font-normal text-black dark:text-white mr-2">For Landlords:</span>
-              <Link href="/add-space">
-                <a className="italic text-black dark:text-white hover:underline">
-                  Calculate your Earnings
-                </a>
+              <span className="font-normal text-black dark:text-white mr-2">{t.cta.landlords}</span>
+              <Link href="/add-space" className="italic text-black dark:text-white hover:underline">
+                {t.cta.landlordsLink}
               </Link>
             </div>
 
             <div className="flex items-baseline">
-              <span className="font-normal text-black dark:text-white mr-2">For Everyone:</span>
-              <Link href="/time">
-                <a className="italic text-black dark:text-white hover:underline">
-                  Find a Space
-                </a>
+              <span className="font-normal text-black dark:text-white mr-2">{t.cta.everyone}</span>
+              <Link href="/time" className="italic text-black dark:text-white hover:underline">
+                {t.cta.everyoneLink}
               </Link>
             </div>
           </div>
