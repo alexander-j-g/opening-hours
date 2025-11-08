@@ -22,7 +22,7 @@ export default function LanguageChooser() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-1 px-3 py-1.5 text-sm bg-white dark:bg-black border border-black dark:border-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+      <DropdownMenuTrigger className="flex items-center gap-1 px-3 py-1.5 text-sm bg-white dark:bg-black border border-black dark:border-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 outline-none focus:outline-none">
         {currentLanguage?.label || 'EN'}
         <ChevronDown className="h-3 w-3" />
       </DropdownMenuTrigger>
