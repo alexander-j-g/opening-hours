@@ -24,7 +24,7 @@ export default function LanguageChooser() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <div 
-          className="flex items-center gap-1 px-3 py-1.5 text-sm bg-white dark:bg-black border border-black dark:border-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 cursor-pointer"
+          className="flex items-center gap-1 px-3 py-1.5 text-sm bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200 cursor-pointer text-black dark:text-white"
           tabIndex={0}
         >
           {currentLanguage?.label || 'EN'}
