@@ -72,7 +72,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col pb-4" style={{ fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif' }}>
-      <div className="w-full border-y border-black">
+      <div className="w-full border-y border-black flex flex-col flex-1">
 
         {/* Wordmark — sticky, full width on both layouts */}
         <div className="sticky top-0 z-50 flex items-stretch h-[26px]">
@@ -205,7 +205,7 @@ export default function Landing() {
         </Link>
 
         {/* Footer */}
-        <div className="flex items-center justify-between lg:justify-center lg:gap-8 px-4 py-3">
+        <div className="mt-auto flex items-center justify-between lg:justify-center lg:gap-8 px-4 py-3">
           <LanguageChooser />
           <span className="text-xs text-gray-400">© Current Dynamics, 2026</span>
         </div>
