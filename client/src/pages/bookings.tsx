@@ -52,7 +52,7 @@ export default function Bookings() {
           <h2 className="text-xl font-bold mb-4">Sign In Required</h2>
           <p className="text-lg mb-6">You need to sign in to view your bookings</p>
           <div className="space-y-4">
-            <a href="/api/login" className="citybee-button px-6 py-2 block">Sign In</a>
+            <Link href="/login" className="citybee-button px-6 py-2 block">Sign In</Link>
             <Link href="/">
               <button className="citybee-button px-6 py-2">Browse Spaces</button>
             </Link>

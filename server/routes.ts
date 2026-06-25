@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage, seedDatabase } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated, toPublicUser } from "./localAuth";
 import { insertSpaceSchema, insertBookingSchema, insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
 
@@ -13,26 +13,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   await seedDatabase();
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
+      const user = await storage.getUser(req.user!.id);
+      if (!user) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      res.json(toPublicUser(user));
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
-
-  // User bookings endpoint
-  app.get('/api/bookings/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const bookings = await storage.getBookingsByUser(userId);
-      res.json(bookings);
-    } catch (error) {
-      console.error("Error fetching user bookings:", error);
-      res.status(500).json({ message: "Failed to fetch bookings" });
     }
   });
 
@@ -142,9 +132,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/bookings/user", isAuthenticated, async (req: any, res) => {
+  app.get("/api/bookings/user", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user!.id;
       const bookings = await storage.getBookingsByUser(userId);
       res.json(bookings);
     } catch (error) {
@@ -153,10 +143,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/bookings/:id", isAuthenticated, async (req: any, res) => {
+  app.get("/api/bookings/:id", isAuthenticated, async (req, res) => {
     try {
       const bookingId = parseInt(req.params.id);
-      const userId = req.user.claims.sub;
+      if (isNaN(bookingId)) {
+        return res.status(400).json({ message: "Invalid booking ID" });
+      }
+      const userId = req.user!.id;
       
       const booking = await storage.getBooking(bookingId);
       if (!booking) {
@@ -175,9 +168,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/bookings", isAuthenticated, async (req: any, res) => {
+  app.post("/api/bookings", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user!.id;
       const validatedData = insertBookingSchema.parse(req.body);
       
       const booking = await storage.createBooking({
@@ -262,20 +255,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Users endpoints
-  app.post("/api/users", async (req, res) => {
-    try {
-      const validatedData = insertUserSchema.parse(req.body);
-      const user = await storage.createUser(validatedData);
-      res.status(201).json(user);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ error: "Invalid user data", details: error.errors });
-      }
-      res.status(500).json({ error: "Failed to create user" });
-    }
-  });
-
   // Newsletter subscription
   app.post("/api/newsletter", async (req, res) => {
     try {
@@ -286,7 +265,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Invalid email format", details: error.errors });
       }
-      if (error?.code === '23505') { // PostgreSQL unique constraint error
+      if ((error as { code?: string })?.code === '23505') { // PostgreSQL unique constraint error
         return res.status(409).json({ error: "Email already subscribed" });
       }
       console.error("Error creating newsletter subscription:", error);

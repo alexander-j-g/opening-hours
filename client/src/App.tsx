@@ -6,8 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Landing from "@/pages/landing";
-import TimeView from "@/pages/time-view";
-import MapView from "@/pages/map-view";
 import CombinedView from "@/pages/combined-view";
 import SpaceDetail from "@/pages/space-detail";
 import Booking from "@/pages/booking";
@@ -15,6 +13,8 @@ import Bookings from "@/pages/bookings";
 import AddSpace from "@/pages/add-space";
 import Success from "@/pages/success";
 import Profile from "@/pages/profile";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
 import About from "@/pages/about";
 import CurrentBooking from "@/pages/current-booking";
 import NotFound from "@/pages/not-found";
@@ -32,6 +32,8 @@ function Router() {
       <Route path="/current-booking/:id" component={CurrentBooking} />
       <Route path="/add-space" component={AddSpace} />
       <Route path="/profile" component={Profile} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
       <Route path="/about" component={About} />
       <Route path="/success" component={Success} />
       <Route component={NotFound} />

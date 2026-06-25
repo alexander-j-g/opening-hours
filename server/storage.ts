@@ -3,8 +3,9 @@ import { db } from "./db";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  // User operations (required for Replit Auth)
+  // User operations
   getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
 
   // Spaces
@@ -19,7 +20,7 @@ export interface IStorage {
   getBookingsBySpace(spaceId: number): Promise<Booking[]>;
   getBookingsByUser(userId: string): Promise<any[]>;
   getBooking(id: number): Promise<Booking | undefined>;
-  createBooking(booking: InsertBooking): Promise<Booking>;
+  createBooking(booking: InsertBooking & { userId: string }): Promise<Booking>;
   updateBooking(id: number, booking: Partial<InsertBooking>): Promise<Booking | undefined>;
   deleteBooking(id: number): Promise<boolean>;
 
@@ -28,9 +29,14 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  // User operations (required for Replit Auth)
+  // User operations
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
     return user || undefined;
   }
 
@@ -74,7 +80,7 @@ export class DatabaseStorage implements IStorage {
     return space;
   }
 
-  async updateSpace(id: number, data: Partial<InsertSpace & { images?: string[] }>): Promise<Space | undefined> {
+  async updateSpace(id: number, data: Partial<InsertSpace>): Promise<Space | undefined> {
     const [space] = await db
       .update(spaces)
       .set({
@@ -134,7 +140,7 @@ export class DatabaseStorage implements IStorage {
     return booking || undefined;
   }
 
-  async createBooking(insertBooking: InsertBooking): Promise<Booking> {
+  async createBooking(insertBooking: InsertBooking & { userId: string }): Promise<Booking> {
     const [booking] = await db
       .insert(bookings)
       .values(insertBooking)

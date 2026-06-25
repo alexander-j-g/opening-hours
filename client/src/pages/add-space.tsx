@@ -201,7 +201,7 @@ export default function AddSpace() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Button asChild className="w-full">
-              <a href="/api/login">Sign In</a>
+              <Link href="/login">Sign In</Link>
             </Button>
             <Button variant="outline" asChild className="w-full">
               <Link href="/">Browse Spaces</Link>

@@ -92,7 +92,7 @@
   * {
     @apply border-border;
     border-radius: 0 !important;
-    font-family: "Times New Roman", serif !important;
+    font-family: Helvetica, Arial, sans-serif !important;
   }
 
   body {
@@ -227,6 +227,11 @@
     font-weight: 500 !important;
     outline: none;
     letter-spacing: -0.05rem !important;
+  }
+
+  /* Wordmark header uses Times New Roman */
+  .wordmark-text {
+    font-family: "Times New Roman", Times, serif !important;
   }
 
   /* Make h4 elements not bold */

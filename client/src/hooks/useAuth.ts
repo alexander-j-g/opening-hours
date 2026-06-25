@@ -1,9 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import type { User } from "@shared/schema";
+import { getQueryFn } from "@/lib/queryClient";
+import type { PublicUser } from "@shared/schema";
 
 export function useAuth() {
-  const { data: user, isLoading } = useQuery<User>({
+  const { data: user, isLoading } = useQuery<PublicUser | null>({
     queryKey: ["/api/auth/user"],
+    // 401 (logged out) is a normal state, not an error
+    queryFn: getQueryFn({ on401: "returnNull" }),
     retry: false,
   });
 

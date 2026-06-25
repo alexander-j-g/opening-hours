@@ -10,14 +10,15 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>('de');
   const [isInitialized, setIsInitialized] = useState(false);
 
   // Initialize language from localStorage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem("language") as Language;
-      if (stored && (stored === 'en' || stored === 'de' || stored === 'it')) {
+      // Only restore if user explicitly chose de or it — 'en' was the old auto-default
+      if (stored === 'de' || stored === 'it') {
         setLanguageState(stored);
       }
       setIsInitialized(true);

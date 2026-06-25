@@ -1,4 +1,7 @@
 import { useAuth } from "@/hooks/useAuth";
+import { useMutation } from "@tanstack/react-query";
+import { Link, useLocation } from "wouter";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,6 +15,17 @@ import type { User as UserType } from "@shared/schema";
 
 export default function Profile() {
   const { user, isAuthenticated, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  const logoutMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("POST", "/api/auth/logout");
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setLocation("/");
+    },
+  });
 
   if (isLoading) {
     return (
@@ -34,7 +48,7 @@ export default function Profile() {
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full">
-              <a href="/api/login">Sign In</a>
+              <Link href="/login">Sign In</Link>
             </Button>
           </CardContent>
         </Card>
@@ -144,15 +158,14 @@ export default function Profile() {
               <Separator />
 
               <div className="pt-4">
-                <Button 
-                  variant="destructive" 
-                  className="w-full"
-                  asChild
+                <Button
+                  variant="destructive"
+                  className="w-full flex items-center justify-center space-x-2"
+                  onClick={() => logoutMutation.mutate()}
+                  disabled={logoutMutation.isPending}
                 >
-                  <a href="/api/logout" className="flex items-center justify-center space-x-2">
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </a>
+                  <LogOut className="w-4 h-4" />
+                  <span>{logoutMutation.isPending ? "Signing out..." : "Sign Out"}</span>
                 </Button>
               </div>
             </CardContent>

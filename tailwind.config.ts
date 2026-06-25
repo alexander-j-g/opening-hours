@@ -11,6 +11,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        "cd-glow": "#da6aa9",
+        "cd-row-blue": "#e5e9f0",
+        "cd-row-yellow": "#f5f5b8",
+        "cd-row-green": "#b5d1cc",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
