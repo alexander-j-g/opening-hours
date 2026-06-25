@@ -176,15 +176,9 @@
     border-color: white !important;
   }
 
-  /* Landing page overrides: keep light-mode colors regardless of system dark mode */
-  .dark .light-force .text-black {
+  /* Row labels keep black text in dark mode — their coloured backgrounds don't change */
+  .dark .row-label {
     color: black !important;
-  }
-  .dark .light-force .bg-white {
-    background-color: white !important;
-  }
-  .dark .light-force .border-black {
-    border-color: black !important;
   }
 
   /* Leaflet map styling */

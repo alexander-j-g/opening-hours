@@ -71,7 +71,7 @@ export default function Landing() {
   const monthly50 = (perHour * 720) / 2;
 
   return (
-    <div className="light-force min-h-screen bg-white flex flex-col pb-4" style={{ fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif' }}>
+    <div className="min-h-screen bg-white flex flex-col pb-4" style={{ fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif' }}>
       <div className="w-full border-y border-black">
 
         {/* Wordmark — sticky, full width on both layouts */}
@@ -105,7 +105,7 @@ export default function Landing() {
 
           {/* LEFT column: Über uns */}
           <div className="order-2 lg:order-none border-black lg:border-r">
-            <div className="w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-blue">
+            <div className="row-label w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-blue">
               {t.landing.rows.about}
             </div>
             <div className="px-4 py-3 space-y-3 leading-relaxed text-black text-base">
@@ -134,7 +134,7 @@ export default function Landing() {
 
             {/* Für Vermieter — calculator toggle */}
             <button
-              className="w-full px-4 py-2 text-left text-lg text-black border-b border-black cursor-pointer bg-cd-row-yellow"
+              className="row-label w-full px-4 py-2 text-left text-lg text-black border-b border-black cursor-pointer bg-cd-row-yellow"
               onClick={() => setCalcOpen(o => !o)}
             >
               {t.landing.rows.landlords}
@@ -183,14 +183,14 @@ export default function Landing() {
             </AnimatePresence>
 
             {/* Für Jeden — time page */}
-            <Link href="/time" className="block w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-green">
+            <Link href="/time" className="row-label block w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-green">
               {t.landing.rows.everyone}
             </Link>
 
             {/* Für Städte — mailto */}
             <a
               href="mailto:alexander@groiss.com?subject=Kontakt%20(St%C3%A4dte)"
-              className="block w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-blue"
+              className="row-label block w-full px-4 py-2 text-left text-lg text-black border-b border-black bg-cd-row-blue"
             >
               {t.landing.rows.cities}
             </a>
