@@ -176,6 +176,17 @@
     border-color: white !important;
   }
 
+  /* Landing page overrides: keep light-mode colors regardless of system dark mode */
+  .dark .light-force .text-black {
+    color: black !important;
+  }
+  .dark .light-force .bg-white {
+    background-color: white !important;
+  }
+  .dark .light-force .border-black {
+    border-color: black !important;
+  }
+
   /* Leaflet map styling */
   .leaflet-container {
     @apply border border-black;

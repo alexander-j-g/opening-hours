@@ -71,7 +71,7 @@ export default function Landing() {
   const monthly50 = (perHour * 720) / 2;
 
   return (
-    <div className="min-h-screen bg-white flex flex-col pb-4" style={{ fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif' }}>
+    <div className="light-force min-h-screen bg-white flex flex-col pb-4" style={{ fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif' }}>
       <div className="w-full border-y border-black">
 
         {/* Wordmark — sticky, full width on both layouts */}
