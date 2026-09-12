@@ -53,6 +53,7 @@ export function getSession() {
       // secure cookies require HTTPS; on localhost (plain HTTP) they would
       // silently break login persistence
       secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       maxAge: sessionTtl,
     },
   });

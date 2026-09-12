@@ -1,9 +1,17 @@
 import "dotenv/config";
 import express, { type Request, Response, NextFunction } from "express";
+import helmet from "helmet";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+app.use(
+  helmet({
+    // the Vite dev client and inline styles from the UI kit need this relaxed;
+    // tighten with a nonce-based CSP if that's ever revisited
+    contentSecurityPolicy: false,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 

@@ -11,7 +11,7 @@ export interface IStorage {
   // Spaces
   getSpaces(): Promise<Space[]>;
   getSpace(id: number): Promise<Space | undefined>;
-  createSpace(space: InsertSpace): Promise<Space>;
+  createSpace(space: InsertSpace & { userId: string }): Promise<Space>;
   updateSpace(id: number, space: Partial<InsertSpace>): Promise<Space | undefined>;
   deleteSpace(id: number): Promise<boolean>;
 
@@ -72,7 +72,7 @@ export class DatabaseStorage implements IStorage {
     return space || undefined;
   }
 
-  async createSpace(insertSpace: InsertSpace): Promise<Space> {
+  async createSpace(insertSpace: InsertSpace & { userId: string }): Promise<Space> {
     const [space] = await db
       .insert(spaces)
       .values(insertSpace)

@@ -64,6 +64,7 @@ export const spaces = pgTable("spaces", {
   pricePerHour: decimal("price_per_hour", { precision: 8, scale: 3 }).notNull().default("4.333"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  userId: varchar("user_id").notNull().references(() => users.id),
 });
 
 export const bookings = pgTable("bookings", {
@@ -83,11 +84,16 @@ export const bookings = pgTable("bookings", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-export const spacesRelations = relations(spaces, ({ many }) => ({
+export const spacesRelations = relations(spaces, ({ one, many }) => ({
+  owner: one(users, {
+    fields: [spaces.userId],
+    references: [users.id],
+  }),
   bookings: many(bookings),
 }));
 
 export const usersRelations = relations(users, ({ many }) => ({
+  spaces: many(spaces),
   bookings: many(bookings),
 }));
 
@@ -124,6 +130,8 @@ export const insertSpaceSchema = createInsertSchema(spaces).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+  // userId comes from the authenticated session, never from the client
+  userId: true,
 }).extend({
   // drizzle-zod infers jsonb $type fields imprecisely; declare them explicitly
   // so z.infer matches the column types

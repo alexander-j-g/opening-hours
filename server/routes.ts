@@ -1,9 +1,20 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import rateLimit from "express-rate-limit";
 import { storage, seedDatabase } from "./storage";
 import { setupAuth, isAuthenticated, toPublicUser } from "./localAuth";
 import { insertSpaceSchema, insertBookingSchema, insertNewsletterSchema } from "@shared/schema";
 import { z } from "zod";
+
+// Applies to write endpoints that don't already sit behind the stricter
+// auth rate limiter, to blunt spam/DoS against the public API.
+const writeRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { message: "Too many requests, please try again later" },
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication
@@ -54,10 +65,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/spaces", async (req, res) => {
+  app.post("/api/spaces", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const validatedData = insertSpaceSchema.parse(req.body);
-      const space = await storage.createSpace(validatedData);
+      const space = await storage.createSpace({ ...validatedData, userId: req.user!.id });
       res.status(201).json(space);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -67,19 +78,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/spaces/:id", async (req, res) => {
+  app.put("/api/spaces/:id", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
         return res.status(400).json({ error: "Invalid space ID" });
       }
 
-      const validatedData = insertSpaceSchema.partial().parse(req.body);
-      const space = await storage.updateSpace(id, validatedData);
-      
-      if (!space) {
+      const existingSpace = await storage.getSpace(id);
+      if (!existingSpace) {
         return res.status(404).json({ error: "Space not found" });
       }
+      if (existingSpace.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      const validatedData = insertSpaceSchema.partial().parse(req.body);
+      const space = await storage.updateSpace(id, validatedData);
 
       res.json(space);
     } catch (error) {
@@ -90,18 +105,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/spaces/:id", async (req, res) => {
+  app.delete("/api/spaces/:id", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
         return res.status(400).json({ error: "Invalid space ID" });
       }
 
-      const deleted = await storage.deleteSpace(id);
-      if (!deleted) {
+      const existingSpace = await storage.getSpace(id);
+      if (!existingSpace) {
         return res.status(404).json({ error: "Space not found" });
       }
+      if (existingSpace.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
 
+      await storage.deleteSpace(id);
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ error: "Failed to delete space" });
@@ -109,20 +128,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Bookings endpoints
-  app.get("/api/bookings", async (req, res) => {
-    try {
-      const bookings = await storage.getBookings();
-      res.json(bookings);
-    } catch (error) {
-      res.status(500).json({ error: "Failed to fetch bookings" });
-    }
-  });
 
-  app.get("/api/bookings/space/:spaceId", async (req, res) => {
+  // Scoped to the space's owner — booking details (personal message, price,
+  // etc.) shouldn't be visible to arbitrary visitors.
+  app.get("/api/bookings/space/:spaceId", isAuthenticated, async (req, res) => {
     try {
       const spaceId = parseInt(req.params.spaceId);
       if (isNaN(spaceId)) {
         return res.status(400).json({ error: "Invalid space ID" });
+      }
+
+      const space = await storage.getSpace(spaceId);
+      if (!space) {
+        return res.status(404).json({ error: "Space not found" });
+      }
+      if (space.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
       }
 
       const bookings = await storage.getBookingsBySpace(spaceId);
@@ -168,16 +189,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/bookings", isAuthenticated, async (req, res) => {
+  app.post("/api/bookings", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const userId = req.user!.id;
       const validatedData = insertBookingSchema.parse(req.body);
-      
+
       const booking = await storage.createBooking({
         ...validatedData,
         userId: userId
       });
-      
+
       res.status(201).json(booking);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -187,19 +208,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/bookings/:id", async (req, res) => {
+  app.put("/api/bookings/:id", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
         return res.status(400).json({ error: "Invalid booking ID" });
       }
 
-      const validatedData = insertBookingSchema.partial().parse(req.body);
-      const booking = await storage.updateBooking(id, validatedData);
-      
-      if (!booking) {
+      const existingBooking = await storage.getBooking(id);
+      if (!existingBooking) {
         return res.status(404).json({ error: "Booking not found" });
       }
+      if (existingBooking.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      const validatedData = insertBookingSchema.partial().parse(req.body);
+      const booking = await storage.updateBooking(id, validatedData);
 
       res.json(booking);
     } catch (error) {
@@ -210,18 +235,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/bookings/:id", async (req, res) => {
+  app.delete("/api/bookings/:id", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       if (isNaN(id)) {
         return res.status(400).json({ error: "Invalid booking ID" });
       }
 
-      const deleted = await storage.deleteBooking(id);
-      if (!deleted) {
+      const existingBooking = await storage.getBooking(id);
+      if (!existingBooking) {
         return res.status(404).json({ error: "Booking not found" });
       }
+      if (existingBooking.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
 
+      await storage.deleteBooking(id);
       res.status(204).send();
     } catch (error) {
       res.status(500).json({ error: "Failed to delete booking" });
@@ -229,7 +258,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Image upload endpoint
-  app.post("/api/spaces/:id/images", async (req, res) => {
+  app.post("/api/spaces/:id/images", isAuthenticated, writeRateLimiter, async (req, res) => {
     try {
       const spaceId = parseInt(req.params.id);
       if (isNaN(spaceId)) {
@@ -245,6 +274,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!space) {
         return res.status(404).json({ error: "Space not found" });
       }
+      if (space.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
 
       const updatedImages = [...(space.images || []), imageUrl];
       const updatedSpace = await storage.updateSpace(spaceId, { images: updatedImages });
@@ -256,7 +288,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Newsletter subscription
-  app.post("/api/newsletter", async (req, res) => {
+  app.post("/api/newsletter", writeRateLimiter, async (req, res) => {
     try {
       const validatedData = insertNewsletterSchema.parse(req.body);
       const newsletter = await storage.createNewsletterSubscription(validatedData.email);
