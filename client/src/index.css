@@ -495,10 +495,10 @@
   }
   /* The logo occupies x 9.27–90.68% and y 41.5–91.8% of the video frame.
      Scale the video so the logo is exactly as wide as the text column,
-     and pull it up so the logo top tucks 3px under the header. */
+     and pull it up so the logo starts 6px below the header (no overlap). */
   .oh-hero {
     --oh-hero-w: calc((100vw - 2 * var(--oh-pad)) / 0.8141);
-    margin: calc(-0.4148 * var(--oh-hero-w) * 352 / 1920 - 3px) 0 10px;
+    margin: calc(-0.4148 * var(--oh-hero-w) * 352 / 1920 + 6px) 0 10px;
   }
   .oh-hero-video {
     width: var(--oh-hero-w);
