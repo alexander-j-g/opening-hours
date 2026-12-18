@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -226,17 +225,11 @@
     text-decoration: underline;
   }
 
-  /* Override global font for Jost buttons */
+  /* Former Jost buttons — Helvetica like everything else */
   .jost-font {
-    font-family: "Times New Roman", Times, serif;
     font-weight: 500 !important;
     outline: none;
     letter-spacing: -0.05rem !important;
-  }
-
-  /* Wordmark header uses Times New Roman */
-  .wordmark-text {
-    font-family: "Times New Roman", Times, serif !important;
   }
 
   /* Make h4 elements not bold */
@@ -332,4 +325,201 @@
   display: inline-block;
   white-space: nowrap;
   will-change: transform;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Opening Hours landing page (design: 01_design/webdesign/dec2026)
+   Desktop sizes scale with the viewport from the 1920px artboard:
+   1 design px = var(--u). Mobile (<768px) switches to fixed sizes.
+   ───────────────────────────────────────────────────────────── */
+.oh-page {
+  --u: calc(100vw / 1920);
+  --oh-bg: #f2f5eb;
+  --oh-ink: #231f20;
+  --oh-yellow: #f5f5bf;
+  --oh-pad: calc(36 * var(--u));
+  --oh-font: calc(48 * var(--u));
+  --oh-line: 1.2;
+  --oh-header-h: calc(100 * var(--u));
+  --oh-bar-h: calc(65 * var(--u));
+
+  min-height: 100vh;
+  background: var(--oh-bg);
+  color: var(--oh-ink);
+  font-size: var(--oh-font);
+  line-height: var(--oh-line);
+  overflow-x: clip;
+  padding-bottom: calc(var(--oh-bar-h) + 2 * var(--oh-font));
+  -webkit-font-smoothing: antialiased;
+}
+
+.oh-page h2 { font-size: inherit; font-weight: normal; }
+.oh-page a { color: inherit; text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 0.06em; }
+
+/* Sticky black subtitle bar */
+.oh-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: var(--oh-header-h);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(32 * var(--u));
+  background: #000;
+  color: #fff;
+  font-size: calc(57 * var(--u));
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Hero: logo loop, rendered on white and multiplied onto the page colour */
+/* No position/z-index here: the multiply blend must see the page background */
+.oh-hero {
+  margin-top: calc(-100 * var(--u));
+  pointer-events: none;
+}
+.oh-hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1920 / 352;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.oh-text {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--oh-pad);
+}
+.oh-text p + p { margin-top: calc(var(--oh-line) * 1em); }
+.oh-line { display: block; }
+.oh-intro { margin-top: calc(-12 * var(--u)); }
+
+/* Landlord calculator + side image */
+.oh-landlords {
+  display: grid;
+  grid-template-columns: calc(1179 * var(--u)) 1fr;
+  align-items: start;
+  margin-top: calc(2.4 * var(--oh-font));
+  padding: 0 var(--oh-pad);
+}
+.oh-calc { display: flex; flex-direction: column; }
+.oh-calc-row {
+  display: block;
+  padding: calc(6 * var(--u)) 0;
+}
+.oh-calc-title { background: var(--oh-yellow); }
+.oh-calc-input { background: #fff; cursor: text; }
+.oh-calc-results { background: #000; color: #fff; }
+.oh-calc-results dt, .oh-calc-results dd { display: inline; }
+.oh-calc-results dd { font-weight: bold; font-variant-numeric: tabular-nums; }
+
+.oh-rent { white-space: nowrap; }
+.oh-rent input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: max(1px, calc(2 * var(--u))) solid currentColor;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  min-width: 1ch;
+  text-align: right;
+  outline: none;
+}
+.oh-rent input:focus { background: var(--oh-yellow); }
+
+.oh-side-image {
+  justify-self: center;
+  width: calc(353 * var(--u));
+  height: calc(353 * var(--u));
+  object-fit: contain;
+}
+
+.oh-about { margin-top: calc(48 * var(--u)); }
+
+.oh-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  margin-top: calc(2 * var(--oh-font));
+  padding: 0 var(--oh-pad);
+  font-size: max(14px, calc(22 * var(--u)));
+}
+.oh-langs { display: flex; gap: 0.75em; }
+.oh-langs button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; opacity: 0.55; }
+.oh-langs button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 0.15em; }
+.oh-langs button:hover { opacity: 1; }
+
+/* Fixed "Finde einen Raum" bar */
+.oh-page .oh-find-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--oh-bar-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+.oh-page .oh-find-bar:hover { text-decoration: underline; }
+
+.oh-page :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Mobile */
+@media (max-width: 767px) {
+  .oh-page {
+    --oh-pad: 16px;
+    --oh-font: 19px;
+    --oh-line: 1.3;
+    --oh-bar-h: 52px;
+  }
+  .oh-header {
+    min-height: 0;
+    padding: 10px var(--oh-pad);
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+  /* The logo occupies x 9.27–90.68% and y 41.5–91.8% of the video frame.
+     Scale the video so the logo is exactly as wide as the text column,
+     and pull it up so the logo top tucks 3px under the header. */
+  .oh-hero {
+    --oh-hero-w: calc((100vw - 2 * var(--oh-pad)) / 0.8141);
+    margin: calc(-0.4148 * var(--oh-hero-w) * 352 / 1920 - 3px) 0 10px;
+  }
+  .oh-hero-video {
+    width: var(--oh-hero-w);
+    max-width: none;
+    margin-left: calc(var(--oh-pad) - 0.0927 * var(--oh-hero-w));
+  }
+  .oh-intro { margin-top: 0; }
+
+  .oh-landlords {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    padding: 0;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .oh-calc-row { padding: 9px var(--oh-pad); }
+  .oh-calc-results { padding: 6px 0; }
+  .oh-calc-results .oh-calc-row { padding-top: 5px; padding-bottom: 5px; }
+  .oh-calc-results dt { display: block; }
+  .oh-calc-results dd { display: block; font-size: 24px; }
+  .oh-rent input { border-bottom-width: 1px; }
+  .oh-side-image {
+    width: min(58vw, 240px);
+    height: auto;
+    margin-top: 28px;
+  }
+  .oh-about { margin-top: 32px; }
+  .oh-meta { font-size: 14px; }
 }

@@ -268,7 +268,7 @@ export default function CombinedView() {
             left: ${popupX}px;
             top: ${popupY}px;
             z-index: 1000;
-            font-family: 'Times New Roman', serif;
+            font-family: Helvetica, Arial, sans-serif;
             border: 6px solid ${borderColor};
             width: ${popupWidth}px;
             height: ${popupHeight}px;
