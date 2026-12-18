@@ -77,7 +77,6 @@ export default function Landing() {
             aria-label="Opening Hours"
           >
             <source src="/hero/hero-960.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/hero/hero-1920.webm" type="video/webm" />
             <source src="/hero/hero-1920.mp4" type="video/mp4" />
           </video>
         </div>
