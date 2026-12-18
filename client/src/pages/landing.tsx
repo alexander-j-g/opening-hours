@@ -18,6 +18,13 @@ const LANGUAGES: { code: Language; label: string }[] = [
 
 const CONTACT_HREF = "mailto:alexander@groiss.com?subject=Opening%20Hours%20Pilotprojekt";
 
+/** Start the hero video again from the top, unless it is already playing. */
+function replay(video: HTMLVideoElement) {
+  if (!video.paused && !video.ended) return;
+  if (video.ended || video.currentTime >= video.duration - 0.05) video.currentTime = 0;
+  video.play().catch(() => {});
+}
+
 function parseRent(raw: string): number {
   const n = Number(raw.replace(/\s/g, "").replace(",", "."));
   return Number.isFinite(n) && n > 0 ? n : 0;
@@ -28,24 +35,40 @@ export default function Landing() {
   const [rentInput, setRentInput] = useState("600");
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Hero loop: play while on screen, stay on the poster frame for reduced motion.
+  const hovering = useRef(false);
+
+  // Hero: play once when it first comes into view (skipped for reduced motion),
+  // then rest on the last frame. Hovering (or tapping on touch screens) replays it;
+  // while the pointer stays on it, it keeps looping and finishes the current run on leave.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const onEnded = () => {
+      if (hovering.current) replay(video);
+    };
+    video.addEventListener("ended", onEnded);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      return;
+      return () => video.removeEventListener("ended", onEnded);
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        if (!entry.isIntersecting) return;
+        video.play().catch(() => {});
+        observer.disconnect();
       },
       { threshold: 0.1 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("ended", onEnded);
+    };
   }, []);
+
+  const startHover = () => {
+    hovering.current = true;
+    if (videoRef.current) replay(videoRef.current);
+  };
 
   const rent = parseRent(rentInput);
   const perHour = (rent / HOURS_PER_MONTH) * HOURLY_PREMIUM;
@@ -70,11 +93,12 @@ export default function Landing() {
             className="oh-hero-video"
             poster="/hero/hero-poster.jpg"
             muted
-            loop
             playsInline
-            autoPlay
             preload="auto"
             aria-label="Opening Hours"
+            onMouseEnter={startHover}
+            onMouseLeave={() => { hovering.current = false; }}
+            onClick={() => videoRef.current && replay(videoRef.current)}
           >
             <source src="/hero/hero-960.mp4" type="video/mp4" media="(max-width: 767px)" />
             <source src="/hero/hero-1920.mp4" type="video/mp4" />

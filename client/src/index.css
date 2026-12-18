@@ -377,7 +377,6 @@
    tiny colour-management difference between video and CSS stays invisible. */
 .oh-hero {
   margin-top: calc(-100 * var(--u));
-  pointer-events: none;
 }
 .oh-hero-video {
   display: block;
