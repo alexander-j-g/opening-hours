@@ -67,7 +67,7 @@ export default function Register() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Create your account</CardTitle>
-            <CardDescription>Join Current Dynamics to book and list spaces</CardDescription>
+            <CardDescription>Join Opening Hours to book and list spaces</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>

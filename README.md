@@ -1,8 +1,8 @@
-# Current Dynamics - Space Booking Platform
+# Opening Hours - Space Booking Platform
 
 ## Overview
 
-Current Dynamics is a space booking web application that enables users to discover, filter, and rent spaces by the hour rather than long-term commitments. The platform serves three distinct audiences: cities/policymakers, landlords/property owners, and general users seeking temporary spaces for activities like workshops, meetings, photo shoots, pop-up shops, and creative projects.
+Opening Hours is a space booking web application that enables users to discover, filter, and rent spaces by the hour rather than long-term commitments. The platform serves three distinct audiences: cities/policymakers, landlords/property owners, and general users seeking temporary spaces for activities like workshops, meetings, photo shoots, pop-up shops, and creative projects.
 
 ## Getting started
 

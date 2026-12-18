@@ -47,7 +47,7 @@ export default function Login() {
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl">Welcome back</CardTitle>
-            <CardDescription>Sign in to your Current Dynamics account</CardDescription>
+            <CardDescription>Sign in to your Opening Hours account</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>

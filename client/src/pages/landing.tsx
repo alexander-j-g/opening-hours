@@ -207,7 +207,7 @@ export default function Landing() {
         {/* Footer */}
         <div className="mt-auto flex items-center justify-between lg:justify-center lg:gap-8 px-4 py-3">
           <LanguageChooser />
-          <span className="text-xs text-gray-400">© Current Dynamics, 2026</span>
+          <span className="text-xs text-gray-400">© Opening Hours, 2026</span>
         </div>
 
       </div>
