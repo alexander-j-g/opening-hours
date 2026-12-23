@@ -1,4 +1,4 @@
-import { users, spaces, bookings, newsletters, type User, type UpsertUser, type Space, type InsertSpace, type Booking, type InsertBooking, type Newsletter, type InsertNewsletter } from "@shared/schema";
+import { users, spaces, bookings, newsletters, inquiries, type Inquiry, type InquiryInput, type User, type UpsertUser, type Space, type InsertSpace, type Booking, type InsertBooking, type Newsletter, type InsertNewsletter } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -26,6 +26,9 @@ export interface IStorage {
 
   // Newsletter
   createNewsletterSubscription(email: string): Promise<Newsletter>;
+
+  // Landing page requests
+  createInquiry(inquiry: InquiryInput): Promise<Inquiry>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -168,6 +171,12 @@ export class DatabaseStorage implements IStorage {
       .values({ email })
       .returning();
     return newsletter;
+  }
+
+  // Landing page requests
+  async createInquiry(inquiry: InquiryInput): Promise<Inquiry> {
+    const [created] = await db.insert(inquiries).values(inquiry).returning();
+    return created;
   }
 }
 

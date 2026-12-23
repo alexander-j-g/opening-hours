@@ -186,6 +186,40 @@ export const insertNewsletterSchema = createInsertSchema(newsletters).omit({
   createdAt: true,
 });
 
+// Requests from the landing page: owners, people looking for a space, pop-up invitations
+export const INQUIRY_KINDS = ["owner", "seeker", "invite"] as const;
+
+export const inquiries = pgTable("inquiries", {
+  id: serial("id").primaryKey(),
+  kind: varchar("kind", { length: 16, enum: INQUIRY_KINDS }).notNull(),
+  name: text("name").notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: text("phone"),
+  location: text("location"),
+  timing: text("timing"),
+  message: text("message"),
+  language: varchar("language", { length: 2 }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Single-line fields end up in email headers, so line breaks are collapsed
+const line = z.string().trim().max(200).transform(s => s.replace(/\s+/g, " "));
+const optionalLine = line.transform(s => s || null).optional();
+
+export const inquirySchema = z.object({
+  kind: z.enum(INQUIRY_KINDS),
+  name: line.pipe(z.string().min(1)),
+  email: z.string().trim().max(200).email(),
+  phone: optionalLine,
+  location: optionalLine,
+  timing: optionalLine,
+  message: z.string().trim().max(2000).transform(s => s || null).optional(),
+  language: z.enum(["de", "en", "it"]),
+});
+
+export type InquiryInput = z.infer<typeof inquirySchema>;
+export type Inquiry = typeof inquiries.$inferSelect;
+
 export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type RegisterUser = z.infer<typeof registerUserSchema>;
 export type LoginUser = z.infer<typeof loginUserSchema>;

@@ -1,0 +1,203 @@
+/* ─────────────────────────────────────────────────────────────
+   Opening Hours landing page and legal pages.
+   Type sizes mix rem and vw, so they grow with the window and
+   still respond to browser zoom and larger default text.
+   Strips: black = action or result, white = input, yellow = invitation or in progress.
+   ───────────────────────────────────────────────────────────── */
+html:has(.oh-page) { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+.oh-page {
+  --oh-bg: #f2f5eb;
+  --oh-ink: #231f20;
+  --oh-yellow: #f5f5bf;
+  --oh-quiet: #55574f;
+  --oh-pad: clamp(1rem, 2vw, 2.5rem);
+  --oh-gap: clamp(1rem, 2vw, 2.25rem);
+  --oh-text: clamp(1.0625rem, 0.75rem + 0.72vw, 1.75rem);
+  --oh-lead: clamp(1.25rem, 0.8rem + 1.15vw, 2.375rem);
+  --oh-h2: clamp(1.875rem, 1rem + 2.4vw, 4.25rem);
+  --oh-h1: clamp(2.25rem, 0.9rem + 4.15vw, 6.25rem);
+  --oh-small: clamp(0.9375rem, 0.8rem + 0.3vw, 1.25rem);
+  min-height: 100vh;
+  background: var(--oh-bg);
+  color: var(--oh-ink);
+  font-size: var(--oh-text);
+  line-height: 1.35;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The app sets Helvetica on everything with !important; Times is the second voice here. */
+.oh-page .oh-tagline, .oh-page .oh-big, .oh-page .oh-label, .oh-page .oh-vision {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+.oh-page h1, .oh-page h2, .oh-page h3 { font-weight: 400; margin: 0; text-wrap: balance; }
+.oh-page h1 { font-size: var(--oh-h1); line-height: 1.04; letter-spacing: -0.022em; }
+.oh-page h2 { font-size: var(--oh-h2); line-height: 1.08; letter-spacing: -0.018em; margin-bottom: 0.5em; }
+.oh-page h3 { font-size: var(--oh-lead); line-height: 1.2; }
+.oh-page p { text-wrap: pretty; }
+.oh-page a { color: inherit; text-decoration: underline; text-underline-offset: 0.14em; text-decoration-thickness: 0.06em; }
+.oh-page mark { background: #000; color: #fff; padding: 0.02em 0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.oh-page mark.is-gap { background: #ffe600; color: #000; }
+.oh-page :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.oh-page section { padding: clamp(3.5rem, 6vw, 7.5rem) var(--oh-pad) 0; }
+.oh-page .is-black { background: #000; color: #fff; }
+.oh-page .is-yellow { background: var(--oh-yellow); }
+.oh-page .is-white { background: #fff; }
+
+.oh-lead { font-size: var(--oh-lead); line-height: 1.35; }
+.oh-note { font-size: var(--oh-small); color: var(--oh-quiet); margin-top: 0.75em; }
+.oh-num { font-variant-numeric: tabular-nums; }
+.oh-page .oh-big { font-size: clamp(5rem, 13vw, 16rem); line-height: 0.9; letter-spacing: -0.03em; margin: 0 0 0.12em -0.03em; }
+
+/* ── Bars ── */
+.oh-header, .oh-footer { background: #000; color: #fff; display: flex; align-items: baseline; gap: var(--oh-gap); padding: 0.8rem var(--oh-pad); font-size: var(--oh-small); }
+.oh-header { position: sticky; top: 0; z-index: 20; }
+.oh-page .oh-tagline { font-style: italic; font-size: 1.25em; line-height: 1.2; margin-right: auto; text-decoration: none; }
+.oh-nav { display: flex; gap: var(--oh-gap); }
+.oh-page .oh-nav a, .oh-page .oh-footer a { text-decoration: none; }
+.oh-page .oh-nav a:hover, .oh-page .oh-footer a:hover { text-decoration: underline; }
+.oh-langs { display: flex; gap: 0.15em; margin-right: -0.4em; }
+.oh-langs button { padding: 0.25em 0.4em; color: #b9b9b4; }
+.oh-langs button:hover { color: #fff; }
+.oh-langs button[aria-pressed="true"] { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+.oh-footer { margin-top: clamp(4rem, 7vw, 8rem); justify-content: space-between; flex-wrap: wrap; padding-block: 1.25rem; }
+.oh-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem var(--oh-gap); }
+
+/* ── Logo film: the page colour is baked in, the edges fade so small colour differences stay invisible ── */
+.oh-hero-video {
+  display: block; width: 100%; aspect-ratio: 1920 / 352; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.oh-page .oh-opening { padding-top: 0.75rem; }
+
+.oh-doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--oh-gap); margin-top: clamp(1.5rem, 2.6vw, 3rem); }
+.oh-page .oh-door { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75em 0.8em; font-size: var(--oh-lead); line-height: 1.2; text-decoration: none; }
+.oh-door span:last-child, .oh-form button span:last-child { transition: transform 0.2s ease-out; }
+.oh-door:hover span:last-child, .oh-form button:hover span:last-child { transform: translateX(0.25em); }
+
+/* ── One shop, one week ── */
+.oh-week { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: var(--oh-gap); }
+.oh-shop { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0d0c0a; }
+.oh-shop > img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.oh-shop > img.is-shown { opacity: 1; }
+.oh-shutter { position: absolute; left: 9.5%; top: 22.667%; width: 78.375%; height: 66.222%; overflow: hidden; }
+.oh-shutter img { width: 100%; height: 100%; transform: translateY(-101%); transition: transform 0.55s cubic-bezier(0.3, 0, 0.2, 1); }
+.oh-shutter.is-down img { transform: none; transition: transform 0.32s cubic-bezier(0.5, 0, 0.9, 0.6); }
+.oh-hours { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.oh-hours li { flex: 1; display: flex; }
+.oh-hours button { width: 100%; display: grid; grid-template-columns: 2.6em 1fr auto; align-items: center; gap: 0.4em; padding: 0.4em 0.75em; text-align: left; color: var(--oh-quiet); }
+.oh-hours button.is-open { background: #fff; color: var(--oh-ink); }
+.oh-hours button:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.oh-page .oh-hours button[aria-pressed="true"] { background: #000; color: #fff; }
+.oh-hours abbr { text-decoration: none; }
+
+/* ── Why shops stand empty ── */
+.oh-problem { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(2rem, 5vw, 6rem); align-items: end; }
+.oh-chart { width: 100%; height: auto; margin-top: 1rem; fill: currentColor; font-size: 12.5px; }
+.oh-chart .is-quiet { fill: var(--oh-quiet); font-size: 11.5px; }
+.oh-chart .is-inverted { fill: #fff; }
+.oh-chart.is-compact { display: none; font-size: 21px; }
+.oh-chart.is-compact .is-quiet { font-size: 19px; }
+
+/* ── Owners ── */
+.oh-owners { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--oh-gap); align-items: center; }
+.oh-glass-door { justify-self: center; width: min(72%, 26rem); height: auto; }
+.oh-page .oh-strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5em 0.65em; font-size: var(--oh-lead); line-height: 1.25; }
+.oh-results dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oh-page .oh-strip.is-total { font-size: var(--oh-h2); padding: 0.25em 0.42em 0.35em; letter-spacing: -0.015em; }
+.oh-rent { white-space: nowrap; font-weight: 700; }
+.oh-rent input { font: inherit; text-align: right; background: transparent; border: 0; border-bottom: 2px solid currentColor; padding: 0; min-width: 3ch; }
+.oh-rent input:focus { outline: none; background: var(--oh-yellow); }
+.oh-days > span { flex: 1; }
+.oh-days output { font-weight: 700; min-width: 2ch; text-align: right; }
+.oh-days input { -webkit-appearance: none; appearance: none; width: clamp(7rem, 17vw, 20rem); height: 2rem; background: linear-gradient(#000, #000) center / 100% 2px no-repeat; cursor: pointer; }
+.oh-days input::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1.75rem; background: #000; }
+.oh-days input::-moz-range-thumb { width: 1rem; height: 1.75rem; background: #000; border: 0; }
+
+.oh-columns { display: grid; gap: var(--oh-gap); margin-top: clamp(2rem, 3.2vw, 4rem); }
+.oh-columns.is-three { grid-template-columns: repeat(3, 1fr); }
+.oh-columns.is-four { grid-template-columns: repeat(4, 1fr); margin-top: 0; }
+.oh-columns li { border-top: 2px solid currentColor; padding-top: 0.75em; }
+.oh-columns .oh-note { margin-top: 0.25em; }
+.oh-tag { display: inline-block; font-size: var(--oh-small); padding: 0.1em 0.5em; margin-top: 0.8em; }
+
+/* ── Forms ── */
+.oh-ask { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
+section .oh-ask { margin-top: clamp(3rem, 5vw, 6rem); }
+.oh-ask h3 { font-size: var(--oh-lead); margin-bottom: 0.4em; }
+.oh-form { display: grid; gap: 4px; }
+.oh-field { position: relative; background: #fff; color: var(--oh-ink); }
+.oh-field label { position: absolute; left: 0.75em; top: 0.8em; color: var(--oh-quiet); pointer-events: none; transform-origin: 0 0; transition: transform 0.12s ease-out; }
+.oh-field input, .oh-field textarea { display: block; width: 100%; font: inherit; color: inherit; background: transparent; border: 0; padding: 1.25em 0.75em 0.35em; resize: vertical; }
+.oh-field textarea { min-height: 4.6em; }
+.oh-field input:focus ~ label, .oh-field textarea:focus ~ label,
+.oh-field input:not(:placeholder-shown) ~ label, .oh-field textarea:not(:placeholder-shown) ~ label { transform: translateY(-0.6em) scale(0.68); }
+.oh-field:focus-within { outline: 2px solid #000; outline-offset: -2px; }
+.oh-page .oh-field :focus-visible { outline: none; }
+.oh-page .oh-form button { width: 100%; text-align: left; }
+.oh-form button:disabled { opacity: 0.6; }
+.oh-trap { position: absolute; left: -9999px; }
+.oh-form .oh-note { font-size: 0.8125rem; line-height: 1.4; margin-top: 0.5em; }
+.oh-form-done { background: var(--oh-yellow); color: var(--oh-ink); padding: 0.9em; font-size: var(--oh-lead); line-height: 1.3; }
+.oh-form-error { background: #fff; color: #a11212; padding: 0.6em 0.75em; }
+
+/* ── First pop-up ── */
+.oh-page .oh-popup { background: #000; color: #fff; margin-top: clamp(4rem, 7vw, 8rem); padding-block: clamp(2.5rem, 4.5vw, 6rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 5rem); align-items: center; }
+.oh-popup img { width: 100%; height: auto; }
+.oh-page .oh-label { font-style: italic; font-size: var(--oh-lead); margin-bottom: 0.4em; }
+.oh-page .oh-popup .oh-big { font-size: clamp(3.75rem, 9.6vw, 12rem); text-wrap: nowrap; }
+.oh-popup .oh-form { margin-top: 1.5em; max-width: 38rem; }
+.oh-page .oh-popup .oh-form button { background: var(--oh-yellow); color: #000; }
+.oh-popup .oh-note { color: #c4c5be; }
+.oh-popup .oh-field:focus-within { outline-color: var(--oh-yellow); outline-offset: 0; }
+
+/* ── About, questions, legal ── */
+.oh-about { display: grid; grid-template-columns: clamp(9rem, 15vw, 18rem) minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 3vw, 3.5rem); align-items: end; }
+.oh-about img { width: 100%; height: auto; }
+.oh-about h3 { margin-bottom: 0.5em; font-size: var(--oh-text); }
+.oh-page .oh-vision { font-style: italic; font-size: var(--oh-lead); line-height: 1.3; }
+.oh-grant { border-top: 2px solid; margin-top: clamp(1.75rem, 3vw, 3.5rem); padding-top: 0.75em; }
+.oh-faq { display: grid; gap: 4px; }
+.oh-faq details { background: #fff; }
+.oh-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 0.55em 0.65em; font-size: var(--oh-lead); line-height: 1.25; }
+.oh-faq summary::-webkit-details-marker { display: none; }
+.oh-faq summary::after { content: "+"; }
+.oh-faq details[open] summary::after { content: "–"; }
+.oh-faq summary:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.oh-faq p { padding: 0 0.85em 1.1em; max-width: 46em; }
+.oh-legal { padding: clamp(2rem, 4vw, 5rem) var(--oh-pad) 0; max-width: 62rem; }
+.oh-legal h1 { margin-bottom: 0.4em; }
+.oh-page .oh-legal h2 { font-size: var(--oh-lead); letter-spacing: 0; margin: 1.6em 0 0.3em; }
+
+@media (max-width: 767px) {
+  .oh-nav { display: none; }
+  .oh-header { padding-block: 0.6rem; align-items: center; }
+  /* The logo fills x 9.27–90.68 % and y 41.5–91.8 % of the film. Scale it to the text column and pull it up under the bar. */
+  .oh-hero { --oh-hero-w: calc((100vw - 2 * var(--oh-pad)) / 0.8141); margin: calc(-0.4148 * var(--oh-hero-w) * 352 / 1920 + 1.25rem) 0 0.75rem; }
+  .oh-hero-video { width: var(--oh-hero-w); max-width: none; margin-left: calc(var(--oh-pad) - 0.0927 * var(--oh-hero-w)); }
+  .oh-doors, .oh-week, .oh-problem, .oh-owners, .oh-ask, .oh-columns.is-three, .oh-columns.is-four, .oh-about { grid-template-columns: minmax(0, 1fr); }
+  .oh-page .oh-popup { grid-template-columns: minmax(0, 1fr); }
+  .oh-doors { gap: 4px; }
+  .oh-week { gap: 4px; }
+  .oh-shop { margin-inline: calc(-1 * var(--oh-pad)); }
+  .oh-hours button { min-height: 2.75rem; }
+  .oh-glass-door { display: none; }
+  .oh-days { flex-wrap: wrap; }
+  .oh-days > span { flex: 1 1 100%; }
+  .oh-days input { flex: 1; }
+  .oh-popup img { order: -1; width: calc(100% + 2 * var(--oh-pad)); max-width: none; margin-inline: calc(-1 * var(--oh-pad)); }
+  .oh-page .oh-popup { padding-top: 0; }
+  .oh-about img { width: 11rem; }
+  .oh-chart { display: none; }
+  .oh-chart.is-compact { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.oh-page) { scroll-behavior: auto; }
+  .oh-page * { transition: none !important; }
+}

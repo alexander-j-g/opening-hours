@@ -54,6 +54,14 @@ Note: the `sessions` table is not managed by Drizzle migrations alone — it is 
 - `bookings` (user ↔ space, time slots, status, price)
 - `sessions` (express-session storage)
 - `newsletters` (email subscriptions)
+- `inquiries` (requests from the landing page forms)
+
+### Landing page
+- Texts in German, English and Italian: `client/src/lib/landing-content.ts`
+- Facts (address, hosting, pop-up date, number of spaces, pricing): `client/src/lib/site.ts`
+- Styles: `client/src/landing.css`, images: `client/public/landing/`
+- Before publishing: fill in `address` and `hosting` in `site.ts` (yellow gaps on `/impressum` and `/datenschutz` in development; left out in production),
+  run `npm install` and `npm run db:push`, and set `SMTP_URL` and `NOTIFY_EMAIL` to get inquiries by email
 
 ### Build & deployment
 - Frontend built with Vite to `dist/public`, backend bundled with ESBuild to `dist/index.js`

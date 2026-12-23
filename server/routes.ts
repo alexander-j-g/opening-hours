@@ -3,8 +3,9 @@ import { createServer, type Server } from "http";
 import rateLimit from "express-rate-limit";
 import { storage, seedDatabase } from "./storage";
 import { setupAuth, isAuthenticated, toPublicUser } from "./localAuth";
-import { insertSpaceSchema, insertBookingSchema, insertNewsletterSchema } from "@shared/schema";
+import { insertSpaceSchema, insertBookingSchema, insertNewsletterSchema, inquirySchema } from "@shared/schema";
 import { z } from "zod";
+import { notifyInquiry } from "./notify";
 
 // Applies to write endpoints that don't already sit behind the stricter
 // auth rate limiter, to blunt spam/DoS against the public API.
@@ -284,6 +285,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(updatedSpace);
     } catch (error) {
       res.status(500).json({ error: "Failed to add image" });
+    }
+  });
+
+  // Requests from the landing page forms
+  app.post("/api/inquiries", writeRateLimiter, async (req, res) => {
+    // Honeypot field: answer as usual, store nothing
+    if (req.body?.website) return res.status(201).json({ ok: true });
+    try {
+      const inquiry = await storage.createInquiry(inquirySchema.parse(req.body));
+      void notifyInquiry(inquiry);
+      res.status(201).json({ ok: true });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid inquiry" });
+      }
+      console.error("Error storing inquiry:", error);
+      res.status(500).json({ error: "Failed to store inquiry" });
     }
   });
 

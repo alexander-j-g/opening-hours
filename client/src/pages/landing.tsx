@@ -1,55 +1,27 @@
-import { Link } from "wouter";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import type { Language } from "@/lib/translations";
+import Frame from "@/components/landing/frame";
+import InquiryForm from "@/components/landing/inquiry-form";
+import MissingMarketChart from "@/components/landing/missing-market-chart";
+import OwnerCalculator from "@/components/landing/owner-calculator";
+import ShopWeek from "@/components/landing/shop-week";
+import { DATE_LOCALE, LANDING, NUMBER_LOCALE } from "@/lib/landing-content";
+import { SITE } from "@/lib/site";
+import "@/landing.css";
 
-// Calculator model (matches the Dec 2026 design: 600 € rent → 4,17 €/h → 750,00 € at 25 %):
-// a space rented by the hour earns 5× its regular hourly rent, over a 720-hour month.
-const HOURS_PER_MONTH = 720;
-const HOURLY_PREMIUM = 5;
-const OCCUPANCIES = [10, 25];
-
-const LOCALES: Record<Language, string> = { de: "de-DE", en: "en-GB", it: "it-IT" };
-const LANGUAGES: { code: Language; label: string }[] = [
-  { code: "de", label: "DE" },
-  { code: "en", label: "EN" },
-  { code: "it", label: "IT" },
-];
-
-const CONTACT_HREF = "mailto:alexander@groiss.com?subject=Opening%20Hours%20Pilotprojekt";
-
-/** Start the hero video again from the top, unless it is already playing. */
+/** Start the hero film again from the top, unless it is already playing. */
 function replay(video: HTMLVideoElement) {
   if (!video.paused && !video.ended) return;
   if (video.ended || video.currentTime >= video.duration - 0.05) video.currentTime = 0;
   video.play().catch(() => {});
 }
 
-function parseRent(raw: string): number {
-  const n = Number(raw.replace(/\s/g, "").replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-
-export default function Landing() {
-  const { t, language, setLanguage } = useLanguage();
-  const [rentInput, setRentInput] = useState("600");
+/** The logo film plays once when it comes into view, then rests on the last frame. Hover or tap replays it. */
+function HeroFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  const hovering = useRef(false);
-
-  // Hero: play once when it first comes into view (skipped for reduced motion),
-  // then rest on the last frame. Hovering (or tapping on touch screens) replays it;
-  // while the pointer stays on it, it keeps looping and finishes the current run on leave.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-    const onEnded = () => {
-      if (hovering.current) replay(video);
-    };
-    video.addEventListener("ended", onEnded);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return () => video.removeEventListener("ended", onEnded);
-    }
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -59,131 +31,147 @@ export default function Landing() {
       { threshold: 0.1 },
     );
     observer.observe(video);
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("ended", onEnded);
-    };
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="oh-hero">
+      <video
+        ref={videoRef}
+        className="oh-hero-video"
+        poster="/hero/hero-poster.jpg"
+        muted
+        playsInline
+        preload="auto"
+        aria-label="Opening Hours"
+        onMouseEnter={e => replay(e.currentTarget)}
+        onClick={e => replay(e.currentTarget)}
+      >
+        <source src="/hero/hero-960.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/hero/hero-1920.mp4" type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
+export default function Landing() {
+  const { language } = useLanguage();
+  const c = LANDING[language];
+  const numberLocale = NUMBER_LOCALE[language];
+  const formatDate = (iso: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(DATE_LOCALE[language], options).format(new Date(`${iso}T12:00:00`));
+  const popupIsOver = Date.now() > new Date(`${SITE.popupDate}T23:59:59`).getTime();
+
+  // Links from other pages arrive as /#section before the section exists.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
-  const startHover = () => {
-    hovering.current = true;
-    if (videoRef.current) replay(videoRef.current);
-  };
-
-  const rent = parseRent(rentInput);
-  const perHour = (rent / HOURS_PER_MONTH) * HOURLY_PREMIUM;
-  const money = new Intl.NumberFormat(LOCALES[language], {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  const euro = (n: number) => `${money.format(n)}€`;
-
   return (
-    <div className="oh-page">
-      <header className="oh-header">
-        <p>{t.landing.subtitle}</p>
-      </header>
-
-      <main>
-        <h1 className="sr-only">Opening Hours</h1>
-
-        <div className="oh-hero">
-          <video
-            ref={videoRef}
-            className="oh-hero-video"
-            poster="/hero/hero-poster.jpg"
-            muted
-            playsInline
-            preload="auto"
-            aria-label="Opening Hours"
-            onMouseEnter={startHover}
-            onMouseLeave={() => { hovering.current = false; }}
-            onClick={() => videoRef.current && replay(videoRef.current)}
-          >
-            <source src="/hero/hero-960.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/hero/hero-1920.mp4" type="video/mp4" />
-          </video>
+    <Frame home>
+      <HeroFilm />
+      <section className="oh-opening">
+        <h1>{c.headline}</h1>
+        <div className="oh-doors">
+          <a href="#eigentuemer" className="oh-door is-black"><span>{c.haveSpace}</span><span aria-hidden="true">→</span></a>
+          <a href="#raum-suchen" className="oh-door is-yellow"><span>{c.needSpace}</span><span aria-hidden="true">→</span></a>
         </div>
+      </section>
 
-        <section className="oh-text oh-intro">
-          <p>
-            {t.landing.intro.map((line, i) => (
-              <span key={i} className="oh-line">{line}</span>
-            ))}
-          </p>
-          <p>
-            {t.landing.pilot}{" "}
-            <a href={CONTACT_HREF}>{t.landing.contactLink}</a>
-          </p>
-        </section>
+      <section>
+        <h2>{c.week.title}</h2>
+        <ShopWeek key={language} week={c.week} />
+        <p className="oh-note">{c.week.note}</p>
+      </section>
 
-        <section className="oh-landlords" aria-labelledby="oh-calc-title">
-          <div className="oh-calc">
-            <h2 id="oh-calc-title" className="oh-calc-row oh-calc-title">{t.landing.calc.title}</h2>
-            <label className="oh-calc-row oh-calc-input">
-              {t.landing.calc.rentLabel}{" "}
-              <span className="oh-rent">
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={rentInput}
-                  size={Math.max(rentInput.length, 1)}
-                  onChange={e => setRentInput(e.target.value.replace(/[^\d.,]/g, ""))}
-                  onFocus={e => e.target.select()}
-                  aria-label={t.landing.calc.rentInputLabel}
-                />
-                €
-              </span>
-            </label>
-            <dl className="oh-calc-results" aria-live="polite">
-              <div className="oh-calc-row">
-                <dt>{t.landing.calc.perHour}</dt> <dd>{euro(perHour)}</dd>
-              </div>
-              {OCCUPANCIES.map(p => (
-                <div className="oh-calc-row" key={p}>
-                  <dt>{t.landing.calc.perMonth.replace("{p}", String(p))}</dt>{" "}
-                  <dd>{euro(perHour * HOURS_PER_MONTH * (p / 100))}</dd>
-                </div>
-              ))}
-            </dl>
+      <section className="oh-problem">
+        <div>
+          <p className="oh-big">{new Intl.NumberFormat(numberLocale, { useGrouping: "always" }).format(SITE.spacesForRent)}</p>
+          <p className="oh-lead">{c.problem.count}</p>
+          <p className="oh-note">
+            {c.problem.source.replace("{date}", formatDate(SITE.spacesForRentDate, { day: "numeric", month: "long", year: "numeric" }))}
+          </p>
+        </div>
+        <div>
+          <p className="oh-lead">{c.problem.line} <mark>{c.problem.highlight}</mark></p>
+          <MissingMarketChart chart={c.chart} />
+        </div>
+      </section>
+
+      <section id="eigentuemer">
+        <h2>{c.owners.title}</h2>
+        <div className="oh-owners">
+          <OwnerCalculator owners={c.owners} locale={numberLocale} />
+          <img className="oh-glass-door" src="/hero/side-door-in-glass.webp" alt="" width={900} height={900} loading="lazy" />
+        </div>
+        <ul className="oh-columns is-three">
+          {c.owners.promises.map(p => <li key={p}>{p}</li>)}
+        </ul>
+        <div className="oh-ask">
+          <div>
+            <h3>{c.owners.formTitle}</h3>
+            <p>{c.owners.formText}</p>
           </div>
-          <img
-            className="oh-side-image"
-            src="/hero/side-door-in-glass.webp"
-            alt={t.landing.sideImageAlt}
-            width={900}
-            height={900}
-            loading="lazy"
-          />
-        </section>
+          <InquiryForm kind="owner" form={c.form} language={language} />
+        </div>
+      </section>
 
-        <section className="oh-text oh-about">
-          <h2>{t.landing.aboutTitle}</h2>
-          {t.landing.about.map((p, i) => (
-            <p key={i}>{p}</p>
+      <section>
+        <h2>{c.steps.title}</h2>
+        <ol className="oh-columns is-four">
+          {c.steps.items.map(step => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <p className="oh-note">{step.text}</p>
+              <p className={`oh-tag ${step.live ? "is-black" : "is-yellow"}`}>{step.status}</p>
+            </li>
           ))}
-        </section>
+        </ol>
+      </section>
 
-        <footer className="oh-meta">
-          <nav className="oh-langs" aria-label="Language">
-            {LANGUAGES.map(l => (
-              <button
-                key={l.code}
-                type="button"
-                onClick={() => setLanguage(l.code)}
-                aria-pressed={language === l.code}
-              >
-                {l.label}
-              </button>
-            ))}
-          </nav>
-          <span>© Opening Hours, 2026</span>
-        </footer>
-      </main>
+      <section className="oh-popup" id="pop-up">
+        <div>
+          <p className="oh-label">{c.popup.label}</p>
+          <h2 className="oh-big">
+            {popupIsOver ? c.popup.doneTitle : formatDate(SITE.popupDate, { day: "numeric", month: "long" })}
+          </h2>
+          <p className="oh-lead">{popupIsOver ? c.popup.doneText : c.popup.text}</p>
+          {!popupIsOver && <InquiryForm kind="invite" form={c.form} language={language} />}
+        </div>
+        <img src="/landing/shop-beach.webp" alt="" width={1600} height={900} loading="lazy" />
+      </section>
 
-      <Link href="/time" className="oh-find-bar">
-        {t.landing.findSpaceBar}
-      </Link>
-    </div>
+      <section id="raum-suchen" className="oh-ask is-large">
+        <div>
+          <h2>{c.seekers.title}</h2>
+          <p className="oh-lead">{c.seekers.text}</p>
+        </div>
+        <InquiryForm kind="seeker" form={c.form} language={language} />
+      </section>
+
+      <section id="ueber-uns">
+        <h2>{c.about.title}</h2>
+        <div className="oh-about">
+          <img src="/landing/team-alexander.webp" alt="Alexander Groiss" width={371} height={520} loading="lazy" />
+          <div>
+            <h3><mark>Alexander Groiss</mark> {c.about.role}</h3>
+            <p>{c.about.bio}</p>
+          </div>
+          <p className="oh-vision">{c.about.vision}</p>
+        </div>
+        <p className="oh-grant">{c.about.grant}</p>
+      </section>
+
+      <section>
+        <h2>{c.faq.title}</h2>
+        <div className="oh-faq">
+          {c.faq.items.map(item => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </Frame>
   );
 }

@@ -9,31 +9,38 @@ type LanguageContextType = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+// "language" is the old key, which was written on every visit and so says nothing about a choice
+const STORAGE_KEY = "oh-language";
+const isLanguage = (value: string | null): value is Language => value !== null && value in translations;
+
+/** ?lang=en in a shared link wins, then an earlier choice, then German. */
+function initialLanguage(): Language {
+  const fromUrl = new URLSearchParams(window.location.search).get("lang");
+  if (isLanguage(fromUrl)) return fromUrl;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (isLanguage(stored)) return stored;
+  } catch {
+    // storage can be blocked
+  }
+  return "de";
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('de');
-  const [isInitialized, setIsInitialized] = useState(false);
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
 
-  // Initialize language from localStorage on mount
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem("language") as Language;
-      // Only restore if user explicitly chose de or it — 'en' was the old auto-default
-      if (stored === 'de' || stored === 'it') {
-        setLanguageState(stored);
-      }
-      setIsInitialized(true);
-    }
-  }, []);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  // Persist language changes to localStorage
-  useEffect(() => {
-    if (typeof window !== 'undefined' && isInitialized) {
-      localStorage.setItem("language", language);
-    }
-  }, [language, isInitialized]);
-
+  // Stored only when someone chooses a language, so the default can still change later
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // storage can be blocked; the choice then lasts for this visit
+    }
   };
 
   const value = {
