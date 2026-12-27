@@ -106,7 +106,7 @@ html:has(.oh-page) { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 /* ── Owners ── */
 .oh-owners { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: var(--oh-gap); align-items: center; }
-.oh-glass-door { justify-self: center; width: min(72%, 26rem); height: auto; }
+.oh-glass-door { justify-self: center; width: min(92%, 34rem); height: auto; aspect-ratio: 1; }
 .oh-page .oh-strip { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5em 0.65em; font-size: var(--oh-lead); line-height: 1.25; }
 .oh-results dd { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .oh-page .oh-strip.is-total { font-size: var(--oh-h2); padding: 0.25em 0.42em 0.35em; letter-spacing: -0.015em; }
@@ -186,7 +186,7 @@ section .oh-ask { margin-top: clamp(3rem, 5vw, 6rem); }
   .oh-week { gap: 4px; }
   .oh-shop { margin-inline: calc(-1 * var(--oh-pad)); }
   .oh-hours button { min-height: 2.75rem; }
-  .oh-glass-door { display: none; }
+  .oh-glass-door { width: 58%; grid-row: 1; }
   .oh-days { flex-wrap: wrap; }
   .oh-days > span { flex: 1 1 100%; }
   .oh-days input { flex: 1; }

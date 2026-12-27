@@ -4,7 +4,7 @@
  */
 export const SITE = {
   operator: "Alexander Groiss",
-  email: "alexander@groiss.com",
+  email: "hello@opening-hours.eu",
   /** Business address for the Impressum, e.g. "Musterstraße 1/2, 1040 Wien". Must be set before publishing. */
   address: "",
   /** Second direct contact channel for the Impressum. Optional; the page also has contact forms. */

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { LandingContent } from "@/lib/landing-content";
 import { ownerPayout } from "@/lib/site";
+import GlassDoor from "./glass-door";
 
 const MAX_RENT = 100_000;
+const MIN_DAYS = 1;
+const MAX_DAYS = 20;
 
 /** Counts from the previous value to the new one, so a change is visible. */
 function useCountUp(target: number) {
@@ -44,45 +47,48 @@ export default function OwnerCalculator({ owners, locale }: { owners: LandingCon
   const field = editing ?? whole.format(rent);
 
   return (
-    <div className="oh-calc">
-      <h3 className="oh-strip is-yellow">{owners.calcTitle}</h3>
-      <label className="oh-strip is-white">
-        <span>{owners.rent}</span>
-        <span className="oh-rent">
-          {symbolFirst && "€"}
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
-            value={field}
-            size={Math.max(field.length, 2)}
-            onFocus={e => {
-              setEditing(String(rent || ""));
-              const input = e.target;
-              requestAnimationFrame(() => input.select());
-            }}
-            onChange={e => {
-              // Whole euros only, so "2.000", "2,000" and "2 000" all mean two thousand.
-              const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
-              setEditing(digits);
-              setRent(Math.min(Number(digits), MAX_RENT));
-            }}
-            onBlur={() => setEditing(null)}
-          />
-          {!symbolFirst && " €"}
-        </span>
-      </label>
-      <label className="oh-strip is-white oh-days">
-        <span>{owners.days}</span>
-        <input type="range" min={1} max={20} value={days} onChange={e => setDays(Number(e.target.value))} />
-        <output className="oh-num">{days}</output>
-      </label>
-      <dl className="oh-results">
-        <div className="oh-strip is-black"><dt>{owners.perHour}</dt><dd>{euro(payout.perHour)}</dd></div>
-        <div className="oh-strip is-black"><dt>{owners.perDay}</dt><dd>{euro(payout.perDay)}</dd></div>
-        <div className="oh-strip is-black is-total"><dt>{owners.perMonth}</dt><dd>{euro(perMonth)}</dd></div>
-      </dl>
-      <p className="oh-note">{owners.note}</p>
+    <div className="oh-owners">
+      <div className="oh-calc">
+        <h3 className="oh-strip is-yellow">{owners.calcTitle}</h3>
+        <label className="oh-strip is-white">
+          <span>{owners.rent}</span>
+          <span className="oh-rent">
+            {symbolFirst && "€"}
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              value={field}
+              size={Math.max(field.length, 2)}
+              onFocus={e => {
+                setEditing(String(rent || ""));
+                const input = e.target;
+                requestAnimationFrame(() => input.select());
+              }}
+              onChange={e => {
+                // Whole euros only, so "2.000", "2,000" and "2 000" all mean two thousand.
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 6);
+                setEditing(digits);
+                setRent(Math.min(Number(digits), MAX_RENT));
+              }}
+              onBlur={() => setEditing(null)}
+            />
+            {!symbolFirst && " €"}
+          </span>
+        </label>
+        <label className="oh-strip is-white oh-days">
+          <span>{owners.days}</span>
+          <input type="range" min={MIN_DAYS} max={MAX_DAYS} value={days} onChange={e => setDays(Number(e.target.value))} />
+          <output className="oh-num">{days}</output>
+        </label>
+        <dl className="oh-results">
+          <div className="oh-strip is-black"><dt>{owners.perHour}</dt><dd>{euro(payout.perHour)}</dd></div>
+          <div className="oh-strip is-black"><dt>{owners.perDay}</dt><dd>{euro(payout.perDay)}</dd></div>
+          <div className="oh-strip is-black is-total"><dt>{owners.perMonth}</dt><dd>{euro(perMonth)}</dd></div>
+        </dl>
+        <p className="oh-note">{owners.note}</p>
+      </div>
+      <GlassDoor progress={(days - MIN_DAYS) / (MAX_DAYS - MIN_DAYS)} />
     </div>
   );
 }

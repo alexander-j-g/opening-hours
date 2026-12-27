@@ -99,10 +99,7 @@ export default function Landing() {
 
       <section id="eigentuemer">
         <h2>{c.owners.title}</h2>
-        <div className="oh-owners">
-          <OwnerCalculator owners={c.owners} locale={numberLocale} />
-          <img className="oh-glass-door" src="/hero/side-door-in-glass.webp" alt="" width={900} height={900} loading="lazy" />
-        </div>
+        <OwnerCalculator owners={c.owners} locale={numberLocale} />
         <ul className="oh-columns is-three">
           {c.owners.promises.map(p => <li key={p}>{p}</li>)}
         </ul>

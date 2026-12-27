@@ -103,16 +103,16 @@ const de: LandingContent = {
   about: {
     title: "Wer dahintersteht",
     role: "Gründer",
-    bio: "Architekturstudium und Masterarbeit „A Palace for a Second“ an der Akademie der bildenden Künste Wien. Aus der Arbeit über leere Räume und kurze Zeiten ist diese Plattform entstanden. Er hat sie selbst entwickelt.",
+    bio: "Architekturstudium und Masterarbeit „A Palace for a Second“ an der Akademie der bildenden Künste Wien. Aus der Arbeit über leere Räume und kurze Zeiten ist diese Plattform entstanden.",
     vision: "Einen schönen Raum für ein paar Stunden zu haben, um einen Drink zu servieren, Arbeit auszustellen oder ein Spiel zu spielen, sollte in einer zeitgenössischen Stadt schnell und einfach sein.",
     grant: "Gefördert durch das Gründungsstipendium der Wirtschaftsagentur Wien",
   },
   faq: {
     title: "Häufige Fragen",
     items: [
-      { q: "Wer haftet, wenn etwas kaputtgeht?", a: "In der Pilotphase weisen Nutzer:innen vor jeder Buchung eine eigene Haftpflichtversicherung nach. An einer Rahmenversicherung über die Plattform arbeiten wir, es gibt sie noch nicht." },
+      { q: "Wer haftet, wenn etwas kaputtgeht?", a: "In der Pilotphase weisen Nutzer:innen vor jeder Buchung eine eigene Haftpflichtversicherung nach. An einer Rahmenversicherung über die Plattform arbeiten wir." },
       { q: "Was passiert, wenn ich langfristig vermiete?", a: "Dann nehmen Sie das Lokal vom Markt. Opening Hours ist für die Zeit dazwischen gedacht." },
-      { q: "Welcher Vertrag gilt?", a: "Ein eigener Nutzungsvertrag für kurze Zeiträume. Er ist in Arbeit und wird anwaltlich geprüft, bevor er zum Einsatz kommt." },
+      { q: "Welcher Vertrag gilt?", a: "Ein eigener Nutzungsvertrag für kurze Zeiträume." },
       { q: "Was kostet das?", a: "Wir verdienen nur an Buchungen. Von der Auszahlung an Eigentümer:innen behalten wir 10 % Provision, Nutzer:innen zahlen eine Gebühr auf den Raumpreis." },
       { q: "Was hat eine Hausverwaltung davon?", a: "Wer als Hausverwaltung ein Lokal einbringt, erhält zwölf Monate lang 10 % des Raumpreises jeder Buchung. Das zahlen wir aus unserer Gebühr und vereinbaren es mit Zustimmung der Eigentümer:innen. Die langfristige Vermietung bleibt ganz bei Ihnen." },
       { q: "Wer sperrt auf und zu?", a: "Bei den ersten Buchungen übergeben wir persönlich. Eine digitale Übergabe ist geplant." },
@@ -199,16 +199,16 @@ const en: LandingContent = {
   about: {
     title: "Who is behind this",
     role: "Founder",
-    bio: "Studied architecture at the Academy of Fine Arts Vienna and wrote his master’s thesis, “A Palace for a Second”, there. This platform grew out of that work on empty spaces and short periods of time. He built it himself.",
+    bio: "Studied architecture at the Academy of Fine Arts Vienna and wrote his master’s thesis, “A Palace for a Second”, there. This platform grew out of that work on empty spaces and short periods of time.",
     vision: "Having a beautiful space for a few hours, to serve a drink, exhibit work or play a game, should be quick and easy in a contemporary city.",
     grant: "Supported by the Gründungsstipendium (founder’s grant) of the Vienna Business Agency",
   },
   faq: {
     title: "Common questions",
     items: [
-      { q: "Who is liable if something breaks?", a: "During the pilot phase, users show proof of their own liability insurance before every booking. We are working on a framework policy through the platform. It does not exist yet." },
+      { q: "Who is liable if something breaks?", a: "During the pilot phase, users show proof of their own liability insurance before every booking. We are working on a framework policy through the platform." },
       { q: "What happens when I find a long-term tenant?", a: "You take the space off the market. Opening Hours is meant for the time in between." },
-      { q: "Which contract applies?", a: "A separate usage contract for short periods. It is in progress and will be checked by a lawyer before it is used." },
+      { q: "Which contract applies?", a: "A separate usage contract for short periods." },
       { q: "What does it cost?", a: "We only earn on bookings. We keep a 10% commission from the owner’s payout, and users pay a fee on top of the price of the space." },
       { q: "What is in it for a property manager?", a: "Property managers who bring in a space receive 10% of the price of the space for every booking, for twelve months. We pay this out of our fee and agree it with the owner’s consent. Long-term letting stays entirely with you." },
       { q: "Who opens and locks up?", a: "For the first bookings we hand over in person. A digital handover is planned." },
@@ -295,16 +295,16 @@ const it: LandingContent = {
   about: {
     title: "Chi c’è dietro",
     role: "Fondatore",
-    bio: "Ha studiato architettura all’Accademia di Belle Arti di Vienna, dove ha scritto la tesi magistrale «A Palace for a Second». Da quel lavoro sugli spazi vuoti e i tempi brevi è nata questa piattaforma, che ha sviluppato lui stesso.",
+    bio: "Ha studiato architettura all’Accademia di Belle Arti di Vienna, dove ha scritto la tesi magistrale «A Palace for a Second». Da quel lavoro sugli spazi vuoti e i tempi brevi è nata questa piattaforma.",
     vision: "Avere un bello spazio per qualche ora, per servire un drink, esporre lavori o giocare, dovrebbe essere semplice e veloce in una città contemporanea.",
     grant: "Con il sostegno del Gründungsstipendium (borsa per fondatori) dell’Agenzia economica di Vienna",
   },
   faq: {
     title: "Domande frequenti",
     items: [
-      { q: "Chi risponde se qualcosa si rompe?", a: "Nella fase pilota chi prenota dimostra, prima di ogni prenotazione, di avere una propria assicurazione di responsabilità civile. Stiamo lavorando a una polizza quadro della piattaforma, che ancora non esiste." },
+      { q: "Chi risponde se qualcosa si rompe?", a: "Nella fase pilota chi prenota dimostra, prima di ogni prenotazione, di avere una propria assicurazione di responsabilità civile. Stiamo lavorando a una polizza quadro della piattaforma." },
       { q: "Che cosa succede se trovo un inquilino a lungo termine?", a: "Ritira il locale dal mercato. Opening Hours è pensato per il periodo intermedio." },
-      { q: "Quale contratto si applica?", a: "Un contratto d’uso specifico per periodi brevi. È in preparazione e sarà verificato da un avvocato prima di essere usato." },
+      { q: "Quale contratto si applica?", a: "Un contratto d’uso specifico per periodi brevi." },
       { q: "Quanto costa?", a: "Guadagniamo solo sulle prenotazioni. Tratteniamo il 10% di commissione dal compenso del proprietario, e chi prenota paga una tariffa oltre al prezzo dello spazio." },
       { q: "Che vantaggio ha un amministratore di immobili?", a: "Chi porta un locale riceve per dodici mesi il 10% del prezzo dello spazio per ogni prenotazione. Lo paghiamo dalla nostra tariffa e lo concordiamo con il consenso del proprietario. L’affitto a lungo termine resta interamente a Lei." },
       { q: "Chi apre e chiude?", a: "Per le prime prenotazioni consegniamo di persona. È prevista una consegna digitale." },
